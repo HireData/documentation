@@ -16,6 +16,20 @@ keywords:
 
 Depois de gravar, o seletor **Next step** abre para o primeiro passo dentro do loop.
 
+## Loops sugeridos para registos do Carerix
+
+Quando a automação começa a partir de um registo do Carerix, ou um passo anterior traz um, o painel também oferece loops prontos sobre os registos ligados a ele. No novo construtor de automações ficam em **Suggested loops**, com uma caixa **Search suggested loops**. Escolha um e o objeto, o filtro e a output variable são preenchidos por si.
+
+| Registo na automação | Loops sugeridos (output variable) |
+| --- | --- |
+| Candidate | **All Matches for this Candidate** (`matches`), **All Placements for this Candidate** (`placements`) |
+| Match | **All Matches for this Candidate** (`matches`), **All Matches for this Job** (`matches`), **All Contacts for this Match: Company** (`contacts`) |
+| Job | **All Matches for this Job** (`matches`), **All Publications for this Job** (`publications`), **All Contacts for this Job: Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Company | **All Contacts for this Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Placement | **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+
+Por exemplo, uma automação que começa quando um match é criado pode usar **All Contacts for this Match: Company** para enviar a mesma atualização a todos os contactos da empresa cliente.
+
 ## Definições
 
 - **Select an object**. O tipo de registo a obter, com uma caixa **Search**. Cada entrada nomeia a sua ligação por baixo. Com o Carerix ligado, a lista contém Candidates, Companies, Contacts, Emails, Lists, Matches, Meetings, Notes, Offices, Placements, Publications, Talent Pools, Tasks, Users e Vacancies. Os objetos da própria HireData não são oferecidos.

@@ -16,6 +16,20 @@ keywords:
 
 Na het opslaan opent de **Next step**-picker voor de eerste stap binnen de loop.
 
+## Voorgestelde loops voor Carerix-records
+
+Wanneer de automatisering start vanuit een Carerix-record, of een eerdere stap er een binnenhaalt, biedt de drawer ook kant-en-klare loops over de records die eraan gekoppeld zijn. In de nieuwe automatiseringsbuilder staan ze onder **Suggested loops**, met een **Search suggested loops**-vak. Kies er een en het object, het filter en de output variable worden voor je ingevuld.
+
+| Record in de automatisering | Voorgestelde loops (output variable) |
+| --- | --- |
+| Candidate | **All Matches for this Candidate** (`matches`), **All Placements for this Candidate** (`placements`) |
+| Match | **All Matches for this Candidate** (`matches`), **All Matches for this Job** (`matches`), **All Contacts for this Match: Company** (`contacts`) |
+| Job | **All Matches for this Job** (`matches`), **All Publications for this Job** (`publications`), **All Contacts for this Job: Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Company | **All Contacts for this Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Placement | **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+
+Een automatisering die start wanneer er een match wordt aangemaakt, kan bijvoorbeeld **All Contacts for this Match: Company** gebruiken om elk contact bij het klantbedrijf dezelfde update te sturen.
+
 ## Instellingen
 
 - **Select an object**. Het recordtype om op te halen, met een **Search**-vak. Elke entry benoemt eronder zijn koppeling. Met Carerix gekoppeld bevat de lijst Candidates, Companies, Contacts, Emails, Lists, Matches, Meetings, Notes, Offices, Placements, Publications, Talent Pools, Tasks, Users en Vacancies. De eigen objecten van HireData worden niet aangeboden.
