@@ -7,9 +7,9 @@ keywords: ["email section", "email background", "section width", "section paddin
 
 A section is a band across the email. It holds the blocks a recipient reads, and it carries the background, the padding, and the border behind them. Every block in an email sits in one, so a section is the level you are working at whenever you are not inside a block.
 
-Sections are the only thing a [Template](/reference/email-builder/template) holds, and the **Template** panel is the only place you add one. Open **Blocks** there and click the **+** on any row. No menu opens, because a section is the only thing a Template takes. No section's own menu offers a Section either, so sections never nest.
+Sections are the only thing a [Template](/reference/email-builder/template) holds. Add one from the **Add** tab: drag **Section** or **Split section** from **Layout**, or one of the **Section templates**, onto the email. The **Blocks** list on the **Global** tab adds one too, without opening a menu. Sections only go at the top level of the email, so they never nest.
 
-The builder labels a section **Sections**, plural, wherever it names one, which is worth knowing before you go looking for a row that says which section you are on. [The breadcrumb](/reference/email-builder/template#the-breadcrumb) covers that.
+The breadcrumb and the **Blocks** list label a section **Sections**, plural, which is worth knowing before you go looking for a row that says which section you are on. [The breadcrumb](/reference/email-builder/template#the-breadcrumb) covers that.
 
 ## How it renders
 
@@ -24,20 +24,16 @@ A section with several blocks renders as a stack of rows that share one backgrou
 - **Background color** fills the band. It starts on the brand's surface colour, which the control names rather than showing as a hex code.
 - **Background image** takes a picture from the media library through **Choose image**, and it sits behind the whole band. The same picker offers the variables that carry an image, so the background can follow the brand.
 - **Blocks** lists what the section holds, in order. **+** opens the menu of blocks you can add, **−** deletes a row, and the handle on the left drags it.
-- **Spacing** holds three controls.
-  - **Margin** is the gap outside the band: **None**, **Normal**, **Large**, or **Custom** for a top and a bottom value in pixels.
-  - **Padding** is the gap inside it, with the same four choices and a box per side.
-  - **Width** sets how wide the blocks inside the section run: **Default**, **Large**, **Full**, or **Custom**, which opens a slider from 640 to 1240 pixels.
+- **Spacing** is one box with the margin above and below the band and the padding on each side. Type a value, or lock sides to change them together. **Spacing** on a selected section shows the same values on the canvas, with handles to drag.
+- **Width** is not set per section. One width applies to every section, under **All sections** on the **Global** tab. See [Settings for the whole email](/reference/email-builder/overview#settings-for-the-whole-email).
 - **Border** holds three controls.
   - **Border color** is a colour picker.
   - **Border width** is **None**, **Normal**, **Large**, or **Custom** for a value per side.
   - **Border radius** is the same four choices, for a value per corner.
 
-<img src="/images/email-builder/blocks/01-section-settings.png" alt="The Section settings panel showing Background color, Background image, the Blocks list, the Spacing group with Margin, Padding, and Width, and the Border group" width="384" />
-
 ## Related
 
 - [Email Builder: Overview](/reference/email-builder/overview) covers the builder, the toolbar, the theme, and every block type.
 - [Template](/reference/email-builder/template) is the only place a section can go.
-- [Two Columns](/reference/email-builder/blocks/columns) splits one section into two.
+- [Split section](/reference/email-builder/blocks/columns) splits one section into two.
 - [Variables](/reference/email-builder/variables) covers the image tokens the **Background image** picker offers.
