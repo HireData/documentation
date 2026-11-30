@@ -1,0 +1,93 @@
+---
+title: "Lire vos statistiques Mail : taux d'ouverture, taux de clic et désabonnements"
+sidebarTitle: "Statistiques Mail"
+description: "Ce que signifie chaque chiffre de l'app Mail, quelles ouvertures comptent, en quoi le taux de clic diffère du click-to-open et où trouver vos désabonnements."
+keywords:
+  - "statistiques mail"
+  - "statistiques e-mail"
+  - "taux d'ouverture"
+  - "taux de clic"
+  - "click-to-open"
+  - "ouvertures automatiques"
+  - "apple mail privacy protection"
+  - "ouvertures gmail"
+  - "top urls"
+  - "désabonnements"
+---
+
+L'app Mail montre les performances de chaque e-mail que vous envoyez depuis HireData : combien sont arrivés, ont été ouverts et cliqués, et combien de personnes se sont désabonnées. Ouvrez **Settings** › **Apps**, puis cliquez sur **View App** sur **Mail**.
+
+Choisissez une période en haut. Chaque chiffre porte sur les e-mails envoyés pendant cette période. La flèche à côté d'un chiffre indique dans quel sens il a évolué par rapport à la période précédente. Le vert signifie que l'évolution est bonne, le rouge qu'elle ne l'est pas. Un taux de désabonnement en baisse affiche donc une flèche verte vers le bas.
+
+## Les chiffres en haut
+
+| Chiffre | Ce qu'il mesure |
+| --- | --- |
+| **Delivery Rate** | Les e-mails envoyés qui ont atteint le serveur de messagerie du destinataire |
+| **Open Rate** | Les e-mails distribués qui ont été ouverts, sans les ouvertures automatiques (voir ci-dessous) |
+| **Click Rate** | Les e-mails distribués dans lesquels le destinataire a cliqué sur au moins un lien |
+| **Click-to-Open Rate** | Les e-mails ouverts dans lesquels le destinataire a cliqué sur au moins un lien |
+| **Unsubscribe Rate** | Les e-mails distribués qui ont mené à un désabonnement |
+| **Delivery Issue Rate** | Les e-mails qui n'ont pas atteint la boîte de réception : bounces, blocks et drops |
+| **Spam Report Rate** | Les e-mails distribués que le destinataire a signalés comme spam |
+| **Automated Opens** | Les e-mails ouverts qui ont aussi été ouverts automatiquement, par un client de messagerie ou un scanner. Ces ouvertures ne comptent pas dans le taux d'ouverture |
+| **Time to First Open** | Le temps moyen entre la distribution et la première ouverture. Affiché en heures au-delà de deux heures |
+| **Emails Per Recipient** | Le nombre moyen d'e-mails reçus par destinataire sur la période |
+
+Chaque chiffre compte un e-mail une seule fois. Un e-mail ouvert trois fois compte comme un e-mail ouvert, et le graphique **Activity** compte les e-mails ouverts et cliqués de la même façon.
+
+<Tip>
+  Survolez le nom d'un chiffre pour voir sa définition dans l'app.
+</Tip>
+
+## Quelles ouvertures comptent
+
+Un client de messagerie charge les images d'un e-mail à son ouverture, et HireData l'enregistre comme une ouverture. Certains clients chargent les images sans que personne ne lise l'e-mail, donc toutes les ouvertures enregistrées ne comptent pas.
+
+- **Comptées :** les ouvertures via Gmail et Yahoo. Tous deux chargent les images par leurs propres serveurs quand le destinataire ouvre l'e-mail.
+- **Exclues :** Apple Mail privacy protection, qui charge chaque e-mail à l'avance, et les ouvertures par des scanners de sécurité et d'autres bots. **Automated Opens** indique combien il y en a.
+
+Le taux d'ouverture est une estimation. Une ouverture comptée est un signal fort que quelqu'un a regardé l'e-mail, pas la preuve qu'il l'a lu.
+
+Les mêmes règles s'appliquent aux automatisations. Une automatisation qui démarre ou bifurque sur un e-mail ouvert ou cliqué ignore les ouvertures automatiques et les clics de bots ou de scanners.
+
+## Taux de clic ou click-to-open
+
+- **Click Rate** divise les e-mails cliqués par les e-mails distribués. Utilisez-le pour comparer vos envois entre eux.
+- **Click-to-Open Rate** divise les e-mails cliqués par les e-mails ouverts. Utilisez-le pour juger le contenu : parmi les personnes qui ont ouvert l'e-mail, combien ont trouvé quelque chose qui valait un clic.
+
+Quand davantage d'ouvertures comptent, le click-to-open baisse alors que les clics restent les mêmes. Comparez les taux de clic quand vous regardez une période plus longue.
+
+**Top URLs**, à côté de **Click Activity**, liste les liens les plus cliqués.
+
+## Désabonnements
+
+Un désabonnement compte dès que le destinataire le confirme sur la page de désabonnement. Cliquer sur le lien de désabonnement ouvre seulement cette page : cela ne compte pas comme un clic et ne marque pas l'e-mail comme cliqué.
+
+Cliquez sur **View Unsubscribes** sur le graphique **Activity** pour ouvrir **Settings** › **Unsubscribes**. Vous y trouvez chaque adresse e-mail et numéro de téléphone désabonné, avec **When**, **Address**, **Category** et **Reason**.
+
+- **Search addresses and reasons** retrouve une personne ou un motif.
+- **Category** filtre la liste, par exemple sur **Doesn't Want Emails**, **Spam Reported** ou les catégories WhatsApp **WhatsApp Blocked**, **WhatsApp Marketing Opt-out** et **Not Reachable on WhatsApp**.
+
+Pour bloquer vous-même une adresse, utilisez la **Block List** dans le menu des paramètres.
+
+## App Mail ou chiffres d'une automatisation
+
+L'app Mail compte chaque e-mail envoyé depuis votre espace de travail. La page d'une automatisation affiche **Mail Stats** pour cette seule automatisation, et ses pourcentages portent sur les e-mails envoyés, pas sur les e-mails distribués. Les deux ne correspondent donc pas toujours : comparez des chiffres comparables. La [tâche Send Email](/fr/reference/automations/tasks/send-email) explique les chiffres d'une automatisation.
+
+## Recompté le 30 octobre 2026
+
+Le 30 octobre 2026, HireData a commencé à compter les ouvertures Gmail et Yahoo et a recompté toutes les ouvertures passées de la même façon. Les taux d'ouverture des périodes passées sont donc plus élevés qu'avant : c'est la mesure corrigée, pas un changement soudain dans les performances de vos e-mails.
+
+- Les ouvertures Gmail et Yahoo entre le 8 septembre et le 30 octobre 2026 comptent dans les statistiques, mais les e-mails concernés restent affichés comme non ouverts.
+- Les automatisations n'ont pas réagi à ces ouvertures et ne seront pas rejouées.
+- Les e-mails marqués comme cliqués par un clic sur le lien de désabonnement avant le 30 octobre gardent ce statut.
+- Les désabonnements confirmés depuis le 8 septembre 2026 comptent à nouveau.
+
+La page des statistiques Mail est disponible uniquement en anglais.
+
+## Voir aussi
+
+- La [tâche Send Email](/fr/reference/automations/tasks/send-email) explique les chiffres sur la page d'une automatisation.
+- [Envoyer une newsletter par e-mail à votre audience](/fr/apps/messaging/emails/sending-an-email-newsletter-to-your-audience) couvre l'envoi à une liste plus large.
+- [Raisons d'annulation des exécutions](/fr/knowledge-base/run-cancellation-reasons) explique pourquoi un e-mail à une adresse désabonnée n'est pas envoyé.
