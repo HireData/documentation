@@ -5,9 +5,9 @@ description: "O bloco Two Columns no construtor de emails da HireData: os cinco 
 keywords: ["colunas de email", "duas colunas", "layout de colunas", "intervalo entre colunas", "lado a lado", "empilhamento"]
 ---
 
-Um bloco Two Columns coloca duas colunas lado a lado dentro de uma secção. Cada coluna contém os seus próprios blocos, por isso é assim que consegue uma imagem ao lado de um parágrafo, ou um parágrafo ao lado de um botão.
+Uma split section coloca duas colunas lado a lado numa faixa do email. Cada coluna contém os seus próprios blocos, por isso é assim que coloca uma imagem ao lado de um parágrafo, ou um parágrafo ao lado de um botão. O breadcrumb chama ao par de colunas **Two Columns**.
 
-Adicione-o a partir do menu **Blocks** de uma secção. Chega com as duas colunas já lá dentro.
+Arraste **Split section** em **Layout**, no separador **Add**, para o email. Chega com as duas colunas já lá dentro. O section template **Image and text** é uma split section com uma imagem à esquerda e um parágrafo à direita. Uma split section seleciona-se e move-se como um só bloco, e o menu dela contém o layout e o intervalo. As colunas em emails criados antes do novo construtor mantêm-se e funcionam da mesma forma.
 
 ## Como é renderizado {#how-it-renders}
 
@@ -34,7 +34,7 @@ Num ecrã com menos de 480 píxeis de largura deixam de ser colunas. A da esquer
 
 Um bloco Two Columns contém sempre exatamente duas colunas. Nada adiciona uma terceira e nada remove uma, as listas **Blocks** de cada coluna só adicionam blocos dentro dessa coluna, e o breadcrumb salta por completo o nível da coluna. Três colunas lado a lado não é um layout que o construtor de emails consiga fazer.
 
-Uma coluna aceita menos tipos de bloco do que uma secção. O seu menu oferece Paragraph, Heading, Image, Socials, Button e HTML. Não tem Two Columns, nem Form, nem Signature, por isso as colunas nunca se aninham.
+Uma coluna aceita menos tipos de blocos do que uma secção. O menu dela oferece Paragraph, Heading, Image, Socials, Button, HTML, Divider e Whitespace. Não tem Two Columns, nem Form, nem Signature, por isso as colunas nunca se aninham.
 
 Fora do construtor a regra é imposta à entrada. Um template de email enviado para a API da HireData com um bloco de colunas que não contenha exatamente duas colunas é rejeitado com "A columns block must contain exactly two column blocks."
 

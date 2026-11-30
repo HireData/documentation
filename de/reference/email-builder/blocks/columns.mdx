@@ -5,9 +5,9 @@ description: "Der Two-Columns-Block im HireData-E-Mail-Builder: die fünf Layout
 keywords: ["e-mail-spalten", "zwei spalten", "spaltenlayout", "e-mail-zwischenraum", "nebeneinander", "stapeln"]
 ---
 
-Ein Two-Columns-Block stellt zwei Spalten nebeneinander in eine Sektion. Jede Spalte enthält ihre eigenen Blöcke, so bekommen Sie also ein Bild neben einem Absatz oder einen Absatz neben einem Button.
+Eine Split section setzt zwei Spalten nebeneinander in ein Band der E-Mail. Jede Spalte enthält ihre eigenen Blöcke, so bekommen Sie ein Bild neben einen Absatz oder einen Absatz neben eine Schaltfläche. Die Breadcrumb nennt das Spaltenpaar **Two Columns**.
 
-Fügen Sie ihn aus dem **Blocks**-Menü einer Sektion hinzu. Er kommt mit beiden Spalten bereits darin an.
+Ziehen Sie **Split section** unter **Layout** im Tab **Add** auf die E-Mail. Sie kommt mit beiden Spalten bereits darin. Die Section template **Image and text** ist eine Split section mit einem Bild links und einem Absatz rechts. Eine Split section wird als ein Block ausgewählt und verschoben, und ihr Menü enthält das Layout und den Zwischenraum. Spalten in E-Mails, die vor dem neuen Builder erstellt wurden, bleiben erhalten und funktionieren genauso.
 
 ## Wie er gerendert wird {#how-it-renders}
 
@@ -34,7 +34,7 @@ Auf einem Bildschirm schmaler als 480 Pixel hören sie auf, Spalten zu sein. Die
 
 Ein Two-Columns-Block enthält immer genau zwei Spalten. Nichts fügt eine dritte hinzu und nichts entfernt eine, die **Blocks**-Listen beider Spalten fügen nur Blöcke innerhalb dieser Spalte hinzu, und die Breadcrumb überspringt die Spaltenebene ganz. Drei Spalten nebeneinander sind kein Layout, das der E-Mail-Builder bauen kann.
 
-Eine Spalte akzeptiert weniger Arten von Blöcken als eine Sektion. Ihr Menü bietet Paragraph, Heading, Image, Socials, Button und HTML an. Es gibt kein Two Columns, kein Form und keine Signature, Spalten verschachteln also nie.
+Eine Spalte nimmt weniger Blockarten auf als eine Sektion. Ihr Menü bietet Paragraph, Heading, Image, Socials, Button, HTML, Divider und Whitespace. Es gibt kein Two Columns, kein Form und keine Signature, Spalten werden also nie verschachtelt.
 
 Außerhalb des Builders wird die Regel beim Eingang durchgesetzt. Eine E-Mail-Vorlage, die an die HireData-API gesendet wird und einen Spaltenblock enthält, der nicht genau zwei Spaltenblöcke enthält, wird abgelehnt mit "A columns block must contain exactly two column blocks."
 
