@@ -1,0 +1,96 @@
+---
+title: "Laisser les candidats changer de langue pendant une conversation de formulaire WhatsApp"
+sidebarTitle: "Changer de langue"
+description: "Les candidats peuvent poursuivre une conversation de formulaire WhatsApp dans une autre langue dans laquelle votre formulaire est disponible. Découvrez ce qui change, ce qui reste identique et ce dont votre formulaire a besoin."
+keywords:
+  - "langue"
+  - "changer de langue"
+  - "modifier la langue"
+  - "traduction"
+  - "multilingue"
+  - "formulaire whatsapp"
+  - "présélection"
+  - "langue de la conversation"
+---
+
+Tous les candidats ne sont pas à l'aise dans la langue dans laquelle votre formulaire commence. Pendant une conversation de formulaire sur WhatsApp, un candidat peut passer à une autre langue dans laquelle votre formulaire est disponible, et le reste de la conversation suit.
+
+## Comment ça marche
+
+Quand un candidat demande à continuer dans une autre langue, ou répond simplement dans une autre langue, HireData :
+
+1. Le reconnaît dans la dernière réponse du candidat. Cela fonctionne aussi dans le tout premier message qu'il envoie.
+2. Passe à cette langue, si votre formulaire est disponible dans cette langue.
+3. Pose les questions suivantes dans la nouvelle langue, y compris les options de réponse, les réponses automatiques, les rappels comme le message qui demande un CV, et la fin.
+4. Garde cette langue pour le reste de la conversation.
+
+Le candidat peut revenir à tout moment à la langue d'origine du formulaire.
+
+## Ce dont votre formulaire a besoin
+
+Un candidat peut passer :
+
+- à la langue dans laquelle le formulaire a été rédigé, et
+- à chaque langue pour laquelle le formulaire a une traduction.
+
+Une variante régionale compte comme la même langue. Un candidat qui demande l'anglais britannique reçoit votre traduction anglaise.
+
+Ajoutez des traductions dans l'éditeur de formulaires sous **Manage Languages** > **New Translation**. Vous pouvez traduire à la main ou cliquer sur **Create AI translation**. Voir [Langues et traductions](/fr/reference/forms/overview#localization).
+
+<img
+  src="/images/forms-builder/27-translation-editor.png"
+  alt="Le panneau New Translation avec le néerlandais sélectionné, le bouton Create AI translation, le groupe Settings et le premier champ déplié sur Question, Description, Min Label et Max Label"
+  width="480"
+/>
+
+<Warning>
+  Si un candidat demande une langue pour laquelle votre formulaire n'a pas de traduction, la conversation reste dans la langue actuelle. HireData ne traduit pas un formulaire à la volée.
+</Warning>
+
+## Ce qui ne change pas après un changement de langue
+
+Changer de langue ne change que la langue. Tout le reste continue comme avant :
+
+- les réponses que le candidat a déjà données
+- les questions du formulaire et leur ordre
+- la logique de votre formulaire
+- vos paramètres d'évaluation, comme les questions éliminatoires et le scoring
+
+## Voir quand un candidat a changé de langue
+
+Chaque changement est enregistré dans l'activité de la réponse au formulaire, avec la langue précédente et la nouvelle. Rien n'est enregistré si un candidat demande la langue déjà utilisée.
+
+## Ce qui ne déclenche pas de changement
+
+HireData regarde ce que le candidat veut maintenant, pas chaque mention d'une langue. Il n'y a pas de changement quand :
+
+- le candidat a demandé une langue dans un message précédent, et non dans sa dernière réponse
+- le candidat cite un texte dans une autre langue
+- le candidat répond à une question sur ses compétences linguistiques, par exemple « Je parle allemand et anglais »
+
+## Bon à savoir
+
+- **La langue de la conversation n'est pas la langue préférée du candidat dans votre ATS.** Un changement modifie la langue de cette conversation et de cette réponse. Il ne met pas à jour la langue préférée du candidat dans Carerix.
+- **Le début de la conversation ne change pas.** Le premier message WhatsApp part toujours dans la langue du modèle que vous envoyez. Un changement ne modifie que ce qui suit.
+- **Il n'y a pas de question de langue séparée.** Les candidats changent de langue en le demandant dans le chat. Vous n'avez pas besoin d'ajouter un champ pour cela.
+
+## Essayez vous-même
+
+Ouvrez votre formulaire, allez dans **Conversational Preview**, laissez le sélecteur de langue sur la langue du formulaire et cliquez sur **Start Testing**. Répondez par exemple « Can we continue in English? ». La question suivante arrive en anglais si votre formulaire a une traduction anglaise.
+
+<img
+  src="/images/forms-builder/testing/02-conversational-preview-start.png"
+  alt="L'écran de démarrage de la Conversational Preview avec le sélecteur de langue, la section Objects, le champ facultatif pour un premier message et le bouton Start Testing"
+  width="480"
+/>
+
+## Exemple
+
+Vous envoyez un formulaire de présélection en portugais, et le formulaire a aussi une traduction anglaise. Un candidat répond qu'il préfère continuer en anglais. Les questions suivantes arrivent en anglais, les réponses déjà données sont conservées et la réponse est toujours évaluée. S'il demande ensuite à revenir au portugais, le formulaire repasse au portugais sans rien perdre.
+
+## Voir aussi
+
+- [Utiliser des formulaires dans les conversations WhatsApp](/fr/apps/messaging/whatsapp/how-to-use-forms-in-whatsapp-conversations)
+- [Langues et traductions dans l'éditeur de formulaires](/fr/reference/forms/overview#localization)
+- [Aperçus](/fr/reference/forms/testing/previews)
+- [Définir une langue par défaut et un ton de voix pour l'IA](/fr/settings/setting-a-default-language-and-ai-tone-of-voice)
