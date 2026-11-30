@@ -77,6 +77,24 @@ Safety limits in HireData prevent your automations from overwhelming contacts wi
 
 ![Cooling-off period setting](/images/intercom/72970342-image.png)
 
+## Sending pace per email provider
+
+Besides the limits you set, HireData paces every email it sends. Large mailbox providers then accept your emails instead of treating a burst as spam. You can't change this pace, and **Ignore all safety limits** doesn't switch it off.
+
+| Recipient's email provider | Pace |
+| --- | --- |
+| Gmail (gmail.com, googlemail.com) | 60 emails per minute |
+| Outlook (outlook, hotmail, live and msn addresses) | 60 emails per minute |
+| Yahoo (yahoo, ymail.com, rocketmail.com) | 100 emails per hour |
+| AOL (aol.com, verizon.net) | 100 emails per hour |
+| Every other domain | 100 emails per minute |
+
+An email above the pace isn't lost. It waits and goes out in the next window. A large send to one provider, such as a newsletter to many Yahoo addresses, can therefore take hours to go out completely.
+
+When a provider temporarily blocks HireData's sending servers, HireData sends through a backup server instead. If every server is blocked for that provider, the email waits until the block is lifted and then goes out.
+
+Recipients who report your email as spam, and addresses that don't exist, are added to **Settings** › **Unsubscribes** automatically. See [Unsubscribes](/apps/messaging/emails/read-your-mail-statistics#unsubscribes).
+
 ## How to adjust your safety limits
 
 <Steps>

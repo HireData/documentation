@@ -77,6 +77,24 @@ Les limites de sécurité dans HireData empêchent vos automatisations de submer
 
 ![Paramètre de période de temporisation](/images/intercom/72970342-image.png)
 
+## Rythme d'envoi par fournisseur de messagerie
+
+En plus des limites que vous définissez, HireData envoie chaque e-mail à un rythme fixe. Les grands fournisseurs de messagerie acceptent alors vos e-mails au lieu de traiter un pic comme du spam. Vous ne pouvez pas modifier ce rythme, et **Ignore all safety limits** ne le désactive pas.
+
+| Fournisseur du destinataire | Rythme |
+| --- | --- |
+| Gmail (gmail.com, googlemail.com) | 60 e-mails par minute |
+| Outlook (adresses outlook, hotmail, live et msn) | 60 e-mails par minute |
+| Yahoo (yahoo, ymail.com, rocketmail.com) | 100 e-mails par heure |
+| AOL (aol.com, verizon.net) | 100 e-mails par heure |
+| Tout autre domaine | 100 e-mails par minute |
+
+Un e-mail au-delà du rythme n'est pas perdu. Il attend et part dans la fenêtre suivante. Un gros envoi vers un seul fournisseur, comme une newsletter à de nombreuses adresses Yahoo, peut donc prendre des heures avant d'être entièrement parti.
+
+Quand un fournisseur bloque temporairement les serveurs d'envoi de HireData, HireData envoie par un serveur de secours. Si tous les serveurs sont bloqués pour ce fournisseur, l'e-mail attend la levée du blocage, puis part.
+
+Les destinataires qui signalent votre e-mail comme spam, et les adresses qui n'existent pas, sont ajoutés automatiquement à **Settings** › **Unsubscribes**. Voir [Désabonnements](/fr/apps/messaging/emails/read-your-mail-statistics#désabonnements).
+
 ## Comment ajuster vos limites de sécurité
 
 <Steps>

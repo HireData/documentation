@@ -77,6 +77,24 @@ Die Sicherheitslimits in HireData verhindern, dass Ihre Automatisierungen Kontak
 
 ![Cooling-off period setting](/images/intercom/72970342-image.png)
 
+## Versandtempo pro E-Mail-Anbieter
+
+Zusätzlich zu den Limits, die Sie festlegen, versendet HireData jede E-Mail in einem festen Tempo. Große Mailanbieter nehmen Ihre E-Mails dann an, statt eine Spitze als Spam zu behandeln. Sie können dieses Tempo nicht ändern, und **Ignore all safety limits** schaltet es nicht aus.
+
+| E-Mail-Anbieter des Empfängers | Tempo |
+| --- | --- |
+| Gmail (gmail.com, googlemail.com) | 60 E-Mails pro Minute |
+| Outlook (Outlook-, Hotmail-, Live- und MSN-Adressen) | 60 E-Mails pro Minute |
+| Yahoo (yahoo, ymail.com, rocketmail.com) | 100 E-Mails pro Stunde |
+| AOL (aol.com, verizon.net) | 100 E-Mails pro Stunde |
+| Jede andere Domain | 100 E-Mails pro Minute |
+
+Eine E-Mail über dem Tempo geht nicht verloren. Sie wartet und wird im nächsten Zeitfenster versendet. Ein großer Versand an einen Anbieter, etwa ein Newsletter an viele Yahoo-Adressen, kann deshalb Stunden dauern, bis alles verschickt ist.
+
+Wenn ein Anbieter die Versandserver von HireData vorübergehend sperrt, versendet HireData über einen Ersatzserver. Sind alle Server für diesen Anbieter gesperrt, wartet die E-Mail, bis die Sperre aufgehoben ist, und wird dann versendet.
+
+Empfänger, die Ihre E-Mail als Spam melden, und Adressen, die nicht existieren, landen automatisch unter **Settings** › **Unsubscribes**. Siehe [Abmeldungen](/de/apps/messaging/emails/read-your-mail-statistics#abmeldungen).
+
 ## So passen Sie Ihre Sicherheitslimits an
 
 <Steps>
