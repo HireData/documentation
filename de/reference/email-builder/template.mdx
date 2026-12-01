@@ -1,40 +1,45 @@
 ---
 title: "Template"
 sidebarTitle: "Template"
-description: "Die Wurzel einer HireData-E-Mail. Wie Template, Sektionen und Blöcke ineinander verschachtelt sind, wie die Breadcrumb zwischen ihnen wechselt und die Einstellungen für die ganze E-Mail."
-keywords: ["e-mail-vorlage", "e-mail-hierarchie", "sektionen", "breadcrumb", "linkfarbe", "e-mail-hintergrund", "utm-kampagne"]
+description: "Die Wurzel einer HireData-E-Mail. Wie Template, Sektionen und Blöcke verschachtelt sind, die Breadcrumb im Tab Styles und die Einstellungen im Tab Global, die für die ganze E-Mail gelten."
+keywords:
+  - "e-mail-vorlage"
+  - "e-mail-hierarchie"
+  - "sektionen"
+  - "breadcrumb"
+  - "linkfarbe"
+  - "e-mail-hintergrund"
+  - "utm-kampagne"
 ---
 
 Template ist die E-Mail selbst. Es sitzt an der Wurzel von allem, was Sie im E-Mail-Builder bauen, es enthält die Sektionen, und seine Einstellungen gelten für jeden Block darin.
 
-Sie fügen nie ein Template hinzu und können keines löschen. Kein Menü im Builder bietet ein Template an, und keine **Blocks**-Liste enthält eines. Jede E-Mail hat vom Moment ihrer Erstellung an genau eines, weshalb die Breadcrumb immer dort beginnt.
+Sie fügen nie ein Template hinzu und können keines löschen. Kein Menü im Builder bietet ein Template an, und keine **Blocks**-Liste enthält eines. Jede E-Mail hat ab dem Moment, in dem Sie sie erstellen, genau eines, und seine Einstellungen finden Sie im Tab **Global** der Seitenleiste.
 
 ## Wie eine E-Mail verschachtelt ist {#how-an-email-nests}
 
 Drei Ebenen und eine Ausnahme.
 
-- **Template** enthält Sektionen und sonst nichts. Die **Blocks**-Liste im Template-Panel fügt eine Sektion hinzu, ohne ein Menü zu öffnen, denn eine Sektion ist das Einzige, was es akzeptiert.
-- Eine **Sektion** ist ein Band quer über die E-Mail. Sie enthält die Blöcke, die ein Empfänger liest: Paragraph, Heading, Two Columns, Form, Image, Socials, Button, HTML und Signature.
-- Ein **Two Columns**-Block ist die Ausnahme. Er sitzt in einer Sektion, kommt mit genau zwei Spalten darin an, und jede Spalte enthält ihre eigenen Blöcke. Eine Spalte akzeptiert weniger Arten von Blöcken als eine Sektion: kein Two Columns, kein Form, keine Signature.
+- **Template** enthält Sektionen und sonst nichts. Fügen Sie eine Sektion über den Tab **Add** hinzu oder mit der **Blocks**-Liste im Tab **Global**, die eine hinzufügt, ohne ein Menü zu öffnen.
+- Eine **Sektion** ist ein Band über die E-Mail. Sie enthält die Blöcke, die ein Empfänger liest: Paragraph, Heading, Form, Image, Socials, Button, HTML, Divider, Whitespace und Signature.
+- Eine **Split section** ist die Ausnahme. Sie ist eine Sektion mit zwei Spalten nebeneinander, die Sie über den Tab **Add** unter **Layout** hinzufügen, und jede Spalte enthält ihre eigenen Blöcke. Eine Spalte nimmt weniger Blockarten auf als eine Sektion: kein Form und keine Signature.
 
 [Einen Block auswählen](/de/reference/email-builder/overview#choosing-a-block) listet jeden Block auf und wo Sie ihn platzieren können.
 
 ## Die Breadcrumb {#the-breadcrumb}
 
-Über dem Einstellungspanel steht eine Breadcrumb, die alles benennt, was den ausgewählten Block enthält. Wählen Sie eine Zeile einer Signatur aus, und Sie bekommen alle vier Ebenen.
+Wählen Sie einen Block aus, und eine Breadcrumb über seinen Einstellungen im Tab **Styles** nennt alles, was ihn enthält. Wählen Sie eine Zeile einer Signature aus, und sie lautet `Sections > Signature > Paragraph`.
 
-<img src="/images/email-builder/02-breadcrumb.png" alt="Die Breadcrumb des Einstellungspanels mit Template, dann Sections, dann Signature, dann Paragraph, wobei Paragraph als aktuelle Ebene ausgegraut ist" width="402" />
-
-Jede Ebene außer der, auf der Sie sich befinden, ist eine Schaltfläche. Klicken Sie auf **Sections** für die Sektion, die den Block enthält, und auf **Template** für die E-Mail als Ganzes. Die E-Mail auf der linken Seite bewegt sich nicht. Nur das Panel ändert sich.
+Jede Ebene außer der, auf der Sie sich befinden, ist eine Schaltfläche. Klicken Sie auf **Sections** für die Sektion, die den Block enthält. Die E-Mail selbst steht nicht in der Breadcrumb: Ihre Einstellungen finden Sie im Tab **Global**.
 
 Zwei Dinge daran sind es wert, sie zu kennen, bevor sie Sie stolpern lassen.
 
 - **Eine einzelne Sektion trägt das Label "Sections", im Plural.** So steht es in der Breadcrumb und in jeder Zeile der Template-**Blocks**-Liste, sodass eine Liste von fünf Sektionen fünf Zeilen sind, die alle "Sections" lauten. Der Plural ist das Label für den Blocktyp und keine Anzahl, und er verrät Ihnen nie, in welcher Sektion Sie sich befinden. Die E-Mail auf der linken Seite tut es.
-- **Es gibt keine Spaltenebene.** Wählen Sie einen Block in einer Spalte aus, und die Breadcrumb lautet `Template > Sections > Two Columns` und dann direkt der Block. Eine Spalte hat kein eigenes Einstellungspanel, es fehlt also nichts in der Kette.
+- **Es gibt keine Spaltenebene.** Wählen Sie einen Block in einer Spalte aus, und die Breadcrumb lautet `Sections > Two Columns` und dann direkt der Block. Eine Spalte hat kein eigenes Einstellungspanel, es fehlt also nichts in der Kette.
 
 ## Einstellungen {#settings}
 
-Klicken Sie auf **Template** in der Breadcrumb, und das Panel füllt sich mit den Einstellungen für die ganze E-Mail. Es ist die eine Ebene, die Sie nicht durch Klicken auf die E-Mail selbst erreichen können, denn ein Klick neben einen Block wählt die Sektion statt des Templates aus.
+Der Tab **Global** enthält die Einstellungen für die ganze E-Mail. Er öffnet sich, wenn nichts ausgewählt ist, und Sie können ihn jederzeit anklicken. Unter den Template-Einstellungen steht **All sections**, das alle Sektionen auf einmal ändert. Siehe [Sektionen](/de/reference/email-builder/sections).
 
 - **Background color** liegt hinter jeder Sektion, es ist also das, was ein Empfänger um sie herum und in den Lücken dazwischen sieht. Es beginnt mit der Hintergrundfarbe der Marke, die das Bedienelement benennt, statt sie als Hex-Code zu zeigen.
 - **Links** enthält **Link color** und **Underlined**. Beide gelten für jeden Link in der E-Mail. Ein Paragraph kann beide überschreiben, und seine eigene **Links**-Gruppe bietet **Inherit** als dritte Wahl, damit er die Entscheidung zurückgeben kann.
@@ -49,7 +54,7 @@ Klicken Sie auf **Template** in der Breadcrumb, und das Panel füllt sich mit de
 Drei Einstellungen entscheiden, wie eine E-Mail gestylt wird, und sie erreichen unterschiedliche Blöcke. Sie zu verwechseln ist der übliche Grund, warum eine Änderung an einer Stelle landet, die Sie nicht erwartet haben.
 
 - **Brand**, in der Toolbar, stylt die **ganze E-Mail** neu. Jede Farbe und Schriftart, die noch auf einem Theme-Wert steht, ändert sich auf einmal, in Blöcken, die Sie vor Wochen geschrieben haben, genauso wie in Blöcken, die Sie als Nächstes hinzufügen. Der Wechsel einer E-Mail von einer Marke zur anderen verschiebt ihren Sektionshintergrund, ihre Buttonfarbe und ihre Überschriftenfarbe zusammen.
-- **Theme**, in den Template-Einstellungen, erreicht **nur Blöcke, die Sie danach hinzufügen**. Das Panel sagt es selbst: "Will be applied to newly added blocks." Setzen Sie dort den Sektionshintergrund, und jede Sektion, die Sie von da an hinzufügen, beginnt damit. Sektionen, die bereits in der E-Mail sind, behalten, was sie haben.
+- **Theme**, in den Template-Einstellungen im Tab **Global**, erreicht **nur Blöcke, die Sie danach hinzufügen**. Das Panel sagt es selbst: "Will be applied to newly added blocks." Setzen Sie dort den Sektionshintergrund, und jede Sektion, die Sie von da an hinzufügen, beginnt damit. Sektionen, die bereits in der E-Mail sind, behalten, was sie haben.
 - **Ein Wert, den Sie selbst auf einem Block setzen**, erreicht **nur diesen Block** und nimmt ihn dauerhaft aus der Reichweite der Marke. Das Bedienelement benennt keinen Theme-Wert mehr, sondern zeigt Ihre Farbe, und ein späterer Markenwechsel lässt sie, wo Sie sie hingesetzt haben.
 
 Das Panel sagt Ihnen also, was was ist. Ein Bedienelement mit "Theme: Palette Surface Color" folgt noch der Marke. Eines mit `#ff0000` nicht.
@@ -64,5 +69,5 @@ Das Panel sagt Ihnen also, was was ist. Ein Bedienelement mit "Theme: Palette Su
 
 - [E-Mail-Builder: Überblick](/de/reference/email-builder/overview) behandelt die Arbeitsfläche, die Toolbar, das Theme und das Speichern.
 - [Sektion](/de/reference/email-builder/sections) ist das Band, das alles enthält, was ein Empfänger liest.
-- [Two Columns](/de/reference/email-builder/blocks/columns) erklärt den einen Block, der weiter verschachtelt.
+- [Split section](/de/reference/email-builder/blocks/columns) erklärt den einen Block, der weiter verschachtelt.
 - [Paragraph](/de/reference/email-builder/blocks/paragraph) behandelt die Linkfarbe pro Block, die das Template überschreibt.

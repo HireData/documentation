@@ -1,13 +1,20 @@
 ---
-title: "Two Columns"
-sidebarTitle: "Two Columns"
-description: "Le bloc Two Columns dans l'éditeur d'e-mails HireData : les cinq dispositions, l'écart, ce que chaque colonne peut contenir, et comment la paire se comporte sur un téléphone."
-keywords: ["colonnes d'e-mail", "deux colonnes", "disposition en colonnes", "écart", "côte à côte", "empilement"]
+title: "Split section"
+sidebarTitle: "Split section"
+description: "La split section dans l'éditeur d'e-mails HireData : deux colonnes côte à côte, les cinq dispositions, l'écart, ce que chaque colonne peut contenir et comment la paire se comporte sur un téléphone."
+keywords:
+  - "colonnes d'e-mail"
+  - "deux colonnes"
+  - "split section"
+  - "disposition en colonnes"
+  - "écart"
+  - "côte à côte"
+  - "empilement"
 ---
 
-Un bloc Two Columns place deux colonnes côte à côte dans une même section. Chaque colonne contient ses propres blocs, c'est donc ainsi que vous obtenez une image à côté d'un paragraphe, ou un paragraphe à côté d'un bouton.
+Une split section place deux colonnes côte à côte dans une bande de l'e-mail. Chaque colonne contient ses propres blocs : c'est ainsi que vous placez une image à côté d'un paragraphe, ou un paragraphe à côté d'un bouton. Le fil d'Ariane appelle la paire de colonnes **Two Columns**.
 
-Ajoutez-le depuis le menu **Blocks** d'une section. Il arrive avec ses deux colonnes déjà à l'intérieur.
+Faites glisser **Split section** sous **Layout**, dans l'onglet **Add**, sur l'e-mail. Elle arrive avec ses deux colonnes déjà en place. Le section template **Image and text** est une split section avec une image à gauche et un paragraphe à droite. Une split section se sélectionne et se déplace comme un seul bloc, et son menu contient la disposition et l'écart. Les colonnes des e-mails créés avant le nouvel éditeur sont conservées et fonctionnent de la même façon.
 
 ## Comment il s'affiche {#how-it-renders}
 
@@ -34,7 +41,7 @@ Sur un écran de moins de 480 pixels de large, elles cessent d'être des colonne
 
 Un bloc Two Columns contient toujours exactement deux colonnes. Rien n'en ajoute une troisième et rien n'en retire une, les listes **Blocks** de chaque colonne n'ajoutent des blocs qu'à l'intérieur de cette colonne, et le fil d'Ariane saute entièrement le niveau colonne. Trois colonnes côte à côte n'est pas une disposition que l'éditeur d'e-mails peut produire.
 
-Une colonne accepte moins de types de blocs qu'une section. Son menu propose Paragraph, Heading, Image, Socials, Button et HTML. Elle n'a pas de Two Columns, pas de Form et pas de Signature, donc les colonnes ne s'emboîtent jamais.
+Une colonne accepte moins de types de blocs qu'une section. Son menu propose Paragraph, Heading, Image, Socials, Button, HTML, Divider et Whitespace. Il n'y a ni Two Columns, ni Form, ni Signature, donc les colonnes ne s'emboîtent jamais.
 
 Hors de l'éditeur, la règle est appliquée à l'entrée. Un modèle d'e-mail envoyé à l'API HireData avec un bloc de colonnes qui ne contient pas exactement deux colonnes est rejeté avec « A columns block must contain exactly two column blocks. »
 

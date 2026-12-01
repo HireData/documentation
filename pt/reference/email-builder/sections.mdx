@@ -7,9 +7,9 @@ keywords: ["secção de email", "fundo do email", "largura da secção", "paddin
 
 Uma secção é uma faixa ao longo do email. Contém os blocos que um destinatário lê, e carrega o fundo, o padding e a borda por trás deles. Todos os blocos de um email ficam numa, por isso a secção é o nível em que está a trabalhar sempre que não está dentro de um bloco.
 
-As secções são a única coisa que um [Template](/pt/reference/email-builder/template) contém, e o painel **Template** é o único sítio onde adiciona uma. Abra aí **Blocks** e clique no **+** em qualquer linha. Não abre nenhum menu, porque uma secção é a única coisa que um Template aceita. O menu de nenhuma secção oferece uma Section, por isso as secções nunca se aninham.
+As secções são a única coisa que um [Template](/pt/reference/email-builder/template) contém. Adicione uma a partir do separador **Add**: arraste **Section** ou **Split section** em **Layout**, ou um dos **Section templates**, para o email. A lista **Blocks** no separador **Global** também adiciona uma, sem abrir um menu. As secções ficam apenas no nível superior do email, por isso nunca se aninham.
 
-O construtor rotula uma secção como **Sections**, no plural, onde quer que nomeie uma, o que vale a pena saber antes de ir à procura de uma linha que diga em que secção está. [O breadcrumb](/pt/reference/email-builder/template#the-breadcrumb) cobre isso.
+O breadcrumb e a lista **Blocks** rotulam uma secção como **Sections**, no plural, o que vale a pena saber antes de ir à procura de uma linha que diga em que secção está. [O breadcrumb](/pt/reference/email-builder/template#the-breadcrumb) explica isso.
 
 ## Como é renderizada
 
@@ -24,20 +24,16 @@ Uma secção com vários blocos renderiza-se como uma pilha de filas que partilh
 - **Background color** preenche a faixa. Começa na cor de superfície da marca, que o controlo nomeia em vez de mostrar como código hexadecimal.
 - **Background image** recebe uma imagem da Media Library através de **Choose image**, e fica atrás da faixa inteira. O mesmo seletor oferece as variáveis que carregam uma imagem, para que o fundo possa seguir a marca.
 - **Blocks** lista o que a secção contém, por ordem. **+** abre o menu de blocos que pode adicionar, **−** elimina uma linha, e a pega à esquerda arrasta-a.
-- **Spacing** contém três controlos.
-  - **Margin** é o espaço fora da faixa: **None**, **Normal**, **Large** ou **Custom**, para um valor superior e um inferior em píxeis.
-  - **Padding** é o espaço dentro dela, com as mesmas quatro escolhas e uma caixa por lado.
-  - **Width** define a largura a que correm os blocos dentro da secção: **Default**, **Large**, **Full** ou **Custom**, que abre um slider de 640 a 1240 píxeis.
+- **Spacing** é uma caixa com a margem acima e abaixo da faixa e o espaçamento interior de cada lado. Escreva um valor, ou bloqueie lados para os alterar em conjunto. **Spacing** numa secção selecionada mostra os mesmos valores no canvas, com pegas para arrastar.
+- **Width** não se define por secção. Uma largura aplica-se a todas as secções, em **All sections** no separador **Global**. Veja [Definições de todo o email](/pt/reference/email-builder/overview).
 - **Border** contém três controlos.
   - **Border color** é um seletor de cor.
   - **Border width** é **None**, **Normal**, **Large** ou **Custom**, para um valor por lado.
   - **Border radius** são as mesmas quatro escolhas, para um valor por canto.
 
-<img src="/images/email-builder/blocks/01-section-settings.png" alt="O painel de definições da Section a mostrar Background color, Background image, a lista Blocks, o grupo Spacing com Margin, Padding e Width, e o grupo Border" width="384" />
-
 ## Relacionados
 
 - [Email Builder: Visão geral](/pt/reference/email-builder/overview) cobre o construtor, a barra de ferramentas, o tema e todos os tipos de bloco.
 - [Template](/pt/reference/email-builder/template) é o único sítio onde uma secção pode ir.
-- [Two Columns](/pt/reference/email-builder/blocks/columns) divide uma secção em duas.
+- [Split section](/pt/reference/email-builder/blocks/columns) divide uma secção em duas.
 - [Variáveis](/pt/reference/email-builder/variables) cobre os tokens de imagem que o seletor de **Background image** oferece.
