@@ -83,6 +83,15 @@ Same as above, but checks the business phone number first:
 
 ![The phoneOrMobileNumberBusiness combined field in the variable picker](/images/intercom/157629145-Screenshot-2026-07-06-at-12_25_00.png)
 
+## Default recipient and filters
+
+**Any Email Address** and **Any Phone Number** are the default recipient fields when you pick a Carerix candidate, contact or user in a **Send Email** or **Send Survey** step. Steps that already existed keep the field they had. Select the recipient again to switch to the combined field.
+
+You can also filter on both fields:
+
+- In a scheduled automation, a **Loop** or a **Find** step, the filter checks every field behind the combined field. Filter on **Any Phone Number** or **Any Email Address** to keep only people you can actually reach. Scheduling can take a little longer, because HireData fetches the extra fields from Carerix.
+- In an automation that starts on an event, the filter checks the first value HireData finds, in the order above.
+
 ## Match
 
 ### modifiedOrCreatedBy
