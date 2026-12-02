@@ -16,6 +16,20 @@ keywords:
 
 Après l'enregistrement, le sélecteur **Next step** s'ouvre pour la première étape à l'intérieur de la boucle.
 
+## Boucles suggérées pour les enregistrements Carerix
+
+Quand l'automatisation démarre depuis un enregistrement Carerix, ou qu'une étape précédente en apporte un, le panneau propose aussi des boucles toutes prêtes sur les enregistrements qui y sont liés. Dans le nouvel éditeur d'automatisations, elles se trouvent sous **Suggested loops**, avec une zone **Search suggested loops**. Choisissez-en une et l'objet, le filtre et l'output variable sont remplis pour vous.
+
+| Enregistrement de l'automatisation | Boucles suggérées (output variable) |
+| --- | --- |
+| Candidate | **All Matches for this Candidate** (`matches`), **All Placements for this Candidate** (`placements`) |
+| Match | **All Matches for this Candidate** (`matches`), **All Matches for this Job** (`matches`), **All Contacts for this Match: Company** (`contacts`) |
+| Job | **All Matches for this Job** (`matches`), **All Publications for this Job** (`publications`), **All Contacts for this Job: Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Company | **All Contacts for this Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Placement | **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+
+Par exemple, une automatisation qui démarre quand un match est créé peut utiliser **All Contacts for this Match: Company** pour envoyer la même mise à jour à chaque contact de l'entreprise cliente.
+
 ## Paramètres
 
 - **Select an object**. Le type d'enregistrement à récupérer, avec une zone **Search**. Chaque entrée nomme sa connexion en dessous. Avec Carerix connecté, la liste contient Candidates, Companies, Contacts, Emails, Lists, Matches, Meetings, Notes, Offices, Placements, Publications, Talent Pools, Tasks, Users et Vacancies. Les objets propres à HireData ne sont pas proposés.

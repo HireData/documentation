@@ -16,6 +16,20 @@ keywords:
 
 After you save, the **Next step** picker opens for the first step inside the loop.
 
+## Suggested loops for Carerix records
+
+When the automation starts from a Carerix record, or an earlier step brings one in, the drawer also offers ready-made loops over the records linked to it. In the new automation builder they sit under **Suggested loops**, with a **Search suggested loops** box. Pick one and the object, the filter and the output variable are filled in for you.
+
+| Record in the automation | Suggested loops (output variable) |
+| --- | --- |
+| Candidate | **All Matches for this Candidate** (`matches`), **All Placements for this Candidate** (`placements`) |
+| Match | **All Matches for this Candidate** (`matches`), **All Matches for this Job** (`matches`), **All Contacts for this Match: Company** (`contacts`) |
+| Job | **All Matches for this Job** (`matches`), **All Publications for this Job** (`publications`), **All Contacts for this Job: Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Company | **All Contacts for this Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Placement | **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+
+For example, an automation that starts when a match is created can use **All Contacts for this Match: Company** to send every contact at the client company the same update.
+
 ## Settings
 
 - **Select an object**. The record type to retrieve, with a **Search** box. Each entry names its connection underneath. With Carerix connected the list holds Candidates, Companies, Contacts, Emails, Lists, Matches, Meetings, Notes, Offices, Placements, Publications, Talent Pools, Tasks, Users, and Vacancies. HireData's own objects are not offered.

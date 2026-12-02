@@ -16,6 +16,20 @@ keywords:
 
 Nach dem Speichern öffnet sich die **Next step**-Auswahl für den ersten Schritt innerhalb des Loops.
 
+## Vorgeschlagene Loops für Carerix-Datensätze
+
+Wenn die Automatisierung bei einem Carerix-Datensatz startet oder ein früherer Schritt einen solchen hinzuholt, bietet der Drawer auch fertige Loops über die damit verknüpften Datensätze an. Im neuen Automatisierungs-Builder stehen sie unter **Suggested loops**, mit einem Feld **Search suggested loops**. Wählen Sie einen aus, und Object, Filter und Output Variable werden für Sie ausgefüllt.
+
+| Datensatz in der Automatisierung | Vorgeschlagene Loops (Output Variable) |
+| --- | --- |
+| Candidate | **All Matches for this Candidate** (`matches`), **All Placements for this Candidate** (`placements`) |
+| Match | **All Matches for this Candidate** (`matches`), **All Matches for this Job** (`matches`), **All Contacts for this Match: Company** (`contacts`) |
+| Job | **All Matches for this Job** (`matches`), **All Publications for this Job** (`publications`), **All Contacts for this Job: Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Company | **All Contacts for this Company** (`contacts`), **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+| Placement | **All Jobs for this Company** (`jobs`), **All Placements for this Company** (`placements`) |
+
+Eine Automatisierung, die startet, wenn ein Match angelegt wird, kann zum Beispiel **All Contacts for this Match: Company** nutzen, um jedem Kontakt beim Kundenunternehmen dasselbe Update zu senden.
+
 ## Einstellungen
 
 - **Select an object**. Der abzurufende Datensatztyp, mit einem **Search**-Feld. Jeder Eintrag nennt darunter seine Verbindung. Mit verbundenem Carerix enthält die Liste Candidates, Companies, Contacts, Emails, Lists, Matches, Meetings, Notes, Offices, Placements, Publications, Talent Pools, Tasks, Users und Vacancies. HireDatas eigene Objects werden nicht angeboten.
