@@ -1,0 +1,72 @@
+---
+title: "Geef een match-ID door aan de volgende automatisering met een vooraf ingevulde vraag"
+sidebarTitle: "Vooraf ingevulde vragen"
+description: "Bewaar een waarde zoals een Carerix-match-ID in een verborgen formuliervraag wanneer je het formulier per e-mail verstuurt, en gebruik hem in de automatisering die de response verwerkt."
+keywords:
+  - "prefill questions"
+  - "vooraf ingevulde vraag"
+  - "verborgen vraag"
+  - "match-ID"
+  - "response-automatisering"
+  - "data doorgeven tussen automatiseringen"
+---
+
+_Verstuur een formulier per e-mail met een waarde die al is ingevuld, zoals een Carerix-match-ID, en gebruik die waarde in de automatisering die de response verwerkt. De response werkt dan de juiste match bij, zonder dat iemand hem hoeft op te zoeken._
+
+## Voordat je begint
+
+Je hebt nodig:
+
+- Een formulier in een e-mailtemplate, verstuurd met een **Send Email**-stap.
+- Een automatisering die start op het record dat je later wilt bijwerken, zoals een Carerix-match.
+
+## 1. Voeg een verborgen vraag toe aan het formulier
+
+Open de pagina **Forms** vanuit **Settings** en open je formulier. Voeg een **Short Text**-vraag toe voor de waarde en geef hem een label dat zegt wat erin staat, zoals **Match ID**.
+
+Klik op **Display & requirements** rechtsonder op de vraagkaart en zet **Hidden** aan. De respondent ziet de vraag nooit, maar het antwoord wordt bij de response bewaard en blijft beschikbaar voor automatiseringen. Publiceer daarna het formulier.
+
+<img
+  src="/images/forms-builder/22-display-and-requirements.png"
+  alt={"De popup Display & requirements op een vraagkaart, met de schakelaar Hidden"}
+  width="384"
+/>
+
+## 2. Vul de vraag vooraf in bij de Send Email-stap
+
+Open de automatisering die de e-mail verstuurt en klik op de **Send Email**-stap. Open de sectie **Form** (**Set up your form** wanneer je een nieuwe stap toevoegt) en blijf op **Prefill Questions**. Zoek de verborgen vraag en kies de waarde uit de run, zoals **Match: ID**. Sla de automatisering op.
+
+<img
+  src="/images/automations/send-email-prefill-questions.webp"
+  alt="De sectie Form van een Send Email-stap op het tabblad Prefill Questions, met een formuliervraag en een keuzelijst voor de waarde"
+  width="438"
+/>
+
+De link naar het formulier in de e-mail neemt de waarde nu mee. Als de ontvanger het formulier verstuurt, wordt de waarde opgeslagen als antwoord op de verborgen vraag, bij de response en in het **Response**-event.
+
+## 3. Gebruik de waarde in de automatisering voor de response
+
+Maak een tweede automatisering. Kies in **Setup** voor **HireData**, dan **Response**, en de trigger **Completed**. Zet onder **Form** de schakelaar **All** uit en kies je formulier, zodat de vragen beschikbaar zijn als variabelen.
+
+<img
+  src="/images/automations/29-setup-drawer.png"
+  alt="De Setup-drawer met App HireData, Object Response, Trigger Completed en een gekozen formulier"
+  width="384"
+/>
+
+Wil je de exacte variabele voor de verborgen vraag zien, open dan het formulier, klik op **Test & Evaluate** en lees **Automation variables**.
+
+Voeg daarna de Carerix-taak toe die de match bijwerkt. Kies **ID** als identifier en selecteer het antwoord op de verborgen vraag als waarde. Zie [Velden bijwerken in Carerix](/nl/apps/carerix/update-fields-in-carerix-with-hiredata).
+
+## 4. Test het
+
+1. Start de verzendende automatisering voor een match die je veilig kunt aanpassen.
+2. Verstuur het formulier vanuit de e-mail die je ontvangt.
+3. Open de response op het tabblad **Responses** van het formulier of de match, en controleer of de verborgen vraag het match-ID bevat.
+4. Open de run van de automatisering voor de response en controleer of de juiste match is bijgewerkt.
+
+## Gerelateerd
+
+- [Send Email-taak](/nl/reference/automations/tasks/send-email) noemt elke instelling van de stap, ook **Prefill Questions**.
+- [Rondleiding door de formulierbouwer](/nl/reference/forms/overview#display-and-requirements) legt verborgen vragen uit.
+- [Test & Evaluate](/nl/reference/forms/testing/test-and-evaluate) toont de variabelen die een response beschikbaar maakt.

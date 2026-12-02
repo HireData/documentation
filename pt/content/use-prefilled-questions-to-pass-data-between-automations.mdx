@@ -1,0 +1,72 @@
+---
+title: "Passar o ID de um match para a automação seguinte com uma pergunta pré-preenchida"
+sidebarTitle: "Perguntas pré-preenchidas"
+description: "Guarde um valor como o ID de um match do Carerix numa pergunta oculta quando envia o formulário por email e use-o na automação que trata a resposta."
+keywords:
+  - "prefill questions"
+  - "pergunta pré-preenchida"
+  - "pergunta oculta"
+  - "ID do match"
+  - "automação de resposta"
+  - "passar dados entre automações"
+---
+
+_Envie um formulário por email com um valor já preenchido, como o ID de um match do Carerix, e use esse valor na automação que trata a resposta. A resposta atualiza então o match certo, sem que ninguém tenha de o procurar._
+
+## Antes de começar
+
+Precisa de:
+
+- Um formulário num modelo de email, enviado com um passo **Send Email**.
+- Uma automação que começa no registo que quer atualizar depois, como um match do Carerix.
+
+## 1. Adicionar uma pergunta oculta ao formulário
+
+Abra a página **Forms** a partir de **Settings** e abra o seu formulário. Adicione uma pergunta **Short Text** para o valor e dê-lhe uma etiqueta que diga o que contém, como **Match ID**.
+
+Clique em **Display & requirements** no canto inferior direito do cartão da pergunta e ative **Hidden**. O respondente nunca vê a pergunta, mas a resposta fica guardada com a resposta ao formulário e continua disponível para as automações. Depois publique o formulário.
+
+<img
+  src="/images/forms-builder/22-display-and-requirements.png"
+  alt={"A janela Display & requirements num cartão de pergunta, com o interruptor Hidden"}
+  width="384"
+/>
+
+## 2. Preencher a pergunta no passo Send Email
+
+Abra a automação que envia o email e clique no passo **Send Email**. Abra a secção **Form** (**Set up your form** quando adiciona um passo novo) e fique em **Prefill Questions**. Encontre a pergunta oculta e selecione o valor da execução, como **Match: ID**. Guarde a automação.
+
+<img
+  src="/images/automations/send-email-prefill-questions.webp"
+  alt="A secção Form de um passo Send Email no separador Prefill Questions, com uma pergunta do formulário e uma lista para o seu valor"
+  width="438"
+/>
+
+A ligação para o formulário no email passa a levar o valor. Quando o destinatário envia o formulário, o valor fica guardado como resposta à pergunta oculta, na resposta e no evento **Response**.
+
+## 3. Usar o valor na automação da resposta
+
+Crie uma segunda automação. Em **Setup**, selecione **HireData**, depois **Response**, e o trigger **Completed**. Em **Form**, desative **All** e selecione o seu formulário, para que as perguntas fiquem disponíveis como variáveis.
+
+<img
+  src="/images/automations/29-setup-drawer.png"
+  alt="O painel Setup com App HireData, Object Response, Trigger Completed e um formulário selecionado"
+  width="384"
+/>
+
+Para ver a variável exata da pergunta oculta, abra o formulário, clique em **Test & Evaluate** e leia **Automation variables**.
+
+Depois adicione a tarefa do Carerix que atualiza o match. Escolha **ID** como identificador e selecione a resposta à pergunta oculta como valor. Consulte [Atualizar campos no Carerix](/pt/apps/carerix/update-fields-in-carerix-with-hiredata).
+
+## 4. Testar
+
+1. Inicie a automação de envio para um match que possa alterar sem risco.
+2. Envie o formulário a partir do email que recebe.
+3. Abra a resposta no separador **Responses** do formulário ou do match e confirme que a pergunta oculta tem o ID do match.
+4. Abra a execução da automação da resposta e confirme que atualizou o match certo.
+
+## Relacionados
+
+- A [tarefa Send Email](/pt/reference/automations/tasks/send-email) descreve cada definição do passo, incluindo **Prefill Questions**.
+- A [visita ao construtor de formulários](/pt/reference/forms/overview#display-and-requirements) explica as perguntas ocultas.
+- [Test & Evaluate](/pt/reference/forms/testing/test-and-evaluate) lista as variáveis que uma resposta disponibiliza.
