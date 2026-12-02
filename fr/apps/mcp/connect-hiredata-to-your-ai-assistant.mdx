@@ -138,10 +138,17 @@ Les agents ainsi créés peuvent être mis à disposition dans Microsoft 365 Cop
 - **Modifications sûres.** Les mises à jour sont partielles (tout ce que votre assistant ne mentionne pas reste inchangé), votre assistant ne peut pas écraser silencieusement des travaux plus récents, et les actions destructrices ou tournées vers l'extérieur nécessitent une confirmation explicite.
 - **Déconnexion à tout moment.** Supprimez le connecteur dans les paramètres de votre assistant, ou révoquez l'autorisation depuis vos paramètres HireData.
 
+## Travailler dans plusieurs workspaces
+
+Votre assistant ne peut utiliser que les workspaces que vous avez sélectionnés sous **Workspace access** lors de la connexion. Pour les voir, demandez : _« Quels workspaces HireData peux-tu utiliser ? »_ Il liste chaque workspace avec son handle et une référence d'ID comme `id:123`.
+
+Nommez le workspace voulu dans votre question. Si deux workspaces portent le même nom, ou si l'assistant choisit le mauvais, donnez-lui plutôt la référence d'ID.
+
 ## Dépannage
 
 - **Erreur 403 lors de l'autorisation** (_« The provided auth token for the request is different from the session auth token »_) : fermez l'onglet d'autorisation et cliquez à nouveau sur **Connect** dans votre assistant pour relancer le processus. Cela peut se produire lorsqu'une ancienne session de connexion HireData est toujours ouverte dans votre navigateur.
 - **Les outils n'apparaissent pas dans la conversation** : vérifiez que le connecteur est activé pour cette conversation (dans Claude via le menu **\+** \> **Connectors** ; dans ChatGPT via l'interrupteur du serveur dans **Settings** \> **Plugins** \> **MCPs**).
+- **Workspace inconnu, ou un élément introuvable** : demandez à votre assistant de lister à nouveau vos workspaces HireData et utilisez le handle ou la référence d'ID qu'il renvoie. Si le workspace n'est pas dans la liste, il n'a pas été sélectionné lors de la connexion. Reconnectez-vous et sélectionnez-le sous **Workspace access**.
 
 ## Essayez-le
 

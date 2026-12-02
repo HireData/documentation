@@ -138,10 +138,17 @@ Agents built this way can be made available in Microsoft 365 Copilot. Copilot St
 - **Safe changes.** Updates are partial (anything your assistant doesn't mention stays unchanged), your assistant can't silently overwrite newer work, and destructive or external-facing actions require explicit confirmation.
 - **Disconnect anytime.** Remove the connector in your assistant's settings, or revoke the grant from your HireData settings.
 
+## Work in more than one workspace
+
+Your assistant can only use the workspaces you selected under **Workspace access** when you connected. To see them, ask: _"Which HireData workspaces can you access?"_ It lists each workspace with its handle and an ID reference such as `id:123`.
+
+Name the workspace you want in your question. If two workspaces share a name, or the assistant picks the wrong one, give it the ID reference instead.
+
 ## Troubleshooting
 
 - **403 error during authorization** (_"The provided auth token for the request is different from the session auth token"_): close the authorization tab and click **Connect** in your assistant again to restart the flow. This can happen when an older HireData sign-in session is still open in your browser.
 - **Tools don't appear in the chat**: check that the connector is enabled for that conversation (in Claude via the **\+** menu \> **Connectors**; in ChatGPT via the server toggle in **Settings** \> **Plugins** \> **MCPs**).
+- **Unknown workspace, or an item can't be found**: ask your assistant to list your HireData workspaces again and use the handle or ID reference it returns. If the workspace isn't in the list, it wasn't selected when you connected. Connect again and select it under **Workspace access**.
 
 ## Try it out
 

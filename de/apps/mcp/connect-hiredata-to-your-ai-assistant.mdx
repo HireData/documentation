@@ -138,10 +138,17 @@ So erstellte Agents können in Microsoft 365 Copilot verfügbar gemacht werden. 
 - **Sichere Änderungen.** Aktualisierungen sind partiell (alles, was Ihr Assistent nicht erwähnt, bleibt unverändert), Ihr Assistent kann neuere Arbeit nicht stillschweigend überschreiben, und destruktive oder nach außen gerichtete Aktionen erfordern eine ausdrückliche Bestätigung.
 - **Jederzeit trennen.** Entfernen Sie den Connector in den Einstellungen Ihres Assistenten oder widerrufen Sie die Freigabe in Ihren HireData-Einstellungen.
 
+## In mehr als einem Workspace arbeiten
+
+Ihr Assistent kann nur die Workspaces verwenden, die Sie beim Verbinden unter **Workspace access** ausgewählt haben. Um sie zu sehen, fragen Sie: _„Auf welche HireData-Workspaces kannst du zugreifen?“_ Ihr Assistent listet jeden Workspace mit seinem Handle und einer ID-Referenz wie `id:123` auf.
+
+Nennen Sie in Ihrer Frage den gewünschten Workspace. Wenn zwei Workspaces denselben Namen haben oder der Assistent den falschen wählt, geben Sie stattdessen die ID-Referenz an.
+
 ## Fehlerbehebung
 
 - **403-Fehler während der Autorisierung** (_„The provided auth token for the request is different from the session auth token"_): Schließen Sie den Autorisierungs-Tab und klicken Sie in Ihrem Assistenten erneut auf **Connect**, um den Vorgang neu zu starten. Dies kann passieren, wenn eine ältere HireData-Anmeldesitzung noch in Ihrem Browser geöffnet ist.
 - **Tools erscheinen nicht im Chat**: Prüfen Sie, ob der Connector für diese Konversation aktiviert ist (in Claude über das **\+**-Menü \> **Connectors**; in ChatGPT über den Server-Schalter in **Settings** \> **Plugins** \> **MCPs**).
+- **Unbekannter Workspace oder ein Element wird nicht gefunden**: Bitten Sie Ihren Assistenten, Ihre HireData-Workspaces erneut aufzulisten, und verwenden Sie den Handle oder die ID-Referenz, die er zurückgibt. Wenn der Workspace nicht in der Liste steht, wurde er beim Verbinden nicht ausgewählt. Verbinden Sie sich erneut und wählen Sie ihn unter **Workspace access** aus.
 
 ## Probieren Sie es aus
 

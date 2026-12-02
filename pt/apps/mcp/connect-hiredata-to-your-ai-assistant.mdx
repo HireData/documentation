@@ -138,10 +138,17 @@ Os agentes criados desta forma podem ser disponibilizados no Microsoft 365 Copil
 - **Alterações seguras.** As atualizações são parciais (tudo o que o seu assistente não mencionar mantém-se inalterado), o seu assistente não pode sobrescrever silenciosamente trabalho mais recente e as ações destrutivas ou com impacto externo exigem confirmação explícita.
 - **Desligar a qualquer momento.** Remova o conector nas definições do seu assistente ou revogue a autorização a partir das suas definições da HireData.
 
+## Trabalhar em mais do que um workspace
+
+O seu assistente só pode usar os workspaces que selecionou em **Workspace access** quando fez a ligação. Para os ver, pergunte: _"A que workspaces da HireData tens acesso?"_ O assistente lista cada workspace com o seu handle e uma referência de ID como `id:123`.
+
+Indique o workspace que pretende na sua pergunta. Se dois workspaces tiverem o mesmo nome, ou se o assistente escolher o errado, dê-lhe a referência de ID.
+
 ## Resolução de problemas
 
 - **Erro 403 durante a autorização** (_"The provided auth token for the request is different from the session auth token"_): feche o separador de autorização e clique em **Connect** no seu assistente novamente para reiniciar o fluxo. Isto pode acontecer quando uma sessão HireData mais antiga ainda está aberta no seu browser.
 - **As ferramentas não aparecem na conversa**: verifique se o conector está ativo para essa conversa (no Claude através do menu **\+** \> **Connectors**; no ChatGPT através do toggle do servidor em **Settings** \> **Plugins** \> **MCPs**).
+- **Workspace desconhecido, ou um item não é encontrado**: peça ao seu assistente que volte a listar os seus workspaces da HireData e use o handle ou a referência de ID que ele devolve. Se o workspace não estiver na lista, não foi selecionado quando fez a ligação. Volte a ligar e selecione-o em **Workspace access**.
 
 ## Experimente
 
