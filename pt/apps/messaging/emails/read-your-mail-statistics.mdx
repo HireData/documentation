@@ -1,0 +1,101 @@
+---
+title: "Ler as suas estatísticas do Mail: taxa de abertura, taxa de cliques e cancelamentos de subscrição"
+sidebarTitle: "Estatísticas do Mail"
+description: "O que significa cada número na app Mail, que aberturas contam, como a taxa de cliques difere do click-to-open e onde encontrar os cancelamentos de subscrição."
+keywords:
+  - "estatísticas do mail"
+  - "estatísticas de email"
+  - "taxa de abertura"
+  - "taxa de cliques"
+  - "click-to-open"
+  - "aberturas automáticas"
+  - "apple mail privacy protection"
+  - "aberturas gmail"
+  - "top urls"
+  - "cancelamentos de subscrição"
+---
+
+A app Mail mostra o desempenho de cada email que envia a partir da HireData: quantos chegaram, foram abertos e clicados, e quantas pessoas cancelaram a subscrição. Abra **Settings** › **Apps** e clique em **View App** em **Mail**.
+
+Escolha um período no topo. Cada número diz respeito aos emails enviados nesse período. A seta ao lado de um número mostra em que sentido mudou em relação ao período anterior. Verde significa que a mudança é boa, vermelho que não é. Uma taxa de cancelamento a descer mostra, portanto, uma seta verde para baixo.
+
+## Os números no topo
+
+| Número | O que mede |
+| --- | --- |
+| **Delivery Rate** | Emails enviados que chegaram ao servidor de email do destinatário |
+| **Open Rate** | Emails entregues que foram abertos, sem as aberturas automáticas (ver abaixo) |
+| **Click Rate** | Emails entregues em que o destinatário clicou em pelo menos uma ligação |
+| **Click-to-Open Rate** | Emails abertos em que o destinatário clicou em pelo menos uma ligação |
+| **Unsubscribe Rate** | Emails entregues que levaram a um cancelamento de subscrição |
+| **Delivery Issue Rate** | Emails que não chegaram à caixa de entrada: bounces, blocks e drops |
+| **Spam Report Rate** | Emails entregues que o destinatário marcou como spam |
+| **Automated Opens** | Emails abertos que também foram abertos automaticamente, por um programa de email ou um scanner. Estas aberturas não contam para a taxa de abertura |
+| **Time to First Open** | O tempo médio entre a entrega e a primeira abertura. Apresentado em horas quando passa das duas horas |
+| **Emails Per Recipient** | O número médio de emails que cada destinatário recebeu no período |
+
+Cada número conta um email uma vez. Um email aberto três vezes conta como um email aberto, e o gráfico **Activity** conta os emails abertos e clicados da mesma forma.
+
+<Tip>
+  Passe o rato sobre o nome de um número para ver a sua definição na app.
+</Tip>
+
+## Que aberturas contam
+
+Um programa de email carrega as imagens de um email quando este é aberto, e a HireData regista isso como uma abertura. Alguns programas carregam as imagens sem que ninguém leia o email, por isso nem todas as aberturas registadas contam.
+
+- **Contam:** aberturas através do Gmail e do Yahoo. Ambos carregam as imagens pelos seus próprios servidores quando o destinatário abre o email.
+- **Não contam:** Apple Mail privacy protection, que carrega todos os emails antecipadamente, e aberturas por scanners de segurança e outros bots. **Automated Opens** mostra quantas são.
+
+A taxa de abertura é uma estimativa. Uma abertura contada é um sinal forte de que alguém viu o email, não uma prova de que o leu.
+
+As mesmas regras aplicam-se às automações. Uma automação que começa ou se ramifica com um email aberto ou clicado ignora aberturas automáticas e cliques de bots ou scanners.
+
+## Taxa de cliques ou click-to-open
+
+- **Click Rate** divide os emails clicados pelos emails entregues. Use-a para comparar envios entre si.
+- **Click-to-Open Rate** divide os emails clicados pelos emails abertos. Use-a para avaliar o conteúdo: das pessoas que abriram o email, quantas encontraram algo em que valia a pena clicar.
+
+Quando contam mais aberturas, o click-to-open desce enquanto os cliques se mantêm. Compare taxas de cliques quando olha para um período mais longo.
+
+**Top URLs**, ao lado de **Click Activity**, lista as ligações mais clicadas.
+
+## Cancelamentos de subscrição
+
+Um cancelamento conta assim que o destinatário o confirma na página de cancelamento. Clicar na ligação de cancelamento só abre essa página: não conta como clique nem marca o email como clicado.
+
+Clique em **View Unsubscribes** no gráfico **Activity** para abrir **Settings** › **Unsubscribes**. Aí encontra cada endereço de email e número de telefone que cancelou a subscrição, com **When**, **Address**, **Category** e **Reason**.
+
+- **Search addresses and reasons** encontra uma pessoa ou um motivo.
+- **Category** filtra a lista, por exemplo por **Doesn't Want Emails**, **Spam Reported** ou pelas categorias de WhatsApp **WhatsApp Blocked**, **WhatsApp Marketing Opt-out** e **Not Reachable on WhatsApp**.
+
+A HireData também adiciona um endereço por si quando o destinatário denuncia o seu email como spam (categoria **Spam Reported**) ou quando o endereço não existe (categoria **Invalid Address**). Os emails para um endereço desta lista não são enviados, e o run para com "Email unsubscribed."
+
+Para bloquear um endereço por si, use a **Block List** no menu de definições.
+
+## App Mail ou números de uma automação
+
+A app Mail conta todos os emails enviados a partir do seu espaço de trabalho. A página de uma automação mostra **Mail Stats** apenas dessa automação, e as percentagens aí são uma parte dos emails enviados, não dos entregues. Os dois nem sempre coincidem, por isso compare números comparáveis. A [tarefa Send Email](/pt/reference/automations/tasks/send-email) explica os números de uma automação.
+
+<img
+  src="/images/automations/43-mail-stats.png"
+  alt="O painel Mail Stats na página de uma automação: Sent 1, Delivered 1 (100.0%), Bounced 0 (0.0%), Opened 1 (100.0%), Clicked 0 (0.0%)"
+  width="240"
+/>
+
+## Recontado a 30 de outubro de 2026
+
+A 30 de outubro de 2026, a HireData passou a contar as aberturas do Gmail e do Yahoo e recontou todas as aberturas anteriores da mesma forma. As taxas de abertura de períodos anteriores são por isso mais altas do que antes: é a medição corrigida, não uma mudança repentina no desempenho dos seus emails.
+
+- As aberturas do Gmail e do Yahoo entre 8 de setembro e 30 de outubro de 2026 contam nas estatísticas, mas os emails individuais continuam a aparecer como não abertos.
+- As automações não reagiram a essas aberturas e não serão repetidas.
+- Os emails marcados como clicados por um clique na ligação de cancelamento antes de 30 de outubro mantêm esse estado.
+- Os cancelamentos confirmados desde 8 de setembro de 2026 voltam a contar.
+
+A página de estatísticas do Mail está disponível apenas em inglês.
+
+## Relacionados
+
+- A [tarefa Send Email](/pt/reference/automations/tasks/send-email) explica os números na página de uma automação.
+- [Enviar uma newsletter por email ao seu público](/pt/apps/messaging/emails/sending-an-email-newsletter-to-your-audience) aborda o envio para uma lista maior.
+- [Motivos de cancelamento de execuções](/pt/knowledge-base/run-cancellation-reasons) explica porque é que um email para um endereço que cancelou a subscrição não é enviado.

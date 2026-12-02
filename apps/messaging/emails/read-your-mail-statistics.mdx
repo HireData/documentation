@@ -1,0 +1,103 @@
+---
+title: "Read your Mail statistics: open rate, click rate and unsubscribes"
+sidebarTitle: "Mail statistics"
+description: "What each figure in the Mail app means, which opens count, how click rate differs from click-to-open, and where to find your unsubscribes."
+keywords:
+  - "mail statistics"
+  - "email statistics"
+  - "open rate"
+  - "click rate"
+  - "click-to-open"
+  - "automated opens"
+  - "apple mail privacy protection"
+  - "gmail opens"
+  - "top urls"
+  - "unsubscribes"
+  - "e-mailstatistieken"
+  - "open rate gedaald"
+---
+
+The Mail app shows how every email you send from HireData performs: how many arrived, were opened and clicked, and how many people unsubscribed. Open **Settings** › **Apps**, then click **View App** on **Mail**.
+
+Pick a date range at the top. Every figure covers the emails sent in that period. The arrow next to a figure shows which way it moved compared with the period before. Green means the change is good, red means it isn't, so a falling unsubscribe rate shows a green arrow pointing down.
+
+## The figures at the top
+
+| Figure | What it measures |
+| --- | --- |
+| **Delivery Rate** | Sent emails that reached the recipient's mail server |
+| **Open Rate** | Delivered emails that were opened, without automated opens (see below) |
+| **Click Rate** | Delivered emails where the recipient clicked at least one link |
+| **Click-to-Open Rate** | Opened emails where the recipient clicked at least one link |
+| **Unsubscribe Rate** | Delivered emails that led to an unsubscribe |
+| **Delivery Issue Rate** | Emails that didn't reach the inbox: bounces, blocks and drops |
+| **Spam Report Rate** | Delivered emails that the recipient marked as spam |
+| **Automated Opens** | Opened emails that were also opened automatically, by a mail client or a scanner. These opens are left out of the open rate |
+| **Time to First Open** | The average time between delivery and the first open. Shown in hours when it's above two hours |
+| **Emails Per Recipient** | The average number of emails each recipient got in the period |
+
+Each figure counts an email once. An email opened three times counts as one opened email, and the **Activity** chart counts opened and clicked emails the same way.
+
+<Tip>
+  Hover over the name of a figure to see its definition in the app.
+</Tip>
+
+## Which opens count
+
+An email client loads the images in an email when it's opened, and HireData records that as an open. Some clients load the images without anyone reading the email, so not every recorded open counts.
+
+- **Counted:** opens through Gmail and Yahoo. Both load images through their own servers when the recipient opens the email.
+- **Left out:** Apple Mail privacy protection, which loads every email in advance, and opens by security scanners and other bots. **Automated Opens** shows how many these are.
+
+The open rate is an estimate. A counted open is a strong signal that someone looked at the email, not proof that they read it.
+
+The same rules apply to automations. An automation that starts or branches on an opened or clicked email ignores automated opens and clicks by bots or scanners.
+
+## Click rate or click-to-open
+
+- **Click Rate** divides clicked emails by delivered emails. Use it to compare sends with each other.
+- **Click-to-Open Rate** divides clicked emails by opened emails. Use it to judge the content: of the people who opened the email, how many found something worth clicking.
+
+When more opens count, click-to-open goes down while the clicks stay the same. Compare click rates when you look back over a longer period.
+
+**Top URLs**, next to **Click Activity**, lists the links that were clicked most.
+
+## Unsubscribes
+
+An unsubscribe counts once the recipient confirms it on the unsubscribe page. Clicking the unsubscribe link only opens that page: it doesn't count as a click and doesn't mark the email as clicked.
+
+Click **View Unsubscribes** on the **Activity** chart to open **Settings** › **Unsubscribes**. It lists every email address and phone number that unsubscribed, with **When**, **Address**, **Category** and **Reason**.
+
+- **Search addresses and reasons** finds one person or one reason.
+- **Category** filters the list, for example on **Doesn't Want Emails**, **Spam Reported** or the WhatsApp categories **WhatsApp Blocked**, **WhatsApp Marketing Opt-out** and **Not Reachable on WhatsApp**.
+
+HireData also adds an address itself when the recipient reports your email as spam (category **Spam Reported**) or when the address doesn't exist (category **Invalid Address**). Emails to an address on this list aren't sent, and the run stops with "Email unsubscribed."
+
+To block an address yourself, use the **Block List** in the settings menu.
+
+## Mail app or automation figures
+
+The Mail app counts every email sent from your workspace. An automation's own page shows **Mail Stats** for that automation only, and its percentages are a share of sent emails, not of delivered ones. The two don't always match, so compare like with like. See [Send Email task](/reference/automations/tasks/send-email#delivery-figures) for the automation figures.
+
+<img
+  src="/images/automations/43-mail-stats.png"
+  alt="The Mail Stats panel on an automation's page: Sent 1, Delivered 1 (100.0%), Bounced 0 (0.0%), Opened 1 (100.0%), Clicked 0 (0.0%)"
+  width="240"
+/>
+
+## Recounted on 30 October 2026
+
+On 30 October 2026, HireData started counting Gmail and Yahoo opens and recounted all earlier opens the same way. Open rates for past periods are higher than before: that's the corrected measurement, not a sudden change in how your emails perform.
+
+- Gmail and Yahoo opens between 8 September and 30 October 2026 count in the statistics, but the individual emails still show as unopened.
+- Automations didn't react to those opens and won't be replayed.
+- Emails marked as clicked by an unsubscribe link click before 30 October keep that status.
+- Unsubscribes confirmed since 8 September 2026 count again.
+
+The Mail statistics page is available in English only.
+
+## Related
+
+- [Send Email task](/reference/automations/tasks/send-email) explains the figures on an automation's page.
+- [Send an email newsletter to your audience](/apps/messaging/emails/sending-an-email-newsletter-to-your-audience) covers sending to a larger list.
+- [Run cancellation reasons](/knowledge-base/run-cancellation-reasons) explains why an email to an unsubscribed address isn't sent.
