@@ -1,0 +1,66 @@
+---
+title: "Pass a match ID to the next automation with a prefilled question"
+sidebarTitle: "Prefilled questions"
+description: "Store a value such as a Carerix match ID in a hidden form question when you send the form by email, then use it in the automation that handles the response."
+keywords:
+  - "prefill questions"
+  - "prefilled question"
+  - "hidden question"
+  - "match ID"
+  - "response automation"
+  - "pass data between automations"
+---
+
+_Send a form by email with a value already filled in, such as a Carerix match ID, and use that value in the automation that handles the response. The response then updates the right match, without anyone looking it up._
+
+## Before you start
+
+You need:
+
+- A form in an email template, sent with a **Send Email** step.
+- An automation that starts on the record you want to update later, such as a Carerix match.
+
+## 1. Add a hidden question to the form
+
+Open the **Forms** page from **Settings** and open your form. Add a **Short Text** question for the value and give it a label that says what it holds, such as **Match ID**.
+
+Click **Display & requirements** at the bottom right of the question card and turn on **Hidden**. The respondent never sees the question, but its answer is stored with the response and stays available to automations. Then publish the form.
+
+<img
+  src="/images/forms-builder/22-display-and-requirements.png"
+  alt="The Display & requirements popup on a question card, with the Hidden switch"
+  width="384"
+/>
+
+## 2. Prefill the question in the Send Email step
+
+Open the automation that sends the email and click its **Send Email** step. In **Set up your form**, find the hidden question under **Prefill Questions** and select the value from the run, such as **Match: ID**. Save the automation.
+
+The link to the form in the email now carries the value. When the recipient submits the form, the value is stored as the answer to the hidden question, on the response and in the **Response** event.
+
+## 3. Use the value in the response automation
+
+Create a second automation. In **Setup**, select **HireData**, then **Response**, and the trigger **Completed**. Under **Form**, switch **All** off and select your form, so its questions are available as variables.
+
+<img
+  src="/images/automations/29-setup-drawer.png"
+  alt="The Setup drawer with App HireData, Object Response, Trigger Completed, and a selected form"
+  width="384"
+/>
+
+To see the exact variable for the hidden question, open the form, click **Test & Evaluate** and read **Automation variables**.
+
+Then add the Carerix task that updates the match. Choose **ID** as the identifier and select the hidden question's answer as its value. See [Update fields in Carerix](/apps/carerix/update-fields-in-carerix-with-hiredata).
+
+## 4. Test it
+
+1. Start the sending automation for a match you can safely change.
+2. Submit the form from the email you receive.
+3. Open the response on the **Responses** tab of the form or the match, and check that the hidden question holds the match ID.
+4. Open the run of the response automation and check that it updated the right match.
+
+## Related
+
+- [Send Email task](/reference/automations/tasks/send-email) lists every setting of the step, including **Prefill Questions**.
+- [Form builder tour](/reference/forms/overview#display-and-requirements) explains hidden questions.
+- [Test & Evaluate](/reference/forms/testing/test-and-evaluate) lists the variables a response makes available.
