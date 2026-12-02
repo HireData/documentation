@@ -1,0 +1,66 @@
+---
+title: "Eine Match-ID mit einer vorausgefüllten Frage an die nächste Automatisierung übergeben"
+sidebarTitle: "Vorausgefüllte Fragen"
+description: "Speichern Sie einen Wert wie eine Carerix-Match-ID in einer versteckten Formularfrage, wenn Sie das Formular per E-Mail versenden, und verwenden Sie ihn in der Automatisierung, die die Antwort verarbeitet."
+keywords:
+  - "prefill questions"
+  - "vorausgefüllte Frage"
+  - "versteckte Frage"
+  - "Match-ID"
+  - "Antwort-Automatisierung"
+  - "Daten zwischen Automatisierungen übergeben"
+---
+
+_Versenden Sie ein Formular per E-Mail mit einem bereits ausgefüllten Wert, etwa einer Carerix-Match-ID, und verwenden Sie diesen Wert in der Automatisierung, die die Antwort verarbeitet. Die Antwort aktualisiert dann das richtige Match, ohne dass jemand es heraussuchen muss._
+
+## Bevor Sie beginnen
+
+Sie benötigen:
+
+- Ein Formular in einer E-Mail-Vorlage, versendet mit einem **Send Email**-Schritt.
+- Eine Automatisierung, die bei dem Datensatz startet, den Sie später aktualisieren möchten, etwa einem Carerix-Match.
+
+## 1. Eine versteckte Frage zum Formular hinzufügen
+
+Öffnen Sie die Seite **Forms** über **Settings** und öffnen Sie Ihr Formular. Fügen Sie eine **Short Text**-Frage für den Wert hinzu und geben Sie ihr eine Bezeichnung, die sagt, was sie enthält, etwa **Match ID**.
+
+Klicken Sie unten rechts auf der Fragekarte auf **Display & requirements** und aktivieren Sie **Hidden**. Die befragte Person sieht die Frage nie, aber ihre Antwort wird mit der Antwort gespeichert und bleibt für Automatisierungen verfügbar. Veröffentlichen Sie danach das Formular.
+
+<img
+  src="/images/forms-builder/22-display-and-requirements.png"
+  alt="Das Popup Display & requirements auf einer Fragekarte, mit dem Schalter Hidden"
+  width="384"
+/>
+
+## 2. Die Frage im Send-Email-Schritt vorausfüllen
+
+Öffnen Sie die Automatisierung, die die E-Mail versendet, und klicken Sie auf ihren **Send Email**-Schritt. Suchen Sie unter **Set up your form** die versteckte Frage bei **Prefill Questions** und wählen Sie den Wert aus dem Run, etwa **Match: ID**. Speichern Sie die Automatisierung.
+
+Der Link zum Formular in der E-Mail enthält jetzt den Wert. Wenn die Person das Formular absendet, wird der Wert als Antwort auf die versteckte Frage gespeichert, in der Antwort und im **Response**-Ereignis.
+
+## 3. Den Wert in der Automatisierung für die Antwort verwenden
+
+Erstellen Sie eine zweite Automatisierung. Wählen Sie unter **Setup** **HireData**, dann **Response** und den Trigger **Completed**. Schalten Sie unter **Form** **All** aus und wählen Sie Ihr Formular, damit seine Fragen als Variablen verfügbar sind.
+
+<img
+  src="/images/automations/29-setup-drawer.png"
+  alt="Die Setup-Ansicht mit App HireData, Object Response, Trigger Completed und einem gewählten Formular"
+  width="384"
+/>
+
+Um die genaue Variable für die versteckte Frage zu sehen, öffnen Sie das Formular, klicken Sie auf **Test & Evaluate** und lesen Sie **Automation variables**.
+
+Fügen Sie dann die Carerix-Aufgabe hinzu, die das Match aktualisiert. Wählen Sie **ID** als Kennung und die Antwort auf die versteckte Frage als Wert. Siehe [Felder in Carerix aktualisieren](/de/apps/carerix/update-fields-in-carerix-with-hiredata).
+
+## 4. Testen
+
+1. Starten Sie die versendende Automatisierung für ein Match, das Sie gefahrlos ändern können.
+2. Senden Sie das Formular aus der erhaltenen E-Mail ab.
+3. Öffnen Sie die Antwort im Tab **Responses** des Formulars oder des Matches und prüfen Sie, ob die versteckte Frage die Match-ID enthält.
+4. Öffnen Sie den Run der Automatisierung für die Antwort und prüfen Sie, ob das richtige Match aktualisiert wurde.
+
+## Verwandte Themen
+
+- Die [Send-Email-Aufgabe](/de/reference/automations/tasks/send-email) beschreibt jede Einstellung des Schritts, auch **Prefill Questions**.
+- Die [Tour durch den Formular-Builder](/de/reference/forms/overview#display-and-requirements) erklärt versteckte Fragen.
+- [Test & Evaluate](/de/reference/forms/testing/test-and-evaluate) zeigt die Variablen, die eine Antwort bereitstellt.
