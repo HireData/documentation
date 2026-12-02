@@ -138,10 +138,17 @@ Agents die zo zijn gebouwd, kunnen beschikbaar worden gemaakt in Microsoft 365 C
 - **Veilige wijzigingen.** Updates zijn partieel (alles wat je assistent niet noemt blijft ongewijzigd), je assistent kan nieuwer werk niet stilzwijgend overschrijven, en destructieve of externe acties vereisen expliciete bevestiging.
 - **Altijd los te koppelen.** Verwijder de connector in de instellingen van je assistent, of trek de autorisatie in vanuit je HireData-instellingen.
 
+## Werken in meer dan één workspace
+
+Je assistent kan alleen de workspaces gebruiken die je bij het koppelen onder **Workspace access** hebt geselecteerd. Vraag om ze te zien: _"Bij welke HireData-workspaces kun je?"_ Je assistent toont elke workspace met zijn handle en een ID-verwijzing zoals `id:123`.
+
+Noem de workspace die je wilt in je vraag. Delen twee workspaces dezelfde naam, of kiest de assistent de verkeerde, geef dan de ID-verwijzing.
+
 ## Problemen oplossen
 
 - **403-fout tijdens autorisatie** (_"The provided auth token for the request is different from the session auth token"_): sluit het autorisatietabblad en klik in je assistent opnieuw op **Connect** om de flow opnieuw te starten. Dit kan gebeuren wanneer een oudere HireData-inlogsessie nog open staat in je browser.
 - **Tools verschijnen niet in de chat**: controleer of de connector is ingeschakeld voor dat gesprek (in Claude via het menu **\+** \> **Connectors**; in ChatGPT via de servertoggle in **Settings** \> **Plugins** \> **MCPs**).
+- **Onbekende workspace, of een item wordt niet gevonden**: vraag je assistent om je HireData-workspaces opnieuw op te sommen en gebruik de handle of ID-verwijzing die hij teruggeeft. Staat de workspace niet in de lijst, dan was hij niet geselecteerd toen je koppelde. Koppel opnieuw en selecteer hem onder **Workspace access**.
 
 ## Probeer het uit
 
