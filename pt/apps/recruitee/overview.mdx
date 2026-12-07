@@ -4,11 +4,50 @@ sidebarTitle: "Visão geral"
 description: "Descubra o que a integração da HireData com o Recruitee sincroniza, quais as automações que suporta e como começar a ligar o seu ATS em poucos passos."
 ---
 
-<Note>
-  Este artigo é um marcador de posição. O conteúdo abaixo descreve aquilo que irá abranger.
-</Note>
+Ligue o Recruitee à HireData para responder automaticamente a alterações em candidaturas e candidatos. A HireData pode usar os dados dos events do Recruitee para selecionar um público, personalizar a comunicação e executar tarefas de acompanhamento.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+## O que a integração disponibiliza {#what-the-integration-provides}
+
+A ligação usa um token de API e o Company ID do Recruitee. As permissões atribuídas a esse token determinam a que dados de candidatos, vagas, contratações e dados relacionados a HireData pode aceder.
+
+Os events suportados do Recruitee podem iniciar uma automação. Por exemplo, a criação ou atualização de uma candidatura pode acionar um workflow, enquanto as condições podem limitá-lo a uma fase como **Declined**.
+
+## O que pode automatizar {#what-you-can-automate}
+
+Os workflows comuns do Recruitee incluem:
+
+- Enviar um email personalizado após uma alteração da fase de uma candidatura
+- Pedir feedback ao candidato ou enviar um inquérito
+- Adicionar condições para que apenas as candidaturas pretendidas entrem no workflow
+- Esperar um período definido antes de enviar um acompanhamento
+- Usar valores do candidato, da vaga, do remetente e outros valores relacionados nos templates de mensagens
+
+## Como os dados ficam disponíveis {#how-data-becomes-available}
+
+A sincronização da ligação inicial pode demorar alguns minutos. Se faltarem registos ou campos esperados, confirme primeiro que o utilizador do Recruitee associado ao token de API tem as permissões indicadas no guia de ligação.
+
+Os objetos, campos e tarefas apresentados no construtor de automações da HireData refletem o que está disponível através da sua ligação.
+
+## Começar {#get-started}
+
+<Steps>
+  <Step title="Criar um token de API do Recruitee">
+    Use um utilizador do Recruitee com permissão para trabalhar com candidatos, vagas, contratações e tokens de API.
+  </Step>
+  <Step title="Ligar o Recruitee">
+    Introduza o token de API e o Company ID na HireData e aguarde até a ligação inicial terminar.
+  </Step>
+  <Step title="Construir o workflow">
+    Selecione um objeto e um event do Recruitee, adicione condições e configure a mensagem ou outra tarefa disponível.
+  </Step>
+  <Step title="Testar e ativar">
+    Confirme os dados do trigger, os destinatários e o resultado da tarefa antes de permitir que events reais entrem na automação.
+  </Step>
+</Steps>
+
+## Guias do Recruitee {#recruitee-guides}
 
 - [Ligar ao Recruitee](/pt/apps/recruitee/connect-with-recruitee)
 - [Criar uma automação Recruitee](/pt/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Testar uma automação](/pt/automations/how-to-test-an-automation)
+- [Inspecionar os events recebidos](/pt/settings/logs/events)

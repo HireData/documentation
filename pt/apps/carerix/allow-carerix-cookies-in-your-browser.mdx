@@ -7,11 +7,13 @@ keywords: ["ecrã de início de sessão da carerix na hiredata", "sso do carerix
 
 Se vir um ecrã de início de sessão da Carerix dentro do RMA da HireData quando já tem sessão iniciada na Carerix, o seu browser está provavelmente a bloquear os cookies entre sites de que o SSO do Carerix Marketplace precisa.
 
+![Ecrã de início de sessão da Carerix apresentado dentro do RMA da HireData](/images/carerix-rma-login-screen.png)
+
 <Warning>
   Não inicie sessão novamente no ecrã de início de sessão incorporado. Em vez disso, permita os cookies da Carerix no seu browser.
 </Warning>
 
-## Como reconhecer este problema
+## Como reconhecer este problema {#how-to-recognize-this-issue}
 
 Cookies entre sites bloqueados podem fazer com que o RMA da HireData ou outra integração do Carerix Marketplace:
 
@@ -20,7 +22,7 @@ Cookies entre sites bloqueados podem fazer com que o RMA da HireData ou outra in
 - Permaneça branco ou cinzento em vez de carregar
 - Mostre uma mensagem de ligação recusada ou de sessão expirada
 
-## Porque é que isto acontece
+## Porque é que isto acontece {#why-this-happens}
 
 O Carerix Marketplace carrega a HireData dentro de um iframe entre sites. O iframe inicia um login OpenID Connect com o Identity Server da Carerix. O SSO da Carerix utiliza depois a sua sessão Carerix existente para o autenticar sem voltar a pedir as suas credenciais.
 
@@ -28,7 +30,7 @@ Se o seu browser impedir que esse cookie de sessão seja utilizado dentro do ifr
 
 Esta é uma limitação conhecida dos controlos de privacidade dos browsers e do SSO do Marketplace da Carerix baseado em iframes. Não é um defeito da implementação OpenID Connect da HireData. A Carerix descreve o fluxo esperado na sua [documentação de autenticação e SSO do Marketplace](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow).
 
-## Comet e Google Chrome
+## Comet e Google Chrome {#comet-and-google-chrome}
 
 O Comet é baseado no Chromium, por isso pode usar a mesma exceção de cookies do Google Chrome.
 
@@ -58,13 +60,13 @@ O Comet é baseado no Chromium, por isso pode usar a mesma exceção de cookies 
   </Step>
 </Steps>
 
-### Permitir cookies a partir da barra de endereço
+### Permitir cookies a partir da barra de endereço {#allow-cookies-from-the-address-bar}
 
 Se o seu browser mostrar um ícone de cookies de terceiros bloqueados na barra de endereço, também pode clicar nesse ícone e ativar **Third-party cookies** para o site atual. Recarregue a página depois disso.
 
 Adicionar `[*.]carerix.net` em **Settings** é a opção mais fiável, porque cobre todos os ambientes Carerix nesse domínio.
 
-## Safari no macOS
+## Safari no macOS {#safari-on-macos}
 
 O Safari não suporta uma exceção específica por website para este tipo de proteção contra rastreio entre sites. Tem de alterar a definição para o browser inteiro.
 
@@ -88,7 +90,7 @@ Se o RMA da HireData carregar depois desta alteração, a proteção contra rast
 
 Não teste isto numa janela Incógnita ou Privada. Estes modos bloqueiam frequentemente os cookies de terceiros por predefinição.
 
-## Se não conseguir alterar a definição
+## Se não conseguir alterar a definição {#if-you-cannot-change-the-setting}
 
 A sua organização pode gerir as definições do seu browser. Se a opção estiver indisponível ou bloqueada, peça ao seu administrador de TI que permita cookies de terceiros para `[*.]carerix.net` e `[*.]carerix.io`.
 
@@ -96,7 +98,7 @@ A sua organização pode gerir as definições do seu browser. Se a opção esti
   No Comet ou no Chrome, estas exceções permitem que a Carerix o mantenha com sessão iniciada dentro do iframe da HireData. Não ativam cookies de terceiros para todos os websites.
 </Note>
 
-## Recursos da Carerix
+## Recursos da Carerix {#carerix-resources}
 
 - [Fluxo de autenticação e SSO do Marketplace](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow)
 - [Permitir cookies de terceiros](https://help.carerix.com/en/articles/9857670-allow-third-party-cookies)

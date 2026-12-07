@@ -4,11 +4,49 @@ sidebarTitle: "Visão geral"
 description: "Descubra o que a integração da HireData com o Salesforce sincroniza, quais as automações que suporta e como começar a ligar o seu CRM em poucos passos."
 ---
 
+Ligue o Salesforce à HireData para disponibilizar dados autorizados do Salesforce aos workflows de recrutamento. Os registos e as ações que pode usar dependem da configuração do seu Salesforce e das permissões do utilizador que autoriza a ligação.
+
+## Como funciona a ligação {#how-the-connection-works}
+
+A HireData liga-se através do fluxo de autorização do Salesforce. Inicie sessão com um utilizador que tenha o acesso administrativo necessário e aprove a ligação. Se a sua organização usa um domínio personalizado do Salesforce, selecione **Use custom domain** durante o início de sessão.
+
+Depois de ligado, abra o construtor de automações da HireData e selecione o Salesforce para ver os objetos, campos, events e tarefas disponíveis para a sua organização.
+
+## O que pode construir {#what-you-can-build}
+
+Consoante as capacidades disponíveis através da sua ligação, um workflow baseado no Salesforce pode:
+
+- Começar a partir de um event suportado do Salesforce
+- Aplicar condições com campos recebidos do Salesforce
+- Usar valores do Salesforce e valores relacionados da HireData em mensagens ou formulários
+- Combinar dados do Salesforce com email, WhatsApp, inquéritos, atrasos e outras tarefas da HireData
+- Registar cada execução nos logs de events e de runs da HireData
+
 <Note>
-  Este artigo é um marcador de posição. O conteúdo abaixo descreve aquilo que irá abranger.
+  As organizações Salesforce podem ser muito diferentes entre si. Use o construtor de automações como fonte de verdade para os objetos e ações ativados para a sua ligação.
 </Note>
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links.
-   Note: Salesforce currently only has a connect guide — automation/task guides to be written. */}
+## Começar {#get-started}
+
+<Steps>
+  <Step title="Ligar o Salesforce">
+    Abra **Apps** na HireData, selecione o Salesforce e inicie uma nova ligação.
+  </Step>
+  <Step title="Autorizar a organização correta">
+    Inicie sessão com um utilizador do Salesforce que tenha o acesso necessário. Use o seu domínio personalizado quando a sua organização o exigir.
+  </Step>
+  <Step title="Rever as capacidades disponíveis">
+    Crie ou abra uma automação e selecione o Salesforce para inspecionar os objetos de trigger, os campos e as tarefas disponíveis.
+  </Step>
+  <Step title="Testar antes de ativar">
+    Use um registo de teste seguro e confirme os dados do event e a timeline do run antes de processar registos reais.
+  </Step>
+</Steps>
+
+## Guias do Salesforce {#salesforce-guides}
 
 - [Ligar ao Salesforce](/pt/apps/salesforce/connect-with-salesforce)
+- [Criar e gerir automações](/pt/automations/automations)
+- [Testar uma automação](/pt/automations/how-to-test-an-automation)
+- [Inspecionar events](/pt/settings/logs/events)
+- [Ler os runs das automações](/pt/settings/logs/runs)
