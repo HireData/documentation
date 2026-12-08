@@ -1,7 +1,7 @@
 ---
 title: "Transmettre l'ID d'un match à l'automatisation suivante avec une question préremplie"
 sidebarTitle: "Questions préremplies"
-description: "Enregistrez une valeur comme l'ID d'un match Carerix dans une question masquée lorsque vous envoyez le formulaire par e-mail, puis utilisez-la dans l'automatisation qui traite la réponse."
+description: "Envoyez un formulaire par e-mail ou WhatsApp avec une question masquée préremplie, comme un ID de match Carerix, et utilisez-la dans l'automatisation suivante."
 keywords:
   - "prefill questions"
   - "question préremplie"
@@ -9,15 +9,17 @@ keywords:
   - "ID du match"
   - "automatisation de réponse"
   - "transmettre des données entre automatisations"
+  - "Send Survey"
+  - "WhatsApp"
 ---
 
-_Envoyez un formulaire par e-mail avec une valeur déjà remplie, comme l'ID d'un match Carerix, et utilisez cette valeur dans l'automatisation qui traite la réponse. La réponse met alors à jour le bon match, sans que personne ait à le chercher._
+_Envoyez un formulaire par e-mail ou WhatsApp avec une valeur déjà remplie, comme l'ID d'un match Carerix, et utilisez cette valeur dans l'automatisation qui traite la réponse. La réponse met alors à jour le bon match, sans que personne ait à le chercher._
 
 ## Avant de commencer
 
 Il vous faut :
 
-- Un formulaire dans un modèle d'e-mail, envoyé avec une étape **Send Email**.
+- Un formulaire envoyé par e-mail avec une étape **Send Email** (le formulaire est dans un modèle d'e-mail), ou sur WhatsApp avec une étape **Send Survey**.
 - Une automatisation qui démarre sur l'enregistrement que vous voulez mettre à jour ensuite, comme un match Carerix.
 
 ## 1. Ajouter une question masquée au formulaire
@@ -32,7 +34,9 @@ Cliquez sur **Display & requirements** en bas à droite de la carte de la questi
   width="384"
 />
 
-## 2. Préremplir la question dans l'étape Send Email
+## 2. Préremplir la question dans l'étape qui envoie le formulaire
+
+### Par e-mail : étape Send Email
 
 Ouvrez l'automatisation qui envoie l'e-mail et cliquez sur son étape **Send Email**. Ouvrez sa section **Form** (**Set up your form** quand vous ajoutez une nouvelle étape) et restez sur **Prefill Questions**. Trouvez la question masquée et sélectionnez la valeur issue de l'exécution, comme **Match: ID**. Enregistrez l'automatisation.
 
@@ -43,6 +47,14 @@ Ouvrez l'automatisation qui envoie l'e-mail et cliquez sur son étape **Send Ema
 />
 
 Le lien vers le formulaire dans l'e-mail transporte maintenant la valeur. Lorsque le destinataire envoie le formulaire, la valeur est enregistrée comme réponse à la question masquée, dans la réponse et dans l'événement **Response**.
+
+### Par WhatsApp : étape Send Survey
+
+Ouvrez l'automatisation qui envoie le questionnaire et cliquez sur son étape **Send Survey**. Dans l'onglet **Setup**, ouvrez **Prefill Questions**. La section liste les questions du formulaire et indique combien ont une valeur, par exemple **1 of 5 configured**. Trouvez la question masquée et sélectionnez la valeur issue de l'exécution, comme **Match: ID**. Enregistrez l'automatisation.
+
+Lorsque l'étape envoie le questionnaire, HireData enregistre la valeur comme réponse à la question masquée, dans la réponse du candidat. Lorsque le candidat termine le formulaire, la valeur figure dans l'événement **Response**.
+
+Vos variables de modèles WhatsApp continuent de fonctionner comme avant.
 
 ## 3. Utiliser la valeur dans l'automatisation de la réponse
 
@@ -61,12 +73,13 @@ Ajoutez ensuite la tâche Carerix qui met à jour le match. Choisissez **ID** co
 ## 4. Tester
 
 1. Lancez l'automatisation d'envoi pour un match que vous pouvez modifier sans risque.
-2. Envoyez le formulaire depuis l'e-mail reçu.
+2. Envoyez le formulaire depuis l'e-mail reçu, ou répondez au questionnaire sur WhatsApp.
 3. Ouvrez la réponse dans l'onglet **Responses** du formulaire ou du match, et vérifiez que la question masquée contient l'ID du match.
 4. Ouvrez l'exécution de l'automatisation de la réponse et vérifiez qu'elle a mis à jour le bon match.
 
 ## Voir aussi
 
 - La [tâche Send Email](/fr/reference/automations/tasks/send-email) décrit chaque réglage de l'étape, dont **Prefill Questions**.
+- [Formulaires dans WhatsApp](/fr/apps/messaging/whatsapp/how-to-use-forms-in-whatsapp-conversations) explique comment une étape **Send Survey** pose les questions d'un formulaire.
 - La [visite du créateur de formulaires](/fr/reference/forms/overview#display-and-requirements) explique les questions masquées.
 - [Test & Evaluate](/fr/reference/forms/testing/test-and-evaluate) liste les variables qu'une réponse met à disposition.
