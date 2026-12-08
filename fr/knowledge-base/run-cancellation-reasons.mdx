@@ -14,13 +14,20 @@ Lorsque HireData annule une exécution, l'étape qui l'a arrêtée enregistre un
 3. Lisez le message dans **Overview**.
 4. Ouvrez **Fields** pour vérifier les valeurs utilisées par l'étape.
 
+## Les arrêts qui ne sont pas des annulations
+
+Depuis le 5 décembre 2026, certains arrêts se terminent avec leur propre état au lieu de **Cancelled** :
+
+- **Filtered out** : les conditions d'un Filter n'ont pas été remplies. Le **State** de l'exécution dans la liste des exécutions indique **Filtered out**. Voir [Filter](/fr/reference/automations/steps/filter).
+- **Not delivered** : l'e-mail a rebondi ou a été bloqué, ou WhatsApp n'a pas pu remettre le message.
+- **No response** : le candidat n'a pas répondu.
+- **Failed** : une erreur de configuration, une erreur d'IA ou une recherche échouée, comme `Data lookup failed.` sur un Loop. Corrigez le réglage indiqué par le message, puis démarrez un nouvel événement.
+
 ## Messages d'annulation
 
 | Message | Ce qu'il signifie | Que vérifier |
 | --- | --- | --- |
-| `Filter not passed.` | Une condition du Filter a été évaluée comme fausse. | Les conditions du Filter et les champs de l'événement. |
 | `No valid paths found.` | Chaque branche d'un Split a échoué à son Filter. | Les Filters de chaque branche du Split. |
-| `Data lookup failed.` | Un Loop n'a pas pu récupérer les enregistrements dont il a besoin. | L'app connectée, l'objet sélectionné et le filtre du Loop. |
 | `Invalid recipient email.` | Le destinataire du Send Email n'est pas une adresse e-mail valide. | Le champ destinataire ou le destinataire fixe. |
 | `Email invalid.` | HireData a un résultat d'adresse invalide pour le destinataire. | L'adresse du destinataire. Utilisez une adresse valide avant de réessayer. |
 | `Email blocked.` | Le destinataire figure sur la liste de blocage d'e-mails de l'espace de travail. | La liste de blocage de l'espace de travail et l'adresse du destinataire. |
