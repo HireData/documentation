@@ -57,9 +57,13 @@ Auf der Run-Seite trägt ein bestandener Filter die Zeile "Completed" mit der Ze
 
 ## Was den Run stoppt
 
-Bedingungen, die nicht bestehen. Die Timeline verzeichnet "Filter: Cancelled" mit der Meldung "Filter not passed.", gefolgt von "Filter: Run Cancelled". Schritte nach dem Filter zeigen keine Statuszeile, und in der Runs-Liste zeigt die **Step**-Spalte des Runs "Filter".
+Bedingungen, die nicht bestehen. Der Run endet als **Filtered out**, nicht als abgebrochen. Auf der Run-Seite trägt der Filter-Schritt das Badge **Filtered out**, jedes geprüfte Set ist als **Invalid** markiert, mit dem erwarteten Wert neben dem gefundenen, und die Zeile unter dem Filter zeigt "Filtered out" mit der Uhrzeit. Schritte nach dem Filter laufen nicht. In der Runs-Liste zeigt der **State** des Runs **Filtered out** und die **Step**-Spalte "Filter", und Sie können die Liste nach diesem Zustand filtern.
 
-<img src="/images/automations/38-filter-cancelled-timeline.png" alt="Eine Run-Timeline mit Run Scheduled, Run Started, Run Moved, dann Filter: Cancelled mit der Meldung Filter not passed. und Filter: Run Cancelled" width="384" />
+<img
+  src="/images/automations/filter-filtered-out-run.webp"
+  alt="Ein von einem Filter gestoppter Run: der Filter-Schritt mit der Zeile Filtered out darunter und das Filter-Panel mit dem Badge Filtered out und Set 1 als Invalid markiert, erwartet Candidate: Nationality ohne Wert, einen Wert zu haben"
+  width="640"
+/>
 
 Ein Filter innerhalb eines Splits stoppt nur seinen eigenen Zweig. Siehe [Split](/de/reference/automations/steps/split).
 
@@ -76,7 +80,7 @@ Weitere Gründe, aus denen ein Run stoppen kann, listet [Gründe für Run-Abbrü
 
 - **Eine Zeile ohne Operator speichern.** Der Drawer speichert sie, und die Arbeitsfläche zeigt anstelle des Operators den rohen Schlüssel `enums.conditions.undefined`. Öffnen Sie den Filter erneut und wählen Sie einen.
 - **Nur nach der Nummer suchen.** "Question 2" findet auch "Question 12". Tippen Sie zusätzlich einen Teil des Fragetitels.
-- **Einen übersprungenen Schritt erwarten.** Ein Filter, der nicht besteht, bricht den Run ab; er springt nicht zum nächsten Schritt.
+- **Einen übersprungenen Schritt erwarten.** Ein Filter, der nicht besteht, beendet den Run als Filtered out; er springt nicht zum nächsten Schritt.
 - **AND und OR ohne Sets mischen.** Zeilen in einem Set teilen sich einen Umschalter. Um "A und B" mit "C" zu kombinieren, legen Sie A und B in ein Set, C in ein anderes und stellen den Umschalter zwischen den Sets auf **OR**.
 
 ## Verwandt

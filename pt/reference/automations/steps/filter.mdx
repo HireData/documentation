@@ -57,9 +57,13 @@ Na página do run, um Filter que passou tem a linha "Completed" com a hora. A ti
 
 ## O que para o run
 
-Condições que não passam. A timeline regista "Filter: Cancelled" com a mensagem "Filter not passed." seguida de "Filter: Run Cancelled". Os passos depois do Filter não mostram linha de estado, e na lista de runs a coluna **Step** do run lê "Filter".
+Condições que não passam. O run termina como **Filtered out**, não como cancelado. Na página do run, o passo Filter mostra o distintivo **Filtered out**, cada conjunto verificado fica marcado como **Invalid** com o valor esperado ao lado do valor encontrado, e a linha por baixo do Filter mostra "Filtered out" com a hora. Os passos depois do Filter não correm. Na lista de runs, o **State** do run mostra **Filtered out** e a coluna **Step** mostra "Filter", e pode filtrar a lista por esse estado.
 
-<img src="/images/automations/38-filter-cancelled-timeline.png" alt="Uma timeline de run com Run Scheduled, Run Started, Run Moved e depois Filter: Cancelled com a mensagem Filter not passed. e Filter: Run Cancelled" width="384" />
+<img
+  src="/images/automations/filter-filtered-out-run.webp"
+  alt="Um run parado por um Filter: o passo Filter com a linha Filtered out por baixo, e o painel Filter com o distintivo Filtered out e o conjunto 1 marcado como Invalid, esperado Candidate: Nationality sem valor, ter um valor"
+  width="640"
+/>
 
 Um Filter dentro de um Split para apenas o seu próprio ramo. Veja [Split](/pt/reference/automations/steps/split).
 
@@ -76,7 +80,7 @@ Os outros motivos pelos quais um run pode parar estão listados em [Motivos de c
 
 - **Gravar uma linha sem operador.** O painel grava-a e o canvas mostra a chave em bruto `enums.conditions.undefined` no lugar do operador. Abra o Filter de novo e selecione um.
 - **Pesquisar só pelo número.** "Question 2" também corresponde a "Question 12". Escreva também parte do título da pergunta.
-- **Esperar um passo saltado.** Um Filter que não passa cancela o run, não salta para o passo seguinte.
+- **Esperar um passo saltado.** Um Filter que não passa termina o run como Filtered out, não salta para o passo seguinte.
 - **Misturar AND e OR sem conjuntos.** As linhas de um conjunto partilham um alternador. Para combinar "A e B" com "C", ponha A e B num conjunto, C noutro, e defina o alternador entre os conjuntos como **OR**.
 
 ## Relacionados

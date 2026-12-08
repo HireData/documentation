@@ -57,9 +57,13 @@ Op de runpagina draagt een geslaagd Filter de regel "Completed" met de tijd. De 
 
 ## Wat de run stopt
 
-Condities die niet slagen. De timeline registreert "Filter: Cancelled" met het bericht "Filter not passed." gevolgd door "Filter: Run Cancelled". Stappen na het Filter tonen geen statusregel, en in de runs-lijst toont de **Step**-kolom van de run "Filter".
+Condities die niet slagen. De run eindigt als **Filtered out**, niet als geannuleerd. Op de runpagina draagt de Filter-stap de badge **Filtered out**, elke gecontroleerde set is gemarkeerd als **Invalid** met de verwachte waarde naast de gevonden waarde, en de regel onder het Filter toont "Filtered out" met het tijdstip. Stappen na het Filter worden niet uitgevoerd. In de runs-lijst toont de **State** van de run **Filtered out** en de **Step**-kolom "Filter", en je kunt de lijst op die status filteren.
 
-<img src="/images/automations/38-filter-cancelled-timeline.png" alt="Een run timeline met Run Scheduled, Run Started, Run Moved, daarna Filter: Cancelled met het bericht Filter not passed. en Filter: Run Cancelled" width="384" />
+<img
+  src="/images/automations/filter-filtered-out-run.webp"
+  alt="Een run die door een Filter is gestopt: de Filter-stap met de regel Filtered out eronder, en het Filter-paneel met de badge Filtered out en set 1 gemarkeerd als Invalid, verwacht Candidate: Nationality zonder waarde, om een waarde te hebben"
+  width="640"
+/>
 
 Een Filter binnen een Split stopt alleen zijn eigen branch. Zie [Split](/nl/reference/automations/steps/split).
 
@@ -76,7 +80,7 @@ Andere redenen waarom een run kan stoppen staan in [Redenen voor run-annuleringe
 
 - **Een rij opslaan zonder operator.** De drawer slaat hem op en het canvas toont de ruwe key `enums.conditions.undefined` op de plek van de operator. Open het Filter opnieuw en selecteer er een.
 - **Alleen op nummer zoeken.** "Question 2" matcht ook "Question 12". Typ ook een deel van de titel van de vraag.
-- **Een overgeslagen stap verwachten.** Een Filter dat niet slaagt annuleert de run, het springt niet naar de volgende stap.
+- **Een overgeslagen stap verwachten.** Een Filter dat niet slaagt beëindigt de run als Filtered out, het springt niet naar de volgende stap.
 - **AND en OR mengen zonder sets.** Rijen in één set delen één toggle. Om "A en B" te combineren met "C", zet je A en B in één set, C in een andere, en zet je de toggle tussen de sets op **OR**.
 
 ## Gerelateerd

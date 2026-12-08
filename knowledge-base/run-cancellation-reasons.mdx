@@ -14,13 +14,20 @@ When HireData cancels a run, the step that stopped it records a message. Read th
 3. Read the message in **Overview**.
 4. Open **Fields** to check the values the step used.
 
+## Stops that aren't cancellations
+
+Since 5 December 2026, some stops end with their own state instead of **Cancelled**:
+
+- **Filtered out**: a Filter's conditions didn't pass. The run's **State** in the runs list reads **Filtered out**. See [Filter](/reference/automations/steps/filter).
+- **Not delivered**: the email bounced or was blocked, or WhatsApp couldn't deliver the message.
+- **No response**: the candidate didn't reply.
+- **Failed**: a setup error, an AI error or a failed lookup, such as `Data lookup failed.` on a Loop. Fix the setting the message names, then start a new event.
+
 ## Cancellation messages
 
 | Message | What it means | What to check |
 | --- | --- | --- |
-| `Filter not passed.` | A Filter condition evaluated as false. | The Filter conditions and the event fields. |
 | `No valid paths found.` | Every branch of a Split failed its Filter. | The Filters in each Split branch. |
-| `Data lookup failed.` | A Loop could not retrieve the records it needs. | The connected app, selected object, and Loop filter. |
 | `Invalid recipient email.` | The Send Email recipient is not a valid email address. | The recipient field or fixed recipient. |
 | `Email invalid.` | HireData has an invalid-address result for the recipient. | The recipient address. Use a valid address before trying again. |
 | `Email blocked.` | The recipient is on the workspace email blocklist. | The workspace blocklist and the recipient address. |
