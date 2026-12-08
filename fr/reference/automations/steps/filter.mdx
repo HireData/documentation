@@ -57,9 +57,13 @@ Sur la page de l'exécution, un Filter passé porte la ligne « Completed » ave
 
 ## Ce qui arrête l'exécution
 
-Des conditions qui ne passent pas. La chronologie enregistre « Filter: Cancelled » avec le message « Filter not passed. » suivi de « Filter: Run Cancelled ». Les étapes après le Filter n'affichent aucune ligne de statut, et dans la liste des exécutions, la colonne **Step** de l'exécution indique « Filter ».
+Des conditions qui ne passent pas. L'exécution se termine en **Filtered out**, et non en annulation. Sur la page de l'exécution, l'étape Filter porte le badge **Filtered out**, chaque ensemble vérifié est marqué **Invalid** avec la valeur attendue face à la valeur trouvée, et la ligne sous le Filter indique « Filtered out » avec l'heure. Les étapes après le Filter ne s'exécutent pas. Dans la liste des exécutions, le **State** de l'exécution indique **Filtered out** et sa colonne **Step** indique « Filter », et vous pouvez filtrer la liste sur cet état.
 
-<img src="/images/automations/38-filter-cancelled-timeline.png" alt="Une chronologie d'exécution avec Run Scheduled, Run Started, Run Moved, puis Filter: Cancelled avec le message Filter not passed. et Filter: Run Cancelled" width="384" />
+<img
+  src="/images/automations/filter-filtered-out-run.webp"
+  alt="Une exécution arrêtée par un Filter : l'étape Filter avec la ligne Filtered out en dessous, et le panneau Filter avec le badge Filtered out et l'ensemble 1 marqué Invalid, attendu Candidate: Nationality sans valeur, avoir une valeur"
+  width="640"
+/>
 
 Un Filter à l'intérieur d'un Split n'arrête que sa propre branche. Voir [Split](/fr/reference/automations/steps/split).
 
@@ -76,7 +80,7 @@ Les autres raisons pour lesquelles une exécution peut s'arrêter sont listées 
 
 - **Enregistrer une ligne sans opérateur.** Le panneau l'enregistre et le canevas affiche la clé brute `enums.conditions.undefined` à la place de l'opérateur. Rouvrez le Filter et sélectionnez-en un.
 - **Rechercher par numéro seul.** « Question 2 » correspond aussi à « Question 12 ». Tapez aussi une partie du titre de la question.
-- **S'attendre à une étape sautée.** Un Filter qui ne passe pas annule l'exécution, il ne saute pas à l'étape suivante.
+- **S'attendre à une étape sautée.** Un Filter qui ne passe pas termine l'exécution en Filtered out, il ne saute pas à l'étape suivante.
 - **Mélanger AND et OR sans ensembles.** Les lignes d'un ensemble partagent une seule bascule. Pour combiner « A et B » avec « C », placez A et B dans un ensemble, C dans un autre, et réglez la bascule entre les ensembles sur **OR**.
 
 ## Voir aussi
