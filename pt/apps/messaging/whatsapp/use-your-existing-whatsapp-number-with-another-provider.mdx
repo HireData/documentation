@@ -1,0 +1,81 @@
+---
+title: "Utilizar o seu número de WhatsApp existente com a HireData e outro fornecedor"
+sidebarTitle: "Manter o seu número de WhatsApp"
+description: "Ligue a HireData ao número de WhatsApp que os candidatos já conhecem, mesmo que outro fornecedor, como a Recrubo, ainda o utilize."
+keywords:
+  - "WhatsApp"
+  - "número existente"
+  - "outro fornecedor"
+  - "Recrubo"
+  - "conversation routing"
+  - "Meta Business Suite"
+  - "vários fornecedores"
+---
+
+Já utiliza o WhatsApp através de outro fornecedor, como a Recrubo? Pode ligar a HireData ao mesmo número de WhatsApp. Os candidatos continuam a enviar mensagens para o número que conhecem. Não precisa de um número novo, nem de esperar que o contrato com o outro fornecedor termine para começar a utilizar a HireData.
+
+A Meta permite que mais do que um fornecedor utilize a mesma conta WhatsApp Business. No Meta Business Suite, a definição **Conversation Routing** decide que fornecedor recebe cada mensagem que chega.
+
+<Note>
+Confirmámos com um cliente que a HireData se liga a um número que ainda está ligado a outro fornecedor. Gerir conversas nos dois fornecedores em simultâneo ainda não foi totalmente testado. Teste a sua configuração antes de confiar nela (passo 3).
+</Note>
+
+## Antes de começar
+
+- Precisa de alguém que possa gerir a sua conta WhatsApp Business no Meta Business Suite.
+- Decida se vai mudar todas as conversas para a HireData ou manter o outro fornecedor para parte delas.
+
+## Passo 1: Ligar a HireData ao seu número existente
+
+1. Na HireData, aceda a **Settings** > **Apps** > **WhatsApp**, ou abra a [página de sign-up do WhatsApp](https://app.hiredata.com/inbox/whatsapp).
+2. Escolha **Embedded Sign-Up** e siga os passos da Meta.
+3. Quando a Meta lhe pedir a conta WhatsApp Business e o número, selecione os que já utiliza. Não crie uma conta nova.
+
+![Escolher Embedded Sign-Up ou System User](/images/intercom/23699845-Screenshot-2B2024-10-23-2B160645.jpg)
+
+![Selecionar a sua conta WhatsApp Business existente](/images/intercom/23702357-Screenshot-2B2024-10-23-2B154956.jpg)
+
+Depois do sign-up, confirme no Meta Business Suite que a HireData e o seu outro fornecedor aparecem ambos como parceiros da sua conta WhatsApp Business.
+
+Para todos os passos do sign-up, consulte [Ligar ao WhatsApp](/pt/apps/messaging/whatsapp/connect-with-whatsapp-embedded-sign-up).
+
+## Passo 2: Escolher que fornecedor trata que mensagens
+
+No Meta Business Suite, abra **Conversation Routing** para a sua conta WhatsApp Business. Enquanto não o configurar, cada mensagem que chega é recebida tanto pela HireData como pelo seu outro fornecedor.
+
+A definição predefinida da conta aplica-se a todos os números de telefone da conta. Para alterar apenas um número, adicione uma definição para esse número.
+
+Escolha um fornecedor para cada tipo de mensagem recebida:
+
+| Tipo na Meta | O que abrange |
+| --- | --- |
+| **Service** | Mensagens que um candidato inicia e respostas às suas mensagens de serviço. É o tipo predefinido. |
+| **Click to WhatsApp** | Mensagens de pessoas que clicaram num dos seus anúncios Click to WhatsApp. |
+| **Utility Response** | Respostas aos seus modelos utilitários, como lembretes de marcações. |
+| **Marketing Message Response** | Respostas aos seus modelos de marketing. |
+| **Calls with customers** | Chamadas de WhatsApp com candidatos. |
+
+- **Vai mudar tudo para a HireData?** Selecione a HireData para cada tipo.
+- **O seu outro fornecedor continua ativo?** Escolha um fornecedor para cada tipo. Para **Utility Response** e **Marketing Message Response**, também pode escolher **Route to Sender**: a resposta vai para o fornecedor que enviou o modelo.
+
+Consulte o [guia da Meta sobre o encaminhamento de conversas](https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started/).
+
+### Exemplo: quem recebe uma resposta?
+
+Imagine que **Utility Response** está definido como **Route to Sender** e que a HireData envia a um candidato um lembrete de marcação com um botão "Confirmar".
+
+- O candidato toca em "Confirmar": a resposta vai para a HireData, mesmo que o seu outro fornecedor estivesse a tratar a conversa.
+- O candidato escreve "Sim, estarei lá" enquanto o seu outro fornecedor ainda está a tratar a conversa: a resposta fica com o seu outro fornecedor.
+- Nenhum fornecedor está a tratar a conversa, por exemplo após 24 horas sem mensagens do candidato, e o candidato responde ao lembrete: a resposta vai para a HireData.
+
+Por isso, vale a pena testar tanto um toque num botão como uma resposta escrita.
+
+## Passo 3: Testar antes de confiar na configuração
+
+A HireData ainda não retém as suas respostas nem as suas automatizações quando o seu outro fornecedor está a tratar uma conversa. Por isso, teste primeiro com um contacto seu:
+
+1. Envie um modelo a partir da HireData e outro a partir do seu outro fornecedor.
+2. Responda a cada um uma vez tocando num botão e outra vez escrevendo.
+3. Verifique que caixa de entrada recebe cada resposta e que fornecedor responde.
+
+Os dois fornecedores respondem à mesma mensagem? Altere então o encaminhamento no passo 2. A nossa equipa pode ajudá-lo a verificar a sua configuração.
