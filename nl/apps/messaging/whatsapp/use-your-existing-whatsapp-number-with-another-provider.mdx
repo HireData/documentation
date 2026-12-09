@@ -1,0 +1,81 @@
+---
+title: "Je bestaande WhatsApp-nummer gebruiken met HireData en een andere provider"
+sidebarTitle: "WhatsApp-nummer behouden"
+description: "Koppel HireData aan het WhatsApp-nummer dat kandidaten al kennen, ook als een andere provider zoals Recrubo het nog gebruikt."
+keywords:
+  - "WhatsApp"
+  - "bestaand nummer"
+  - "andere provider"
+  - "Recrubo"
+  - "conversation routing"
+  - "Meta Business Suite"
+  - "meerdere providers"
+---
+
+Gebruik je WhatsApp al via een andere provider, zoals Recrubo? Dan kun je HireData aan hetzelfde WhatsApp-nummer koppelen. Kandidaten blijven het nummer appen dat ze kennen. Je hebt geen nieuw nummer nodig en je hoeft niet te wachten tot je contract met de andere provider afloopt voordat je met HireData begint.
+
+Meta laat meer dan één provider hetzelfde WhatsApp Business-account gebruiken. In Meta Business Suite bepaalt de instelling **Conversation Routing** welke provider elk binnenkomend bericht ontvangt.
+
+<Note>
+We hebben met een klant bevestigd dat HireData verbinding maakt met een nummer dat nog aan een andere provider is gekoppeld. Test je opzet voordat je erop vertrouwt (stap 3).
+</Note>
+
+## Voordat je begint
+
+- Je hebt iemand nodig die je WhatsApp Business-account in Meta Business Suite kan beheren.
+- Bepaal of je alle gesprekken naar HireData verhuist, of je andere provider voor een deel ervan houdt.
+
+## Stap 1: Koppel HireData aan je bestaande nummer
+
+1. Ga in HireData naar **Settings** > **Apps** > **WhatsApp**, of open de [WhatsApp sign-up pagina](https://app.hiredata.com/inbox/whatsapp).
+2. Kies **Embedded Sign-Up** en volg de stappen van Meta.
+3. Vraagt Meta om je WhatsApp Business-account en nummer? Selecteer dan het account en het nummer die je al gebruikt. Maak geen nieuw account aan.
+
+![Kies Embedded Sign-Up of System User](/images/intercom/23699845-Screenshot-2B2024-10-23-2B160645.jpg)
+
+![Selecteer je bestaande WhatsApp Business-account](/images/intercom/23702357-Screenshot-2B2024-10-23-2B154956.jpg)
+
+Controleer na de sign-up in Meta Business Suite of zowel HireData als je andere provider als partner bij je WhatsApp Business-account staan.
+
+Alle stappen van de sign-up vind je in [WhatsApp verbinden](/nl/apps/messaging/whatsapp/connect-with-whatsapp-embedded-sign-up).
+
+## Stap 2: Kies welke provider welke berichten afhandelt
+
+Open in Meta Business Suite **Conversation Routing** voor je WhatsApp Business-account. Zolang je dit niet instelt, komt elk binnenkomend bericht bij zowel HireData als je andere provider binnen.
+
+De standaardinstelling van het account geldt voor elk telefoonnummer op het account. Wil je maar één nummer aanpassen? Voeg dan een instelling voor dat nummer toe.
+
+Kies per type binnenkomend bericht een provider:
+
+| Type in Meta | Wat het omvat |
+| --- | --- |
+| **Service** | Berichten die een kandidaat zelf begint, en antwoorden op je serviceberichten. Dit is het standaardtype. |
+| **Click to WhatsApp** | Berichten van mensen die op een van je Click to WhatsApp-advertenties hebben geklikt. |
+| **Utility Response** | Antwoorden op je utility-templates, zoals afspraakherinneringen. |
+| **Marketing Message Response** | Antwoorden op je marketingtemplates. |
+| **Calls with customers** | WhatsApp-oproepen met kandidaten. |
+
+- **Verhuis je alles naar HireData?** Selecteer HireData voor elk type.
+- **Blijft je andere provider actief?** Kies per type een provider. Voor **Utility Response** en **Marketing Message Response** kun je ook **Route to Sender** kiezen: het antwoord gaat naar de provider die de template heeft verstuurd.
+
+Zie de [handleiding van Meta over conversation routing](https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started/).
+
+### Voorbeeld: wie ontvangt een antwoord?
+
+Stel: **Utility Response** staat op **Route to Sender**, en HireData stuurt een kandidaat een afspraakherinnering met een knop "Bevestigen".
+
+- De kandidaat tikt op "Bevestigen": het antwoord gaat naar HireData, ook als je andere provider het gesprek afhandelde.
+- De kandidaat typt "Ja, ik ben er" terwijl je andere provider het gesprek nog afhandelt: het antwoord blijft bij je andere provider.
+- Geen enkele provider handelt het gesprek af, bijvoorbeeld na 24 uur zonder bericht van de kandidaat, en de kandidaat reageert op de herinnering: het antwoord gaat naar HireData.
+
+Daarom is het de moeite waard om zowel een tik op een knop als een getypt antwoord te testen.
+
+## Stap 3: Test voordat je erop vertrouwt
+
+Test eerst met een eigen contact:
+
+1. Stuur een template vanuit HireData en een vanuit je andere provider.
+2. Reageer op elk één keer met een tik op een knop en één keer door te typen.
+3. Controleer welke inbox elk antwoord ontvangt en welke provider reageert.
+
+Reageren beide providers op hetzelfde bericht? Pas dan de routing in stap 2 aan. Ons team helpt je graag je opzet te controleren.

@@ -1,0 +1,81 @@
+---
+title: "Bestehende WhatsApp-Nummer mit HireData und einem anderen Anbieter nutzen"
+sidebarTitle: "WhatsApp-Nummer behalten"
+description: "Verbinden Sie HireData mit der WhatsApp-Nummer, die Kandidaten bereits kennen, auch wenn ein anderer Anbieter wie Recrubo sie noch nutzt."
+keywords:
+  - "WhatsApp"
+  - "bestehende Nummer"
+  - "anderer Anbieter"
+  - "Recrubo"
+  - "Conversation Routing"
+  - "Meta Business Suite"
+  - "mehrere Anbieter"
+---
+
+Sie nutzen WhatsApp bereits über einen anderen Anbieter, etwa Recrubo? Dann können Sie HireData mit derselben WhatsApp-Nummer verbinden. Kandidaten schreiben weiterhin an die Nummer, die sie kennen. Sie brauchen keine neue Nummer und müssen nicht warten, bis Ihr Vertrag mit dem anderen Anbieter endet, bevor Sie mit HireData starten.
+
+Meta erlaubt mehreren Anbietern, dasselbe WhatsApp-Business-Konto zu nutzen. In der Meta Business Suite legt die Einstellung **Conversation Routing** fest, welcher Anbieter jede eingehende Nachricht erhält.
+
+<Note>
+Wir haben mit einem Kunden bestätigt, dass sich HireData mit einer Nummer verbindet, die noch mit einem anderen Anbieter verbunden ist. Testen Sie Ihre Einrichtung, bevor Sie sich darauf verlassen (Schritt 3).
+</Note>
+
+## Bevor Sie beginnen
+
+- Sie brauchen jemanden, der Ihr WhatsApp-Business-Konto in der Meta Business Suite verwalten kann.
+- Legen Sie fest, ob Sie alle Gespräche zu HireData verlagern oder Ihren anderen Anbieter für einen Teil davon behalten.
+
+## Schritt 1: HireData mit Ihrer bestehenden Nummer verbinden
+
+1. Gehen Sie in HireData zu **Settings** > **Apps** > **WhatsApp** oder öffnen Sie die [WhatsApp Sign-up-Seite](https://app.hiredata.com/inbox/whatsapp).
+2. Wählen Sie **Embedded Sign-Up** und folgen Sie den Schritten von Meta.
+3. Wenn Meta nach Ihrem WhatsApp-Business-Konto und Ihrer Nummer fragt, wählen Sie das Konto und die Nummer, die Sie bereits nutzen. Erstellen Sie kein neues Konto.
+
+![Embedded Sign-Up oder System User wählen](/images/intercom/23699845-Screenshot-2B2024-10-23-2B160645.jpg)
+
+![Bestehendes WhatsApp-Business-Konto auswählen](/images/intercom/23702357-Screenshot-2B2024-10-23-2B154956.jpg)
+
+Prüfen Sie nach dem Sign-up in der Meta Business Suite, ob sowohl HireData als auch Ihr anderer Anbieter als Partner Ihres WhatsApp-Business-Kontos aufgeführt sind.
+
+Alle Schritte des Sign-ups finden Sie unter [WhatsApp verbinden](/de/apps/messaging/whatsapp/connect-with-whatsapp-embedded-sign-up).
+
+## Schritt 2: Festlegen, welcher Anbieter welche Nachrichten bearbeitet
+
+Öffnen Sie in der Meta Business Suite **Conversation Routing** für Ihr WhatsApp-Business-Konto. Solange Sie dies nicht einrichten, erreicht jede eingehende Nachricht sowohl HireData als auch Ihren anderen Anbieter.
+
+Die Standardeinstellung des Kontos gilt für jede Telefonnummer des Kontos. Wenn Sie nur eine Nummer ändern möchten, fügen Sie eine Einstellung für diese Nummer hinzu.
+
+Wählen Sie für jede Art eingehender Nachricht einen Anbieter:
+
+| Typ in Meta | Was er umfasst |
+| --- | --- |
+| **Service** | Nachrichten, die ein Kandidat beginnt, und Antworten auf Ihre Servicenachrichten. Das ist der Standardtyp. |
+| **Click to WhatsApp** | Nachrichten von Personen, die auf eine Ihrer Click-to-WhatsApp-Anzeigen geklickt haben. |
+| **Utility Response** | Antworten auf Ihre Utility-Templates, etwa Terminerinnerungen. |
+| **Marketing Message Response** | Antworten auf Ihre Marketing-Templates. |
+| **Calls with customers** | WhatsApp-Anrufe mit Kandidaten. |
+
+- **Verlagern Sie alles zu HireData?** Wählen Sie für jeden Typ HireData.
+- **Bleibt Ihr anderer Anbieter aktiv?** Wählen Sie für jeden Typ einen Anbieter. Für **Utility Response** und **Marketing Message Response** können Sie auch **Route to Sender** wählen: Die Antwort geht an den Anbieter, der das Template gesendet hat.
+
+Siehe [Metas Anleitung zum Conversation Routing](https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started/).
+
+### Beispiel: Wer erhält eine Antwort?
+
+Angenommen, **Utility Response** steht auf **Route to Sender**, und HireData sendet einem Kandidaten eine Terminerinnerung mit der Schaltfläche „Bestätigen“.
+
+- Der Kandidat tippt auf „Bestätigen“: Die Antwort geht an HireData, auch wenn Ihr anderer Anbieter das Gespräch bearbeitet hat.
+- Der Kandidat schreibt „Ja, ich komme“, während Ihr anderer Anbieter das Gespräch noch bearbeitet: Die Antwort bleibt bei Ihrem anderen Anbieter.
+- Kein Anbieter bearbeitet das Gespräch, zum Beispiel nach 24 Stunden ohne Nachricht des Kandidaten, und der Kandidat antwortet auf die Erinnerung: Die Antwort geht an HireData.
+
+Deshalb lohnt es sich, sowohl das Tippen auf eine Schaltfläche als auch eine geschriebene Antwort zu testen.
+
+## Schritt 3: Testen, bevor Sie sich darauf verlassen
+
+Testen Sie zuerst mit einem eigenen Kontakt:
+
+1. Senden Sie ein Template aus HireData und eines aus Ihrem anderen Anbieter.
+2. Antworten Sie auf jedes einmal durch Tippen auf eine Schaltfläche und einmal mit einer geschriebenen Antwort.
+3. Prüfen Sie, welcher Posteingang jede Antwort erhält und welcher Anbieter reagiert.
+
+Reagieren beide Anbieter auf dieselbe Nachricht? Passen Sie dann das Routing in Schritt 2 an. Unser Team hilft Ihnen gern, Ihre Einrichtung zu prüfen.

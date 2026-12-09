@@ -1,0 +1,81 @@
+---
+title: "Utiliser votre numéro WhatsApp existant avec HireData et un autre fournisseur"
+sidebarTitle: "Garder votre numéro WhatsApp"
+description: "Connectez HireData au numéro WhatsApp que vos candidats connaissent déjà, même si un autre fournisseur comme Recrubo l'utilise encore."
+keywords:
+  - "WhatsApp"
+  - "numéro existant"
+  - "autre fournisseur"
+  - "Recrubo"
+  - "conversation routing"
+  - "Meta Business Suite"
+  - "plusieurs fournisseurs"
+---
+
+Vous utilisez déjà WhatsApp via un autre fournisseur, comme Recrubo ? Vous pouvez connecter HireData au même numéro WhatsApp. Les candidats continuent d'écrire au numéro qu'ils connaissent. Vous n'avez pas besoin d'un nouveau numéro, ni d'attendre la fin de votre contrat avec l'autre fournisseur pour commencer avec HireData.
+
+Meta permet à plusieurs fournisseurs d'utiliser le même compte WhatsApp Business. Dans Meta Business Suite, le paramètre **Conversation Routing** détermine quel fournisseur reçoit chaque message entrant.
+
+<Note>
+Nous avons confirmé avec un client que HireData se connecte à un numéro encore connecté à un autre fournisseur. Testez votre configuration avant de vous y fier (étape 3).
+</Note>
+
+## Avant de commencer
+
+- Il vous faut une personne qui peut gérer votre compte WhatsApp Business dans Meta Business Suite.
+- Décidez si vous transférez toutes les conversations vers HireData, ou si vous gardez votre autre fournisseur pour une partie d'entre elles.
+
+## Étape 1 : Connecter HireData à votre numéro existant
+
+1. Dans HireData, allez dans **Settings** > **Apps** > **WhatsApp**, ou ouvrez la [page d'inscription WhatsApp](https://app.hiredata.com/inbox/whatsapp).
+2. Choisissez **Embedded Sign-Up** et suivez les étapes de Meta.
+3. Quand Meta vous demande votre compte WhatsApp Business et votre numéro, sélectionnez ceux que vous utilisez déjà. Ne créez pas de nouveau compte.
+
+![Choisir Embedded Sign-Up ou System User](/images/intercom/23699845-Screenshot-2B2024-10-23-2B160645.jpg)
+
+![Sélectionner votre compte WhatsApp Business existant](/images/intercom/23702357-Screenshot-2B2024-10-23-2B154956.jpg)
+
+Après l'inscription, vérifiez dans Meta Business Suite que HireData et votre autre fournisseur figurent tous les deux comme partenaires de votre compte WhatsApp Business.
+
+Pour toutes les étapes de l'inscription, consultez [Connecter WhatsApp](/fr/apps/messaging/whatsapp/connect-with-whatsapp-embedded-sign-up).
+
+## Étape 2 : Choisir quel fournisseur traite quels messages
+
+Dans Meta Business Suite, ouvrez **Conversation Routing** pour votre compte WhatsApp Business. Tant que vous ne l'avez pas configuré, chaque message entrant arrive à la fois chez HireData et chez votre autre fournisseur.
+
+Le paramètre par défaut du compte s'applique à tous les numéros de téléphone du compte. Pour ne modifier qu'un seul numéro, ajoutez un paramètre pour ce numéro.
+
+Choisissez un fournisseur pour chaque type de message entrant :
+
+| Type dans Meta | Ce qu'il couvre |
+| --- | --- |
+| **Service** | Les messages qu'un candidat commence, et les réponses à vos messages de service. C'est le type par défaut. |
+| **Click to WhatsApp** | Les messages des personnes qui ont cliqué sur l'une de vos publicités Click to WhatsApp. |
+| **Utility Response** | Les réponses à vos modèles utilitaires, comme les rappels de rendez-vous. |
+| **Marketing Message Response** | Les réponses à vos modèles marketing. |
+| **Calls with customers** | Les appels WhatsApp avec les candidats. |
+
+- **Vous transférez tout vers HireData ?** Sélectionnez HireData pour chaque type.
+- **Votre autre fournisseur reste actif ?** Choisissez un fournisseur pour chaque type. Pour **Utility Response** et **Marketing Message Response**, vous pouvez aussi choisir **Route to Sender** : la réponse va au fournisseur qui a envoyé le modèle.
+
+Consultez le [guide de Meta sur le routage des conversations](https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started/).
+
+### Exemple : qui reçoit une réponse ?
+
+Supposons que **Utility Response** soit réglé sur **Route to Sender**, et que HireData envoie à un candidat un rappel de rendez-vous avec un bouton « Confirmer ».
+
+- Le candidat appuie sur « Confirmer » : la réponse va à HireData, même si votre autre fournisseur traitait la conversation.
+- Le candidat écrit « Oui, je serai là » pendant que votre autre fournisseur traite encore la conversation : la réponse reste chez votre autre fournisseur.
+- Aucun fournisseur ne traite la conversation, par exemple après 24 heures sans message du candidat, et le candidat répond au rappel : la réponse va à HireData.
+
+C'est pourquoi il vaut la peine de tester à la fois un appui sur un bouton et une réponse écrite.
+
+## Étape 3 : Tester avant de vous y fier
+
+Testez d'abord avec un contact à vous :
+
+1. Envoyez un modèle depuis HireData et un autre depuis votre autre fournisseur.
+2. Répondez à chacun une fois en appuyant sur un bouton et une fois en écrivant.
+3. Vérifiez quelle boîte de réception reçoit chaque réponse et quel fournisseur répond.
+
+Les deux fournisseurs répondent au même message ? Modifiez alors le routage à l'étape 2. Notre équipe peut vous aider à vérifier votre configuration.
