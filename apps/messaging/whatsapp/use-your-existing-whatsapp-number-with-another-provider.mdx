@@ -1,0 +1,81 @@
+---
+title: "Use your existing WhatsApp number with HireData and another provider"
+sidebarTitle: "Keep your WhatsApp number"
+description: "Connect HireData to the WhatsApp number your candidates already know, even while another provider such as Recrubo still uses it."
+keywords:
+  - "WhatsApp"
+  - "existing number"
+  - "another provider"
+  - "Recrubo"
+  - "conversation routing"
+  - "Meta Business Suite"
+  - "multiple providers"
+---
+
+Already use WhatsApp through another provider, such as Recrubo? You can connect HireData to the same WhatsApp number. Candidates keep messaging the number they know. You don't need a new number, and you don't have to wait for your contract with the other provider to end before you start with HireData.
+
+Meta lets more than one provider use the same WhatsApp Business account. In Meta Business Suite, the **Conversation Routing** setting decides which provider receives each incoming message.
+
+<Note>
+We've confirmed with a customer that HireData connects to a number that's still connected to another provider. Running conversations in both providers side by side hasn't been fully tested yet. Test your setup before you rely on it (Step 3).
+</Note>
+
+## Before you start
+
+- You need someone who can manage your WhatsApp Business account in Meta Business Suite.
+- Decide whether you're moving all conversations to HireData, or keeping your other provider for some of them.
+
+## Step 1: Connect HireData to your existing number
+
+1. In HireData, go to **Settings** > **Apps** > **WhatsApp**, or open the [WhatsApp sign-up page](https://app.hiredata.com/inbox/whatsapp).
+2. Choose **Embedded Sign-Up** and follow Meta's steps.
+3. When Meta asks for your WhatsApp Business account and number, select the ones you already use. Don't create a new account.
+
+![Choose Embedded Sign-Up or System User](/images/intercom/23699845-Screenshot-2B2024-10-23-2B160645.jpg)
+
+![Select your existing WhatsApp Business account](/images/intercom/23702357-Screenshot-2B2024-10-23-2B154956.jpg)
+
+After sign-up, check in Meta Business Suite that both HireData and your other provider are listed as partners on your WhatsApp Business account.
+
+For every sign-up step, see [Connect WhatsApp](/apps/messaging/whatsapp/connect-with-whatsapp-embedded-sign-up).
+
+## Step 2: Choose which provider handles which messages
+
+In Meta Business Suite, open **Conversation Routing** for your WhatsApp Business account. Until you set it up, every incoming message reaches both HireData and your other provider.
+
+The account's default setting applies to every phone number on the account. To change only one number, add a setting for that number.
+
+Choose a provider for each type of incoming message:
+
+| Type in Meta | What it covers |
+| --- | --- |
+| **Service** | Messages a candidate starts, and replies to your service messages. This is the default type. |
+| **Click to WhatsApp** | Messages from people who clicked one of your Click to WhatsApp ads. |
+| **Utility Response** | Replies to your utility templates, such as appointment reminders. |
+| **Marketing Message Response** | Replies to your marketing templates. |
+| **Calls with customers** | WhatsApp calls with candidates. |
+
+- **Moving everything to HireData?** Select HireData for each type.
+- **Keeping your other provider active?** Choose a provider for each type. For **Utility Response** and **Marketing Message Response**, you can also choose **Route to Sender**: the reply goes to the provider that sent the template.
+
+See [Meta's guide to conversation routing](https://developers.facebook.com/documentation/business-messaging/whatsapp/conversation-routing/get-started/).
+
+### Example: who receives a reply?
+
+Say **Utility Response** is set to **Route to Sender**, and HireData sends a candidate an appointment reminder with a "Confirm" button.
+
+- The candidate taps "Confirm": the reply goes to HireData, even if your other provider was handling the chat.
+- The candidate types "Yes, I'll be there" while your other provider is still handling the chat: the reply stays with your other provider.
+- No provider is handling the chat, for example after 24 hours without a message from the candidate, and the candidate replies to the reminder: the reply goes to HireData.
+
+That's why it's worth testing both a button tap and a typed reply.
+
+## Step 3: Test before you rely on it
+
+HireData doesn't yet hold back its replies or automations when your other provider is handling a chat. So test with a contact of your own before you start:
+
+1. Send a template from HireData and one from your other provider.
+2. Reply to each once by tapping a button and once by typing.
+3. Check which inbox receives each reply, and which provider answers.
+
+If both providers answer the same message, change the routing in Step 2. Our team can help you check your setup.
