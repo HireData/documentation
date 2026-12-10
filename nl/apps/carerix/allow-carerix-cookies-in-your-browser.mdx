@@ -7,11 +7,13 @@ keywords: ["carerix-inlogscherm in hiredata", "carerix marketplace sso", "careri
 
 Zie je een Carerix-inlogscherm binnen de HireData RMA terwijl je al bent ingelogd bij Carerix, dan blokkeert je browser waarschijnlijk de cross-site cookies die Carerix Marketplace SSO nodig heeft.
 
+![Carerix-inlogscherm weergegeven binnen de HireData RMA](/images/carerix-rma-login-screen.png)
+
 <Warning>
   Log niet opnieuw in binnen het embedded inlogscherm. Sta in plaats daarvan Carerix-cookies toe in je browser.
 </Warning>
 
-## Hoe je dit probleem herkent
+## Hoe je dit probleem herkent {#how-to-recognize-this-issue}
 
 Geblokkeerde cross-site cookies kunnen ervoor zorgen dat de HireData RMA of een andere Carerix Marketplace-integratie:
 
@@ -20,7 +22,7 @@ Geblokkeerde cross-site cookies kunnen ervoor zorgen dat de HireData RMA of een 
 - Wit of grijs blijft in plaats van te laden
 - Een melding toont dat de verbinding is geweigerd of de sessie is verlopen
 
-## Waarom dit gebeurt
+## Waarom dit gebeurt {#why-this-happens}
 
 Carerix Marketplace laadt HireData in een cross-site iframe. Het iframe start een OpenID Connect-login bij de Carerix Identity Server. Carerix SSO gebruikt vervolgens je bestaande Carerix-sessie om je te authenticeren zonder opnieuw om je inloggegevens te vragen.
 
@@ -28,7 +30,7 @@ Als je browser verhindert dat die sessiecookie binnen het iframe wordt gebruikt,
 
 Dit is een bekende beperking van de privacycontroles van browsers en Carerix's iframe-gebaseerde Marketplace SSO. Het is geen defect in HireData's OpenID Connect-implementatie. Carerix beschrijft de verwachte flow in zijn [Marketplace-authenticatie- en SSO-documentatie](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow).
 
-## Comet en Google Chrome
+## Comet en Google Chrome {#comet-and-google-chrome}
 
 Comet is gebaseerd op Chromium, dus je kunt dezelfde cookie-uitzondering gebruiken als in Google Chrome.
 
@@ -58,13 +60,13 @@ Comet is gebaseerd op Chromium, dus je kunt dezelfde cookie-uitzondering gebruik
   </Step>
 </Steps>
 
-### Cookies toestaan via de adresbalk
+### Cookies toestaan via de adresbalk {#allow-cookies-from-the-address-bar}
 
 Toont je browser een icoon voor geblokkeerde third-party cookies in de adresbalk, dan kun je ook op dat icoon klikken en **Third-party cookies** aanzetten voor de huidige site. Herlaad de pagina daarna.
 
 `[*.]carerix.net` toevoegen via **Settings** is de betrouwbaardere optie, omdat die elke Carerix-omgeving op dat domein dekt.
 
-## Safari op macOS
+## Safari op macOS {#safari-on-macos}
 
 Safari ondersteunt geen website-specifieke uitzondering voor dit type bescherming tegen cross-site tracking. Je moet de instelling voor de hele browser wijzigen.
 
@@ -88,7 +90,7 @@ Laadt de HireData RMA na deze wijziging, dan was Safari's bescherming tegen cros
 
 Test dit niet in een incognito- of privévenster. Deze modi blokkeren third-party cookies vaak standaard.
 
-## Als je de instelling niet kunt wijzigen
+## Als je de instelling niet kunt wijzigen {#if-you-cannot-change-the-setting}
 
 Je organisatie beheert mogelijk je browserinstellingen. Is de optie niet beschikbaar of vergrendeld, vraag dan je IT-beheerder om third-party cookies toe te staan voor `[*.]carerix.net` en `[*.]carerix.io`.
 
@@ -96,7 +98,7 @@ Je organisatie beheert mogelijk je browserinstellingen. Is de optie niet beschik
   In Comet of Chrome zorgen deze uitzonderingen ervoor dat Carerix je ingelogd kan houden binnen het HireData-iframe. Ze schakelen geen third-party cookies in voor elke website.
 </Note>
 
-## Carerix-bronnen
+## Carerix-bronnen {#carerix-resources}
 
 - [Marketplace-authenticatie en SSO-flow](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow)
 - [Third-party cookies toestaan](https://help.carerix.com/en/articles/9857670-allow-third-party-cookies)

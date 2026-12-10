@@ -4,21 +4,92 @@ sidebarTitle: "Como a HireData funciona"
 description: "Conheça o modelo central da HireData: os eventos acionam automações, as automações criam runs e os runs executam tarefas nas suas apps ligadas."
 ---
 
-<Note>
-  Este artigo é um marcador de posição. O conteúdo abaixo descreve aquilo que irá abranger.
-</Note>
+A HireData liga as alterações nas suas ferramentas de recrutamento a workflows repetíveis. O fluxo central é:
 
-{/* TODO(docs-reorg): THE canonical concepts page. Cover, with a diagram:
-   - Event: a signal from your connected app (candidate created, stage changed...)
-   - Automation: your rules — a trigger plus filters plus tasks
-   - Run: one execution of an automation for one event
-   - Task: a single action inside a run (send email, update field, schedule task)
-   - Where to see each of these in the app (Events page, Runs page, Task History)
-   Cross-link: /settings/logs/events, /settings/logs/runs, /pages/task-history */}
+**Event → Automação → Run → Tarefa**
 
-Enquanto esta página está a ser escrita, as peças estão documentadas separadamente:
+Compreender estas quatro partes facilita a construção de uma automação e o diagnóstico do que aconteceu depois.
 
-- [Events](/pt/settings/logs/events)
-- [Runs](/pt/settings/logs/runs)
-- [Automações](/pt/automations/automations)
-- [Task history](/pt/pages/task-history)
+## Event: algo mudou {#event-something-changed}
+
+Um **event** é um sinal de uma app ligada. Contém o registo e os valores disponíveis no momento em que a alteração ocorreu.
+
+Exemplos:
+
+- Foi criado um candidato
+- Uma candidatura ou um match mudou de fase
+- Uma vaga foi atualizada
+- Uma colocação foi concluída
+- Uma conversa de WhatsApp terminou
+
+A HireData guarda os events recebidos para que possa inspecionar os respetivos dados e ver que automações os processaram. Saiba mais em [Events](/pt/settings/logs/events).
+
+## Automação: as regras que define {#automation-the-rules-you-define}
+
+Uma **automação** descreve quando a HireData deve agir e o que deve fazer. Normalmente contém:
+
+1. Um trigger que seleciona a app, o objeto e o event
+2. Condições ou filtros que decidem se o registo deve continuar
+3. Atrasos ou ramificações opcionais
+4. Uma ou mais tarefas
+
+Uma automação tem de estar ativa para que novos events correspondentes a possam iniciar. Consulte [Automações](/pt/automations/automations) e [Testar as suas automações](/pt/automations/how-to-test-an-automation).
+
+## Run: uma execução de uma automação {#run-one-execution-of-an-automation}
+
+A HireData cria um **run** quando um event entra numa automação. O run regista o caminho exato que esse event seguiu ao longo do workflow.
+
+Um run mostra:
+
+- O trigger e o event que o iniciaram
+- Que condições passaram ou falharam
+- Atrasos e ramificações
+- Cada tarefa que foi concluída, parou ou foi cancelada
+- Os campos usados ou criados por cada passo
+
+Use [Runs](/pt/settings/logs/runs) quando precisar de perceber porque é que um workflow produziu um determinado resultado.
+
+## Tarefa: uma ação dentro de um run {#task-one-action-inside-a-run}
+
+Uma **tarefa** é uma ação executada por uma automação. Exemplos:
+
+- Enviar um email ou uma mensagem de WhatsApp
+- Enviar um formulário ou um inquérito
+- Atualizar um campo num ATS
+- Criar uma atividade ou uma tarefa agendada para um recruiter
+- Enviar um pedido HTTP para outro sistema
+
+As ações concluídas e canceladas também estão disponíveis em [Task History](/pt/pages/task-history).
+
+## Exemplo: acompanhamento após uma colocação {#example-follow-up-after-a-placement}
+
+Suponha que um match muda para **Placed** no seu ATS:
+
+1. O ATS envia um **event** de match atualizado para a HireData.
+2. Uma **automação** ativa de acompanhamento de colocações verifica se a fase é **Placed**.
+3. A HireData cria um **run** para esse event.
+4. O run espera sete dias e depois executa uma **tarefa** que envia um inquérito ao candidato.
+5. O event, o run e o resultado da tarefa continuam disponíveis nos logs.
+
+Cada novo event correspondente cria o seu próprio run, por isso vários candidatos podem passar pela mesma automação de forma independente.
+
+## Onde inspecionar cada parte {#where-to-inspect-each-part}
+
+| Parte | O que verificar | Onde encontrar |
+| --- | --- | --- |
+| Event | Campos recebidos, payload em bruto e processos associados | [Events](/pt/settings/logs/events) |
+| Automação | Trigger, condições, passos e estado ativo | [Automações](/pt/automations/automations) |
+| Run | Timeline, resultado dos passos, campos e event relacionado | [Runs](/pt/settings/logs/runs) |
+| Tarefa | Ação concluída ou cancelada e o event de origem | [Task History](/pt/pages/task-history) |
+
+## Quando algo não corre {#when-something-does-not-run}
+
+Comece pelo início do fluxo:
+
+1. Confirme que o event chegou.
+2. Confirme que a automação estava ativa e que o trigger correspondeu.
+3. Abra o run, se tiver sido criado.
+4. Inspecione o primeiro passo que parou ou foi cancelado.
+5. Corrija a configuração e teste com um novo event ou com um replay cuidadosamente revisto.
+
+Para o fluxo de diagnóstico completo, consulte [Porque é que a minha automação não correu?](/pt/knowledge-base/why-didnt-my-automation-run).

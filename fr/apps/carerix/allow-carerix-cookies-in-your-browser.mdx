@@ -7,11 +7,13 @@ keywords: ["écran de connexion carerix dans hiredata", "sso carerix marketplace
 
 Si vous voyez un écran de connexion Carerix à l'intérieur de la RMA HireData alors que vous êtes déjà connecté à Carerix, votre navigateur bloque probablement les cookies intersites dont le SSO de Carerix Marketplace a besoin.
 
+![Écran de connexion Carerix affiché dans la RMA HireData](/images/carerix-rma-login-screen.png)
+
 <Warning>
   Ne vous reconnectez pas dans l'écran de connexion embarqué. Autorisez plutôt les cookies Carerix dans votre navigateur.
 </Warning>
 
-## Comment reconnaître ce problème
+## Comment reconnaître ce problème {#how-to-recognize-this-issue}
 
 Des cookies intersites bloqués peuvent amener la RMA HireData ou une autre intégration Carerix Marketplace à :
 
@@ -20,7 +22,7 @@ Des cookies intersites bloqués peuvent amener la RMA HireData ou une autre int�
 - Rester blanche ou grise au lieu de se charger
 - Afficher un message de connexion refusée ou de session expirée
 
-## Pourquoi cela se produit
+## Pourquoi cela se produit {#why-this-happens}
 
 Carerix Marketplace charge HireData dans une iframe intersite. L'iframe démarre une connexion OpenID Connect auprès du serveur d'identité Carerix. Le SSO Carerix utilise ensuite votre session Carerix existante pour vous authentifier sans redemander vos identifiants.
 
@@ -28,7 +30,7 @@ Si votre navigateur empêche l'utilisation de ce cookie de session à l'intérie
 
 Il s'agit d'une limitation connue des protections de confidentialité des navigateurs et du SSO Marketplace de Carerix basé sur des iframes. Ce n'est pas un défaut de l'implémentation OpenID Connect de HireData. Carerix décrit le flux attendu dans sa [documentation sur l'authentification et le SSO du Marketplace](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow).
 
-## Comet et Google Chrome
+## Comet et Google Chrome {#comet-and-google-chrome}
 
 Comet est basé sur Chromium, vous pouvez donc utiliser la même exception de cookies que dans Google Chrome.
 
@@ -58,13 +60,13 @@ Comet est basé sur Chromium, vous pouvez donc utiliser la même exception de co
   </Step>
 </Steps>
 
-### Autoriser les cookies depuis la barre d'adresse
+### Autoriser les cookies depuis la barre d'adresse {#allow-cookies-from-the-address-bar}
 
 Si votre navigateur affiche une icône de cookies tiers bloqués dans la barre d'adresse, vous pouvez aussi cliquer sur cette icône et activer **Third-party cookies** pour le site actuel. Rechargez ensuite la page.
 
 Ajouter `[*.]carerix.net` dans les **Settings** est l'option la plus fiable, car elle couvre tous les environnements Carerix sur ce domaine.
 
-## Safari sur macOS
+## Safari sur macOS {#safari-on-macos}
 
 Safari ne prend pas en charge d'exception par site pour ce type de protection contre le suivi intersite. Vous devez modifier le paramètre pour l'ensemble du navigateur.
 
@@ -88,7 +90,7 @@ Si la RMA HireData se charge après cette modification, la protection contre le 
 
 Ne testez pas ceci dans une fenêtre de navigation privée (Incognito ou Private). Ces modes bloquent souvent les cookies tiers par défaut.
 
-## Si vous ne pouvez pas modifier le paramètre
+## Si vous ne pouvez pas modifier le paramètre {#if-you-cannot-change-the-setting}
 
 Votre organisation gère peut-être les paramètres de votre navigateur. Si l'option est indisponible ou verrouillée, demandez à votre administrateur informatique d'autoriser les cookies tiers pour `[*.]carerix.net` et `[*.]carerix.io`.
 
@@ -96,7 +98,7 @@ Votre organisation gère peut-être les paramètres de votre navigateur. Si l'op
   Dans Comet ou Chrome, ces exceptions permettent à Carerix de vous garder connecté à l'intérieur de l'iframe HireData. Elles n'activent pas les cookies tiers pour tous les sites web.
 </Note>
 
-## Ressources Carerix
+## Ressources Carerix {#carerix-resources}
 
 - [Flux d'authentification et de SSO du Marketplace](https://help.carerix.com/en/articles/14034043-carerix-marketplace-framework-authentication-sso-flow)
 - [Autoriser les cookies tiers](https://help.carerix.com/en/articles/9857670-allow-third-party-cookies)

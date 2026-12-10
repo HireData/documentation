@@ -4,11 +4,50 @@ sidebarTitle: "Vue d'ensemble"
 description: "Ce que synchronise l'intégration Recruitee, quelles automatisations elle prend en charge et comment démarrer votre connexion Recruitee avec HireData."
 ---
 
-<Note>
-  Cet article est un espace réservé. Le contenu ci-dessous décrit ce qu'il couvrira.
-</Note>
+Connectez Recruitee à HireData pour réagir automatiquement aux changements apportés aux candidatures et aux candidats. HireData peut utiliser les données des événements Recruitee pour sélectionner une audience, personnaliser la communication et exécuter des tâches de relance.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+## Ce que fournit l'intégration {#what-the-integration-provides}
+
+La connexion utilise un jeton d'API Recruitee et un Company ID. Les autorisations attribuées à ce jeton déterminent à quelles données sur les candidats, les postes, les embauches et les données liées HireData peut accéder.
+
+Les événements Recruitee pris en charge peuvent démarrer une automatisation. Par exemple, la création ou la mise à jour d'une candidature peut déclencher un workflow, tandis que des conditions peuvent le limiter à une étape comme **Declined**.
+
+## Ce que vous pouvez automatiser {#what-you-can-automate}
+
+Les workflows Recruitee courants incluent :
+
+- Envoyer un e-mail personnalisé après un changement d'étape d'une candidature
+- Demander un retour au candidat ou envoyer une enquête
+- Ajouter des conditions pour que seules les candidatures visées entrent dans le workflow
+- Attendre une période définie avant d'envoyer une relance
+- Utiliser les valeurs du candidat, du poste, de l'expéditeur et d'autres valeurs liées dans les modèles de message
+
+## Comment les données deviennent disponibles {#how-data-becomes-available}
+
+La synchronisation de la connexion initiale peut prendre quelques minutes. Si des enregistrements ou des champs attendus manquent, vérifiez d'abord que l'utilisateur Recruitee associé au jeton d'API dispose des autorisations indiquées dans le guide de connexion.
+
+Les objets, les champs et les tâches affichés dans le générateur d'automatisations de HireData reflètent ce qui est disponible via votre connexion.
+
+## Démarrer {#get-started}
+
+<Steps>
+  <Step title="Créer un jeton d'API Recruitee">
+    Utilisez un utilisateur Recruitee autorisé à travailler avec les candidats, les postes, les embauches et les jetons d'API.
+  </Step>
+  <Step title="Connecter Recruitee">
+    Saisissez le jeton d'API et le Company ID dans HireData, puis attendez la fin de la connexion initiale.
+  </Step>
+  <Step title="Construire le workflow">
+    Sélectionnez un objet et un événement Recruitee, ajoutez des conditions et configurez le message ou toute autre tâche disponible.
+  </Step>
+  <Step title="Tester et activer">
+    Vérifiez les données du déclencheur, les destinataires et le résultat de la tâche avant de laisser des événements réels entrer dans l'automatisation.
+  </Step>
+</Steps>
+
+## Guides Recruitee {#recruitee-guides}
 
 - [Se connecter à Recruitee](/fr/apps/recruitee/connect-with-recruitee)
 - [Créer une automatisation Recruitee](/fr/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Tester une automatisation](/fr/automations/how-to-test-an-automation)
+- [Inspecter les événements entrants](/fr/settings/logs/events)

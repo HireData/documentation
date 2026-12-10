@@ -4,22 +4,61 @@ sidebarTitle: "Übersicht"
 description: "Erfahren Sie, was die Carerix-Integration synchronisiert, welche Automatisierungen sie unterstützt und wie Sie die Verbindung mit HireData einrichten."
 ---
 
-<Note>
-  Dieser Artikel ist ein Platzhalter. Der Inhalt unten skizziert, was er abdecken wird.
-</Note>
+Verbinden Sie Carerix mit HireData, um Änderungen in Ihrer Recruiting-Datenbank in automatisierte Kommunikation, Nachfassaktionen und Datenpflege-Workflows umzuwandeln. HireData wartet auf Carerix-Events, wendet Ihre Bedingungen an und führt die Aufgaben aus, die Sie konfigurieren.
 
-{/* TODO(docs-reorg): what syncs (candidates, users, contacts, matches, vacancies...),
-   sync frequency, supported tasks matrix, links into Connect / fields / task guides. */}
+## Was die Integration bietet {#what-the-integration-provides}
 
-## Formulare in Carerix
+Die Carerix-Verbindung stellt Ihren HireData-Automatisierungen Recruiting-Daten zur Verfügung, darunter häufig verwendete Informationen zu Kandidaten, Benutzern, Kontakten, Matches und Jobs. Sie wählen aus, welche Felder und Beziehungen verfügbar sind, sodass jede Automatisierung die Datensätze verwenden kann, die sie braucht.
+
+Ein Carerix-Event kann eine Automatisierung starten, wenn ein Datensatz erstellt oder aktualisiert wird. Filter können die Zielgruppe dann nach Stage, Status, Eigentümer oder einem anderen verfügbaren Feld eingrenzen.
+
+## Was Sie automatisieren können {#what-you-can-automate}
+
+Häufige Carerix-Workflows sind:
+
+- Personalisierte E-Mail-, WhatsApp- oder Umfragenachrichten nach einer Änderung der Match-Stage senden
+- Aufgaben und Nachfassaktionen für Recruiter in Carerix planen
+- Aktivitäten oder andere Elemente zu Carerix-Datensätzen hinzufügen
+- Carerix-Felder aktualisieren, wenn ein Workflow ein bestimmtes Ergebnis erreicht
+- E-Mail-Nachrichten und WhatsApp-Gespräche in Carerix protokollieren
+- Verzögerungen und Bedingungen hinzufügen, damit die Kommunikation zum richtigen Zeitpunkt erfolgt
+
+Welche Datensätze und Variablen verfügbar sind, hängt von den Objekten, Feldern und Beziehungen ab, die in Ihrer Verbindung aktiviert sind.
+
+## Formulare in Carerix {#forms-inside-carerix}
 
 Recruiter müssen Carerix nicht verlassen, um mit HireData-Formularen zu arbeiten. Die Carerix-RMA fügt zwei Tabs hinzu:
 
 - **Forms** auf einer Vakanz, wo Sie einzelne Fragen für diese Vakanz ein- oder ausschalten. Es ist dieselbe Konfiguration wie auf dem **Forms**-Tab eines Vakanz-Datensatzes in HireData, beschrieben in [Ein Formular pro Datensatz konfigurieren](/de/content/configuring-a-form-per-record).
-- **Forms & responses** auf einem Match, wo Sie sehen, was der Kandidat geantwortet hat. Öffnen Sie die vollständigen Details, um jede Antwort zu lesen, und folgen Sie den Links zum Kandidaten oder zur Vakanz, zu der die Antwort gehört.
+- **Forms & responses** auf einem Match, wo Sie sehen, was der Kandidat geantwortet hat. Jede Antwort ist eine Karte mit dem Kandidaten und der Vakanz in der Kopfzeile. Die Karte zeigt die Antworten, das Ergebnis der Bewertung und die KI-Zusammenfassung, sodass Sie einen Kandidaten auf einen Blick einschätzen können. Klappen Sie die Karte auf, um jede Antwort zu lesen, ohne Carerix zu verlassen, und folgen Sie den Links zum Kandidaten oder zur Vakanz, zu der die Antwort gehört.
 
 So läuft ein einziges Formular über alle Vakanzen hinweg, während jeder Kunde und jede Rolle die Fragen bekommt, die sie brauchen.
 
+## So bleiben die Daten aktuell {#how-data-stays-current}
+
+HireData führt beim Verbinden von Carerix eine erste Synchronisation durch und plant tägliche Neusynchronisationen für Verbindungsdaten wie Benutzer, Objekte, Felder und Status. Führen Sie eine [manuelle Synchronisation](/de/apps/carerix/manually-sync-carerix-with-hiredata) durch, wenn Sie eine aktuelle Carerix-Änderung sofort benötigen.
+
+Wenn ein Feld oder ein verknüpfter Datensatz im Automatisierungs-Builder fehlt, prüfen Sie die [Carerix-Felder und -Beziehungen](/de/apps/carerix/how-to-enable-carerix-fields-and-relationships-in-your-automations), bevor Sie erneut synchronisieren.
+
+## Erste Schritte {#get-started}
+
+<Steps>
+  <Step title="Carerix verbinden">
+    Installieren und aktivieren Sie die Carerix-RMA über den Marketplace. Wenn Sie mehrere Tenants verwalten, folgen Sie der erweiterten Verbindungsmethode unter [Verbindung mit Carerix herstellen](/de/apps/carerix/connect-with-carerix).
+  </Step>
+  <Step title="Verfügbare Daten auswählen">
+    Aktivieren Sie nur die Objekte, Felder und Beziehungen, die Ihre Workflows benötigen. So bleiben die Variablen relevant und Automatisierungen lassen sich leichter konfigurieren.
+  </Step>
+  <Step title="Eine Automatisierung erstellen und testen">
+    Wählen Sie ein Carerix-Event, fügen Sie Bedingungen und Aufgaben hinzu und [testen Sie die Automatisierung](/de/automations/how-to-test-an-automation), bevor Sie sie aktivieren.
+  </Step>
+</Steps>
+
+## Carerix-Anleitungen {#carerix-guides}
+
 - [Verbindung mit Carerix herstellen](/de/apps/carerix/connect-with-carerix)
+- [Carerix-Cookies in Ihrem Browser erlauben](/de/apps/carerix/allow-carerix-cookies-in-your-browser)
 - [Felder und Beziehungen aktivieren](/de/apps/carerix/how-to-enable-carerix-fields-and-relationships-in-your-automations)
 - [Eine Carerix-Automatisierung erstellen](/de/apps/carerix/create-a-carerix-automation-in-hiredata)
+- [Eine Aufgabe in Carerix planen](/de/apps/carerix/schedule-a-task-in-carerix-with-hiredata)
+- [Felder in Carerix aktualisieren](/de/apps/carerix/update-fields-in-carerix-with-hiredata)

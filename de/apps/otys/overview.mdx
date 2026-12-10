@@ -4,11 +4,48 @@ sidebarTitle: "Übersicht"
 description: "Erfahren Sie, was die OTYS-Integration synchronisiert, welche Automatisierungen sie unterstützt und wie Sie die Verbindung mit HireData einrichten."
 ---
 
-<Note>
-  Dieser Artikel ist ein Platzhalter. Der Inhalt unten skizziert, was er abdecken wird.
-</Note>
+Verbinden Sie OTYS mit HireData, um Automatisierungen durch Recruiting-Events zu starten und OTYS-Daten in Nachrichten, Umfragen, Bedingungen und Nachfass-Workflows zu verwenden.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+## Was die Integration bietet {#what-the-integration-provides}
+
+HireData empfängt Events aus OTYS und stellt einer Automatisierung den ausgewählten Datensatz und die zugehörigen Daten zur Verfügung. Zum Beispiel kann das Erstellen oder Aktualisieren einer Prozedur einen Workflow starten. Mit Filtern sorgen Sie dafür, dass der Workflow nur für die Stages, Status oder anderen Werte weiterläuft, die Sie auswählen.
+
+## Was Sie automatisieren können {#what-you-can-automate}
+
+Mit einer OTYS-Verbindung können Sie:
+
+- Workflows starten, wenn unterstützte OTYS-Datensätze erstellt oder aktualisiert werden
+- Events anhand von OTYS-Feldern und verknüpften Datensätzen filtern
+- Personalisierte E-Mail-, WhatsApp- oder Umfragenachrichten senden
+- Verzögerungen vor einer Nachricht oder Nachfassaktion hinzufügen
+- OTYS-Daten mit HireData-Formularen, -Vorlagen und -Nachrichtenaufgaben kombinieren
+
+Die Objekte, Felder und Aufgaben, die im Automatisierungs-Builder angezeigt werden, sind die Funktionen, die für Ihre Verbindung verfügbar sind.
+
+## So bleiben die Daten aktuell {#how-data-stays-current}
+
+Nachdem Sie die Verbindung erstellt haben, importiert HireData Verbindungsdaten wie Benutzer, Objekte, Felder und Status und plant tägliche Neusynchronisationen. Wenn Sie in OTYS etwas hinzufügen oder ändern und es sofort benötigen, führen Sie eine [manuelle Synchronisation](/de/apps/otys/manually-sync-otys-with-hiredata) durch.
+
+## Erste Schritte {#get-started}
+
+<Steps>
+  <Step title="OTYS verbinden">
+    Fügen Sie die OTYS-App in HireData mit Ihrem Kontonamen und API-Schlüssel hinzu. Fragen Sie Ihren OTYS-Ansprechpartner, wenn Sie diese Zugangsdaten nicht haben.
+  </Step>
+  <Step title="Eine Automatisierung erstellen">
+    Wählen Sie OTYS als Trigger-App, wählen Sie das Objekt und das Event und schließen Sie jeden verknüpften Datensatz ein, den Sie später im Workflow benötigen.
+  </Step>
+  <Step title="Bedingungen und Aufgaben hinzufügen">
+    Grenzen Sie die Zielgruppe mit Filtern ein, fügen Sie eine erforderliche Verzögerung hinzu und konfigurieren Sie die Nachricht, die Umfrage oder eine andere verfügbare Aufgabe.
+  </Step>
+  <Step title="Vor dem Aktivieren testen">
+    Führen Sie die Automatisierung mit Beispieldaten aus und prüfen Sie, ob jeder Schritt die erwarteten OTYS-Werte verwendet.
+  </Step>
+</Steps>
+
+## OTYS-Anleitungen {#otys-guides}
 
 - [Verbindung mit OTYS herstellen](/de/apps/otys/connect-with-otys)
+- [OTYS manuell synchronisieren](/de/apps/otys/manually-sync-otys-with-hiredata)
 - [Eine OTYS-Automatisierung erstellen](/de/apps/otys/create-an-otys-automation-in-hiredata)
+- [Eine Automatisierung testen](/de/automations/how-to-test-an-automation)
