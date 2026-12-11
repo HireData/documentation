@@ -1,14 +1,65 @@
 ---
-title: "Übersicht zur Recruitee-Integration"
+title: "Übersicht zur Tellent Recruitee-Integration"
 sidebarTitle: "Übersicht"
-description: "Erfahren Sie, was die Recruitee-Integration synchronisiert, welche Automatisierungen sie unterstützt und wie Sie die Verbindung mit HireData einrichten."
+description: "Was HireData mit Tellent Recruitee macht: Automatisierungen aus Bewerbungen, Kandidaten und Stellen starten und Daten zurück in Recruitee schreiben."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "ats"
+  - "integration"
 ---
 
-<Note>
-  Dieser Artikel ist ein Platzhalter. Der Inhalt unten skizziert, was er abdecken wird.
-</Note>
+Tellent Recruitee ist eine Core App in HireData. Verbinden Sie sie, um Automatisierungen bei Änderungen in Recruitee zu starten, etwa bei einer neuen Bewerbung oder einer Absage, und um Daten zurück in Recruitee zu schreiben.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+Tellent Recruitee verbinden Sie wie die anderen ATS- und HR-Tools. Die allgemeinen Schritte finden Sie unter [Ihr ATS oder HR-Tool verbinden](/de/apps/connect-an-ats-or-hr-tool).
 
-- [Verbindung mit Recruitee herstellen](/de/apps/recruitee/connect-with-recruitee)
-- [Eine Recruitee-Automatisierung erstellen](/de/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+## Was HireData synchronisiert
+
+Nach dem Verbinden zeigt die App-Seite die Daten, mit denen HireData arbeitet:
+
+| Gruppe | Sammlungen |
+| --- | --- |
+| Recruitment | Application, Candidate, Job |
+| Settings | Application Stage, Rejection Reason, Tag |
+| Activity | Interview, Offer |
+| Organization | User |
+
+HireData hält die Daten, die Ihre Automatisierungen nutzen, aktuell.
+
+## Was eine Automatisierung starten kann
+
+- **When something happens**: Ein Datensatz wird erstellt, geändert oder gelöscht. Bewerbungen haben auch eigene Ereignisse: **Stage Moved**, **Rejection Created** und **Hired**.
+- **On a date**: an einem Datumsfeld des Datensatzes.
+- **On a schedule**: für jeden Datensatz, der dem Startfilter entspricht.
+- **When a user starts it**: von Hand.
+
+## Was Sie automatisieren können
+
+- Kandidaten benachrichtigen, wenn ihre Bewerbung in eine andere Phase wechselt
+- Abgelehnte Kandidaten um Feedback bitten
+- Neue Mitarbeitende begrüßen
+- Mit den Datensatzschritten zurück in Recruitee schreiben, mit den Aktionen, die die App-Seite aufführt
+
+## Erste Schritte
+
+<Steps>
+  <Step title="Tellent Recruitee verbinden">
+    Öffnen Sie die App, klicken Sie auf **Connect Tellent Recruitee** und melden Sie sich im Verbindungsfenster bei Recruitee an.
+  </Step>
+  <Step title="Auf die erste Synchronisierung warten">
+    **Setup** zeigt **First sync running**, bis sie fertig ist, danach **Completed**.
+  </Step>
+  <Step title="Die Automatisierung erstellen">
+    Wählen Sie eine Tellent Recruitee-Sammlung und das Ereignis, das die Automatisierung startet, fügen Sie Filter hinzu und dann Ihre Nachrichten oder weitere Schritte.
+  </Step>
+  <Step title="Testen und aktivieren">
+    Testen Sie die Automatisierung, bevor Sie sie aktivieren.
+  </Step>
+</Steps>
+
+## Anleitungen zu Tellent Recruitee
+
+- [Verbindung mit Tellent Recruitee herstellen](/de/apps/recruitee/connect-with-recruitee)
+- [Eine Tellent Recruitee-Automatisierung erstellen](/de/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Ihr ATS oder HR-Tool verbinden](/de/apps/connect-an-ats-or-hr-tool)
+- [Eine Automatisierung testen](/de/automations/how-to-test-an-automation)
