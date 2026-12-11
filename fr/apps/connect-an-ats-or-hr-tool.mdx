@@ -1,0 +1,87 @@
+---
+title: "Connecter votre ATS ou outil RH, comme Personio, Teamtailor ou Lever"
+sidebarTitle: "Autres ATS et outils RH"
+description: "Connectez Personio, Teamtailor, Lever, BambooHR et bien d'autres ATS et outils RH à HireData, lancez des automatisations et réécrivez les données."
+icon: "plug"
+keywords:
+  - "ats"
+  - "outil rh"
+  - "hris"
+  - "personio"
+  - "teamtailor"
+  - "lever"
+  - "bamboohr"
+  - "workable"
+  - "tellent recruitee"
+  - "connecter"
+---
+
+En plus de Carerix, OTYS, Vincere, Salesforce et Spott, HireData se connecte à de nombreux autres ATS et outils RH, comme Personio, Teamtailor, Lever, BambooHR, Workable et Tellent Recruitee. Chaque outil est une app à part entière dans HireData : vos automatisations peuvent démarrer à partir des changements dans l'outil et y réécrire des données.
+
+## Trouver votre outil
+
+Allez dans [**Settings** → **Apps**](https://app.hiredata.com/settings/apps). Si votre workspace n'a pas encore choisi son système principal, HireData demande **Which system do you work in?**. Cherchez votre outil et ouvrez-le.
+
+Un outil qui couvre le recrutement et les RH apparaît comme deux apps, comme **Personio ATS** et **Personio HRIS**. Connectez celle dont vous avez besoin, ou les deux.
+
+<img
+  src="/images/apps/ats-hr-tools/which-system-do-you-work-in.webp"
+  alt="La page Apps avec la question Which system do you work in?, un champ de recherche et des outils comme Tellent Recruitee, Breezy HR, BambooHR ATS, Personio ATS et Personio HRIS"
+  width="640"
+/>
+
+## Vérifier ce que HireData prend en charge
+
+Avant la connexion, la page de l'app affiche **What HireData supports** : les données que HireData peut lire et modifier dans cet outil. Ouvrez un élément, comme **Candidate**, pour voir :
+
+- **Triggers** : les changements qui peuvent lancer une automatisation, comme **Created**, **Updated**, **Created or Updated** et **Deleted**.
+- **Date fields** : les dates auxquelles une automatisation peut démarrer.
+- **Actions** : ce qu'une automatisation peut faire dans l'outil, comme **Create candidate** ou **Add tag to candidate**.
+- **Fields** : les données que HireData lit.
+
+Ce qui est disponible varie selon l'outil : vérifiez-le pour le vôtre.
+
+<img
+  src="/images/apps/ats-hr-tools/lever-candidate-coverage.webp"
+  alt="What HireData supports pour Lever, avec Candidate ouvert et ses déclencheurs, champs de date, actions et champs"
+  width="480"
+/>
+
+## Connecter l'outil
+
+1. Sur la page de l'app, cliquez sur **Connect** suivi du nom de l'outil, comme **Connect Lever**.
+2. Connectez-vous à l'outil dans la fenêtre de connexion.
+3. Attendez la première synchronisation. **Setup** affiche **First sync running** jusqu'à la fin, puis **Completed**.
+
+Les admins du workspace peuvent connecter un outil quel que soit le plan, sans crédits supplémentaires. Pour connecter un autre compte du même outil, cliquez sur **New Connection**.
+
+<img
+  src="/images/apps/ats-hr-tools/connect-lever.webp"
+  alt="La page de l'app Lever avec Getting started with Lever, le bouton Connect Lever et What HireData supports"
+  width="480"
+/>
+
+## Utiliser l'outil dans vos automatisations
+
+Une automatisation peut démarrer :
+
+- **When something happens** : un enregistrement est créé, modifié ou supprimé. Certains outils ont aussi leurs propres événements, comme un changement d'étape, un refus ou une embauche.
+- **On a date** : à une date de l'enregistrement.
+- **On a schedule** : pour chaque enregistrement qui correspond au filtre de départ.
+- **When a user starts it** : manuellement.
+
+Pour réécrire des données, utilisez les étapes d'enregistrement avec les actions que la page de l'app liste pour votre outil. Rechercher, ajouter, modifier et supprimer des enregistrements dans votre ATS ne consomme aucun crédit.
+
+HireData tient à jour les données qu'utilisent vos automatisations. Sous **Settings** sur la page de l'app, **Synced objects** indique ce qui reste synchronisé et pourquoi.
+
+## Quand la connexion demande votre attention
+
+Quand les identifiants ne sont plus valides, la page de l'app affiche **Reconnect needed** et les automatisations ne s'exécutent pas. Cliquez sur **Reconnect** et reconnectez-vous.
+
+Pour ne plus utiliser un outil, ouvrez **Settings** sur la page de l'app et déconnectez le compte.
+
+## Articles liés
+
+- [Intégrations que vous pouvez connecter à HireData](/fr/apps/introduction)
+- [Rechercher des enregistrements avec Find](/fr/automations/look-up-records)
+- [Étape Update](/fr/reference/automations/steps/update)
