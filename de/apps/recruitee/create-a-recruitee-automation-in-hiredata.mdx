@@ -1,66 +1,52 @@
 ---
-title: "Eine Recruitee-Automatisierung in HireData erstellen"
+title: "Eine Tellent Recruitee-Automatisierung in HireData erstellen"
 sidebarTitle: "Automatisierung erstellen"
-description: "Optimieren Sie Recruiting-Workflows in Recruitee mit einer HireData-Automatisierung: Schritt-für-Schritt-Anleitung für Trigger, Aktionen und Test."
+description: "Erstellen Sie eine Tellent Recruitee-Automatisierung: Startereignis wählen, Filter und Wartezeit hinzufügen und Kandidaten automatisch mailen."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "automatisierung"
+  - "absage"
+  - "candidate nps"
 ---
 
-_Willkommen zu unserem Tutorial zur Einrichtung einer Recruitee-Automatisierung innerhalb von HireData. Mit dieser Integration können Sie Aufgaben wie das Versenden von Candidate-NPS-Umfragen automatisieren und dadurch die Kandidatenerfahrung verbessern und Ihre Recruiting-Prozesse optimieren. Folgen Sie uns, während wir jeden Schritt zur effizienten Einrichtung einer Automatisierung demonstrieren._
+Diese Anleitung erstellt eine Beispielautomatisierung: Wird eine Bewerbung in Recruitee abgelehnt, wartet HireData einen Tag und schickt dem Kandidaten eine Feedback-Umfrage per E-Mail.
 
-## Schritt 1: Die Automatisierung einrichten
+## Schritt 1: Die Automatisierung erstellen
 
-Nachdem Sie die [Verbindung mit Recruitee](/de/apps/recruitee/connect-with-recruitee) eingerichtet haben, können Sie Ihre erste Automatisierung erstellen. Melden Sie sich bei HireData an, gehen Sie zur Seite **Automations** und klicken Sie auf **New Automation**.
+Nachdem Sie [Tellent Recruitee verbunden](/de/apps/recruitee/connect-with-recruitee) haben, gehen Sie zur Seite **Automations** und klicken Sie auf **New Automation**.
 
 ![](/images/intercom/67368294-Screenshot-2025-10-01-at-10_06_02.png)
 
-### 1.1 Wählen Sie Blank Automation oder eine der verfügbaren Vorlagen
+Wählen Sie **Blank Automation**, um jeden Schritt selbst zu erstellen, oder wählen Sie eine Vorlage, und HireData erstellt die Automatisierung für Sie.
 
-Wenn Sie vollständige Kontrolle und die Freiheit haben möchten, jeden Schritt Ihres Workflows exakt nach Ihren Vorstellungen zu gestalten, dann ist **Blank Automation** die richtige Wahl. So können Sie einen vollständig individuellen Prozess von Grund auf aufbauen.
+## Schritt 2: Wählen, was die Automatisierung startet
 
-Wenn Sie hingegen eine schnelle, fertige Lösung bevorzugen, wählen Sie eine der Vorlagen aus, und HireData erstellt die Automatisierung für Sie.
+Wählen Sie **Tellent Recruitee**, dann die Sammlung, dann das Ereignis. Wählen Sie für dieses Beispiel **Application** und **Rejection Created**.
 
-## Schritt 2: Den Trigger definieren
+Bewerbungen haben weitere Ereignisse: **Created**, **Updated**, **Deleted**, **Stage Moved** und **Hired**. Sie können eine Automatisierung auch an einem Datum, nach Zeitplan oder von Hand starten.
 
-Der zweite Schritt besteht darin, den Trigger zu definieren. Ein Trigger stellt sicher, dass HireData auf bestimmte Ereignisse innerhalb von Recruitee „hört". Wählen Sie dazu zunächst die App, dann das Object und schließlich den Trigger aus, der die Automatisierung starten soll. Sie können in diesem Schritt auch Filter anwenden, um einzugrenzen, wann die Automatisierung läuft. Sie können zum Beispiel nur Bewerbungen adressieren, die bestimmte Kriterien erfüllen.
+## Schritt 3: Einen Filter hinzufügen
 
-_Beispiel-Trigger: Application: Created or Updated_
+Filter sorgen dafür, dass nur die gewünschten Bewerbungen in die Automatisierung gelangen. Fügen Sie sie dem Trigger hinzu oder als eigenen Schritt, wenn Sie mehrere Filtersätze brauchen.
 
-![](/images/intercom/66856079-image.png)
+## Schritt 4: Eine Wartezeit hinzufügen
 
-Wählen Sie das Timing aus, wann die Automatisierung laufen soll, z. B. nur wenn ein Element erstellt, aktualisiert oder beides wird.
-
-## Schritt 3: Filter hinzufügen
-
-Sobald Sie den Trigger eingerichtet haben, fügen Sie Filter hinzu, damit die Automatisierung nur unter bestimmten Bedingungen läuft.
-
-Sie können Filter direkt zum Trigger hinzufügen, sodass die Automatisierung nur läuft, wenn bestimmte Bedingungen erfüllt sind. Sie können sie auch als separaten Baustein erstellen, was besonders nützlich ist, wenn Sie mehrere Filtersätze für komplexere Workflows benötigen. Führen Sie diese Schritte aus:
-
-_Beispiel-Filter: If Outcome equals Declined_
-
-![](/images/intercom/65649117-image.png)
-
-_Filter stellen sicher, dass die Automatisierung nur für die Kandidaten läuft, die Sie erreichen möchten (z. B. abgelehnte Kandidaten)._
-
-## Schritt 4: Eine Verzögerung hinzufügen
-
-In manchen Fällen möchten Sie vor der Ausführung der Automatisierung eine Verzögerung einbauen. Eine Verzögerung bedeutet, dass die Automatisierung eine bestimmte Zeitspanne wartet, bevor sie die nächste Aktion ausführt. So fügen Sie sie hinzu:
-
-_Beispiel-Verzögerung: 1 Tag (z. B. um einen Kandidaten über den Erhalt des Jobs zu informieren, bevor eine Post-Placement-Umfrage versendet wird)_
+Mit einer Wartezeit wartet die Automatisierung vor dem nächsten Schritt. Warten Sie zum Beispiel einen Tag, bevor Sie um Feedback bitten.
 
 ![](/images/intercom/65649205-Screenshot-2B2024-03-16-2Bat-2B09_37_52.png)
 
-## Schritt 5: Die Aufgabe 'Send Email' einrichten
+## Schritt 5: Die E-Mail senden
 
-Konfigurieren wir nun die Aufgabe zum Versenden der Candidate-NPS-Umfrage. Führen Sie diese Schritte aus:
-
-### 5.1 Fügen Sie über **+** einen Block hinzu und klicken Sie dann auf **Message**
+### 5.1 Fügen Sie mit **\+** einen Schritt hinzu und klicken Sie auf **Message**
 
 ![](/images/intercom/65649314-image.png)
 
-### 5.2 Wählen Sie den Nachrichtentyp aus, den Sie senden möchten
+### 5.2 Wählen Sie die Art der Nachricht
 
 ![](/images/intercom/65649315-Schermafbeelding-2B2025-09-16-2B142526.png)
 
-### 5.3 Wählen Sie die Vorlage aus, die Sie verwenden möchten
+### 5.3 Wählen Sie die Vorlage
 
 ![](/images/intercom/65649319-Screenshot-2B2024-03-16-2Bat-2B09_33_41.png)
 
@@ -68,42 +54,27 @@ Konfigurieren wir nun die Aufgabe zum Versenden der Candidate-NPS-Umfrage. Führ
 
 ![](/images/intercom/66856626-image.png)
 
-### 5.5 Wählen Sie den Empfänger der Nachricht
+### 5.5 Wählen Sie den Empfänger
 
 ![](/images/intercom/65649317-image.png)
 
-### 5.6 Geben Sie den Absender der Umfrage an
+### 5.6 Wählen Sie den Absender
 
 ![](/images/intercom/65649316-image.png)
 
-### 5.7 Stellen Sie sicher, dass alle Einstellungen korrekt sind, und speichern Sie Ihre Aufgabe
+### 5.7 Prüfen Sie die Einstellungen und speichern Sie den Schritt
 
 ![](/images/intercom/65649318-image.png)
 
-### 5.8 Die Automatisierung überprüfen
+## Schritt 6: Testen und aktivieren
 
-Nachdem Sie Ihre erste Automatisierung eingerichtet haben, überprüfen Sie sie, um sicherzustellen, dass alles korrekt eingerichtet ist und reibungslos läuft.
-
-**So funktioniert die Beispiel-Automatisierung in dieser Anleitung:**
-
-Wenn eine Bewerbung auf **Declined** aktualisiert wird, erhält HireData ein Event von Recruitee. Dann wartet die Automatisierung einen Tag und überspringt Wochenenden, um Verzögerungen zu vermeiden (optional). Nach dieser kurzen Pause erhalten die Kandidaten, die die Kriterien erfüllen, eine personalisierte E-Mail. Die E-Mail spricht sie mit Namen an und enthält ein Feedback-Formular.
-
-Dieser Ansatz macht den Absageprozess durchdachter und professioneller und gibt Ihnen gleichzeitig die Möglichkeit, wertvolles Feedback von Kandidaten zu sammeln, um das Bewerbungserlebnis zu verbessern.
-
-![](/images/intercom/66856806-image.png)
-
-## Schritt 6: Automatisierung aktivieren
-
-Sobald Sie die Einrichtung abgeschlossen haben, ist es Zeit, Ihre Automatisierung zu aktivieren. Mit diesem Schritt ist Ihre Recruitee-Automatisierung startklar und optimiert Ihre Recruiting-Prozesse mühelos.
-
-_Klicken Sie auf die Schaltfläche **Activate**, um Ihre Automatisierung einzuschalten_
+[Testen Sie die Automatisierung](/de/automations/how-to-test-an-automation) zuerst. Klicken Sie dann auf **Activate**, um sie einzuschalten.
 
 ![](/images/intercom/65649380-Screenshot-2B2024-03-16-2Bat-2B09_34_37.png)
 
-Mit einer Recruitee-Automatisierung in HireData können Sie Aufgaben wie das Versenden von Candidate-NPS-Umfragen automatisieren. Das verbessert die Kandidatenerfahrung und optimiert Ihre Recruiting-Workflows. Folgen Sie den Schritten in diesem Tutorial, um Ihre Automatisierung einzurichten und zu aktivieren und dabei Zeit und Ressourcen zu sparen.
+Ab dann erhält jeder Kandidat, dessen Bewerbung in Recruitee abgelehnt wird, einen Tag später die Feedback-E-Mail.
 
----
+## Verwandte Artikel
 
-## Video-Anleitung
-
-<iframe src="https://www.loom.com/embed/522b7b06ee2f4f05b1bc51ecf04d9b32" title="Loom video" allowFullScreen className="w-full aspect-video rounded-xl"></iframe>
+- [Übersicht zur Tellent Recruitee-Integration](/de/apps/recruitee/overview)
+- [Ihr ATS oder HR-Tool verbinden](/de/apps/connect-an-ats-or-hr-tool)
