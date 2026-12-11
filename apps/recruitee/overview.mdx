@@ -1,53 +1,65 @@
 ---
-title: "Recruitee integration overview"
+title: "Tellent Recruitee integration overview"
 sidebarTitle: "Overview"
-description: "Learn what the HireData Recruitee integration syncs, which recruitment automations it supports, and how to get started connecting your Recruitee account."
+description: "See what HireData does with Tellent Recruitee: start automations from applications, candidates and jobs, and write data back to Recruitee."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "ats"
+  - "integration"
 ---
 
-Connect Recruitee to HireData to respond automatically to application and candidate changes. HireData can use Recruitee event data to select an audience, personalize communication, and run follow-up tasks.
+Tellent Recruitee is a core app in HireData. Connect it to start automations from changes in Recruitee, such as a new application or a rejection, and to write data back to Recruitee.
 
-## What the integration provides
+Tellent Recruitee connects the same way as the other ATS and HR tools. For the general steps, see [Connect your ATS or HR tool](/apps/connect-an-ats-or-hr-tool).
 
-The connection uses a Recruitee API token and Company ID. The permissions assigned to that token determine which candidate, job, hiring, and related data HireData can access.
+## What HireData syncs
 
-Supported Recruitee events can start an automation. For example, an application being created or updated can trigger a workflow, while conditions can limit it to a stage such as **Declined**.
+After you connect, the app page lists the data HireData works with:
+
+| Group | Collections |
+| --- | --- |
+| Recruitment | Application, Candidate, Job |
+| Settings | Application Stage, Rejection Reason, Tag |
+| Activity | Interview, Offer |
+| Organization | User |
+
+HireData keeps the data your automations use up to date.
+
+## What can start an automation
+
+- **When something happens**: a record is created, updated or deleted. Applications also have their own events: **Stage Moved**, **Rejection Created** and **Hired**.
+- **On a date**: a date field of the record.
+- **On a schedule**: every record that matches the start filter.
+- **When a user starts it**: by hand.
 
 ## What you can automate
 
-Common Recruitee workflows include:
-
-- Send a personalized email after an application-stage change
-- Request candidate feedback or send a survey
-- Add conditions so only the intended applications enter the workflow
-- Wait for a defined period before sending a follow-up
-- Use candidate, job, sender, and other related values in message templates
-
-## How data becomes available
-
-The initial connection may take a few minutes to sync. If expected records or fields are missing, first confirm that the Recruitee user behind the API token has the permissions listed in the connection guide.
-
-The objects, fields, and tasks displayed in the HireData automation builder reflect what is available through your connection.
+- Message a candidate when their application moves to another stage
+- Ask rejected candidates for feedback
+- Welcome a new hire
+- Write back to Recruitee with the record steps, using the actions the app page lists
 
 ## Get started
 
 <Steps>
-  <Step title="Create a Recruitee API token">
-    Use a Recruitee user with permission to work with candidates, jobs, hires, and API tokens.
+  <Step title="Connect Tellent Recruitee">
+    Open the app, click **Connect Tellent Recruitee** and sign in to Recruitee in the connection window.
   </Step>
-  <Step title="Connect Recruitee">
-    Enter the API token and Company ID in HireData, then wait for the initial connection to finish.
+  <Step title="Wait for the first sync">
+    **Setup** shows **First sync running** until it's done, then **Completed**.
   </Step>
-  <Step title="Build the workflow">
-    Select a Recruitee object and event, add conditions, and configure the message or other available task.
+  <Step title="Build the automation">
+    Pick a Tellent Recruitee collection and the event that starts the automation, add filters, then add your messages or other steps.
   </Step>
   <Step title="Test and activate">
-    Confirm the trigger data, recipients, and task output before allowing live events to enter the automation.
+    Test the automation before you activate it.
   </Step>
 </Steps>
 
-## Recruitee guides
+## Tellent Recruitee guides
 
-- [Connect with Recruitee](/apps/recruitee/connect-with-recruitee)
-- [Create a Recruitee automation](/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Connect with Tellent Recruitee](/apps/recruitee/connect-with-recruitee)
+- [Create a Tellent Recruitee automation](/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Connect your ATS or HR tool](/apps/connect-an-ats-or-hr-tool)
 - [Test an automation](/automations/how-to-test-an-automation)
-- [Inspect incoming events](/settings/logs/events)
