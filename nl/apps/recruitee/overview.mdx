@@ -1,53 +1,65 @@
 ---
-title: "Overzicht Recruitee-integratie"
+title: "Overzicht Tellent Recruitee-integratie"
 sidebarTitle: "Overzicht"
-description: "Ontdek wat de Recruitee-integratie synchroniseert, welke automatiseringen worden ondersteund en hoe je Recruitee aan HireData koppelt."
+description: "Bekijk wat HireData met Tellent Recruitee doet: start automatiseringen vanuit sollicitaties, kandidaten en vacatures en schrijf terug naar Recruitee."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "ats"
+  - "integratie"
 ---
 
-Koppel Recruitee aan HireData om automatisch te reageren op wijzigingen in sollicitaties en kandidaten. HireData gebruikt Recruitee-eventdata om een doelgroep te selecteren, communicatie te personaliseren en follow-uptaken uit te voeren.
+Tellent Recruitee is een core app in HireData. Koppel hem om automatiseringen te starten vanuit wijzigingen in Recruitee, zoals een nieuwe sollicitatie of een afwijzing, en om gegevens terug te schrijven naar Recruitee.
 
-## Wat de integratie beschikbaar maakt
+Tellent Recruitee koppel je op dezelfde manier als de andere ATS- en HR-tools. De algemene stappen vind je in [Je ATS of HR-tool koppelen](/nl/apps/connect-an-ats-or-hr-tool).
 
-De koppeling gebruikt een Recruitee API-token en Company ID. De rechten van het token bepalen tot welke kandidaat-, vacature-, hire- en gerelateerde data HireData toegang heeft.
+## Wat HireData synchroniseert
 
-Ondersteunde Recruitee-events kunnen een automatisering starten. Een aangemaakte of bijgewerkte sollicitatie kan bijvoorbeeld een workflow triggeren, terwijl voorwaarden de workflow beperken tot een stage zoals **Declined**.
+Na het koppelen toont de app-pagina de gegevens waarmee HireData werkt:
+
+| Groep | Collecties |
+| --- | --- |
+| Recruitment | Application, Candidate, Job |
+| Settings | Application Stage, Rejection Reason, Tag |
+| Activity | Interview, Offer |
+| Organization | User |
+
+HireData houdt de gegevens die je automatiseringen gebruiken up-to-date.
+
+## Wat een automatisering kan starten
+
+- **When something happens**: een record wordt aangemaakt, gewijzigd of verwijderd. Sollicitaties hebben ook eigen gebeurtenissen: **Stage Moved**, **Rejection Created** en **Hired**.
+- **On a date**: een datumveld van het record.
+- **On a schedule**: elk record dat aan het startfilter voldoet.
+- **When a user starts it**: handmatig.
 
 ## Wat je kunt automatiseren
 
-Veelgebruikte Recruitee-workflows zijn:
-
-- Een gepersonaliseerde e-mail versturen na een wijziging van de sollicitatiestage
-- Kandidaatfeedback of een survey aanvragen
-- Voorwaarden toevoegen zodat alleen de bedoelde sollicitaties verdergaan
-- Een ingestelde periode wachten vóór een follow-up
-- Kandidaat-, vacature-, afzender- en andere gerelateerde waarden in templates gebruiken
-
-## Hoe data beschikbaar wordt
-
-De eerste synchronisatie kan enkele minuten duren. Ontbreken er records of velden? Controleer dan eerst of de Recruitee-user achter het API-token de rechten uit de verbindingshandleiding heeft.
-
-De objecten, velden en taken in de HireData automation builder laten zien wat via jouw koppeling beschikbaar is.
+- Een kandidaat een bericht sturen als zijn sollicitatie naar een andere fase gaat
+- Afgewezen kandidaten om feedback vragen
+- Een nieuwe medewerker welkom heten
+- Terugschrijven naar Recruitee met de recordstappen, met de acties die de app-pagina toont
 
 ## Aan de slag
 
 <Steps>
-  <Step title="Maak een Recruitee API-token">
-    Gebruik een Recruitee-user met rechten voor kandidaten, vacatures, hires en API-tokens.
+  <Step title="Koppel Tellent Recruitee">
+    Open de app, klik op **Connect Tellent Recruitee** en log in bij Recruitee in het koppelvenster.
   </Step>
-  <Step title="Koppel Recruitee">
-    Vul het API-token en Company ID in HireData in en wacht tot de eerste synchronisatie is afgerond.
+  <Step title="Wacht op de eerste synchronisatie">
+    **Setup** toont **First sync running** tot die klaar is, daarna **Completed**.
   </Step>
-  <Step title="Bouw de workflow">
-    Kies een Recruitee-object en -event, voeg voorwaarden toe en configureer het bericht of een andere beschikbare taak.
+  <Step title="Bouw de automatisering">
+    Kies een Tellent Recruitee-collectie en de gebeurtenis die de automatisering start, voeg filters toe en daarna je berichten of andere stappen.
   </Step>
   <Step title="Test en activeer">
-    Controleer de triggerdata, ontvangers en taakoutput voordat je live events verwerkt.
+    Test de automatisering voordat je hem activeert.
   </Step>
 </Steps>
 
-## Recruitee-handleidingen
+## Tellent Recruitee-handleidingen
 
-- [Verbinden met Recruitee](/nl/apps/recruitee/connect-with-recruitee)
-- [Een Recruitee-automatisering maken](/nl/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Verbinden met Tellent Recruitee](/nl/apps/recruitee/connect-with-recruitee)
+- [Een Tellent Recruitee-automatisering maken](/nl/apps/recruitee/create-a-recruitee-automation-in-hiredata)
+- [Je ATS of HR-tool koppelen](/nl/apps/connect-an-ats-or-hr-tool)
 - [Een automatisering testen](/nl/automations/how-to-test-an-automation)
-- [Inkomende events bekijken](/nl/settings/logs/events)
