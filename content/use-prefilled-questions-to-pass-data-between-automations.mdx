@@ -1,7 +1,7 @@
 ---
 title: "Pass a match ID to the next automation with a prefilled question"
 sidebarTitle: "Prefilled questions"
-description: "Store a value such as a Carerix match ID in a hidden form question when you send the form by email, then use it in the automation that handles the response."
+description: "Send a form by email or WhatsApp with a hidden question already filled in, such as a Carerix match ID, and use it in the automation that handles the response."
 keywords:
   - "prefill questions"
   - "prefilled question"
@@ -9,15 +9,17 @@ keywords:
   - "match ID"
   - "response automation"
   - "pass data between automations"
+  - "Send Survey"
+  - "WhatsApp"
 ---
 
-_Send a form by email with a value already filled in, such as a Carerix match ID, and use that value in the automation that handles the response. The response then updates the right match, without anyone looking it up._
+_Send a form by email or WhatsApp with a value already filled in, such as a Carerix match ID, and use that value in the automation that handles the response. The response then updates the right match, without anyone looking it up._
 
 ## Before you start
 
 You need:
 
-- A form in an email template, sent with a **Send Email** step.
+- A form sent by email with a **Send Email** step (the form is in an email template), or on WhatsApp with a **Send Survey** step.
 - An automation that starts on the record you want to update later, such as a Carerix match.
 
 ## 1. Add a hidden question to the form
@@ -32,7 +34,9 @@ Click **Display & requirements** at the bottom right of the question card and tu
   width="384"
 />
 
-## 2. Prefill the question in the Send Email step
+## 2. Prefill the question in the step that sends the form
+
+### By email: Send Email step
 
 Open the automation that sends the email and click its **Send Email** step. Open its **Form** section (**Set up your form** when you add a new step) and stay on **Prefill Questions**. Find the hidden question and select the value from the run, such as **Match: ID**. Save the automation.
 
@@ -43,6 +47,14 @@ Open the automation that sends the email and click its **Send Email** step. Open
 />
 
 The link to the form in the email now carries the value. When the recipient submits the form, the value is stored as the answer to the hidden question, on the response and in the **Response** event.
+
+### By WhatsApp: Send Survey step
+
+Open the automation that sends the survey and click its **Send Survey** step. On the **Setup** tab, open **Prefill Questions**. It lists the questions of the form and shows how many have a value, such as **1 of 5 configured**. Find the hidden question and select the value from the run, such as **Match: ID**. Save the automation.
+
+When the step sends the survey, HireData stores the value as the answer to the hidden question on the candidate's response. When the candidate completes the form, the value is in the **Response** event.
+
+Your WhatsApp template variables keep working as before.
 
 ## 3. Use the value in the response automation
 
@@ -61,12 +73,13 @@ Then add the Carerix task that updates the match. Choose **ID** as the identifie
 ## 4. Test it
 
 1. Start the sending automation for a match you can safely change.
-2. Submit the form from the email you receive.
+2. Submit the form from the email you receive, or answer the survey on WhatsApp.
 3. Open the response on the **Responses** tab of the form or the match, and check that the hidden question holds the match ID.
 4. Open the run of the response automation and check that it updated the right match.
 
 ## Related
 
 - [Send Email task](/reference/automations/tasks/send-email) lists every setting of the step, including **Prefill Questions**.
+- [Forms in WhatsApp](/apps/messaging/whatsapp/how-to-use-forms-in-whatsapp-conversations) explains how a **Send Survey** step asks the questions of a form.
 - [Form builder tour](/reference/forms/overview#display-and-requirements) explains hidden questions.
 - [Test & Evaluate](/reference/forms/testing/test-and-evaluate) lists the variables a response makes available.

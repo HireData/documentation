@@ -14,13 +14,20 @@ Wanneer HireData een run annuleert, legt de stap die hem stopte een bericht vast
 3. Lees het bericht in **Overview**.
 4. Open **Fields** om de waarden te controleren die de stap gebruikte.
 
+## Stops die geen annulering zijn
+
+Sinds 5 december 2026 eindigen sommige stops met een eigen status in plaats van **Cancelled**:
+
+- **Filtered out**: de voorwaarden van een Filter slaagden niet. De **State** van de run in de runs-lijst toont **Filtered out**. Zie [Filter](/nl/reference/automations/steps/filter).
+- **Not delivered**: de e-mail bouncete of werd geblokkeerd, of WhatsApp kon het bericht niet afleveren.
+- **No response**: de kandidaat antwoordde niet.
+- **Failed**: een instellingsfout, een AI-fout of een mislukte lookup, zoals `Data lookup failed.` bij een Loop. Herstel de instelling die het bericht noemt en start daarna een nieuw event.
+
 ## Annuleringsberichten
 
 | Bericht | Wat het betekent | Wat je controleert |
 | --- | --- | --- |
-| `Filter not passed.` | Een Filter-voorwaarde evalueerde als onwaar. | De Filter-voorwaarden en de eventvelden. |
 | `No valid paths found.` | Elke branch van een Split kwam niet door zijn Filter. | De Filters in elke Split-branch. |
-| `Data lookup failed.` | Een Loop kon de benodigde records niet ophalen. | De gekoppelde app, het geselecteerde object en het Loop-filter. |
 | `Invalid recipient email.` | De ontvanger van de Send Email is geen geldig e-mailadres. | Het ontvangerveld of de vaste ontvanger. |
 | `Email invalid.` | HireData heeft voor de ontvanger een resultaat "ongeldig adres" geregistreerd. | Het ontvangeradres. Gebruik een geldig adres voordat je het opnieuw probeert. |
 | `Email blocked.` | De ontvanger staat op de e-mailblocklist van de workspace. | De blocklist van de workspace en het ontvangeradres. |

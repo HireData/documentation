@@ -1,7 +1,7 @@
 ---
 title: "Geef een match-ID door aan de volgende automatisering met een vooraf ingevulde vraag"
 sidebarTitle: "Vooraf ingevulde vragen"
-description: "Bewaar een waarde zoals een Carerix-match-ID in een verborgen formuliervraag wanneer je het formulier per e-mail verstuurt, en gebruik hem in de automatisering die de response verwerkt."
+description: "Verstuur een formulier per e-mail of WhatsApp met een verborgen vraag al ingevuld, zoals een Carerix-match-ID, en gebruik die in de volgende automatisering."
 keywords:
   - "prefill questions"
   - "vooraf ingevulde vraag"
@@ -9,15 +9,17 @@ keywords:
   - "match-ID"
   - "response-automatisering"
   - "data doorgeven tussen automatiseringen"
+  - "Send Survey"
+  - "WhatsApp"
 ---
 
-_Verstuur een formulier per e-mail met een waarde die al is ingevuld, zoals een Carerix-match-ID, en gebruik die waarde in de automatisering die de response verwerkt. De response werkt dan de juiste match bij, zonder dat iemand hem hoeft op te zoeken._
+_Verstuur een formulier per e-mail of WhatsApp met een waarde die al is ingevuld, zoals een Carerix-match-ID, en gebruik die waarde in de automatisering die de response verwerkt. De response werkt dan de juiste match bij, zonder dat iemand hem hoeft op te zoeken._
 
 ## Voordat je begint
 
 Je hebt nodig:
 
-- Een formulier in een e-mailtemplate, verstuurd met een **Send Email**-stap.
+- Een formulier dat je per e-mail verstuurt met een **Send Email**-stap (het formulier staat in een e-mailtemplate), of via WhatsApp met een **Send Survey**-stap.
 - Een automatisering die start op het record dat je later wilt bijwerken, zoals een Carerix-match.
 
 ## 1. Voeg een verborgen vraag toe aan het formulier
@@ -32,7 +34,9 @@ Klik op **Display & requirements** rechtsonder op de vraagkaart en zet **Hidden*
   width="384"
 />
 
-## 2. Vul de vraag vooraf in bij de Send Email-stap
+## 2. Vul de vraag vooraf in bij de stap die het formulier verstuurt
+
+### Per e-mail: Send Email-stap
 
 Open de automatisering die de e-mail verstuurt en klik op de **Send Email**-stap. Open de sectie **Form** (**Set up your form** wanneer je een nieuwe stap toevoegt) en blijf op **Prefill Questions**. Zoek de verborgen vraag en kies de waarde uit de run, zoals **Match: ID**. Sla de automatisering op.
 
@@ -43,6 +47,14 @@ Open de automatisering die de e-mail verstuurt en klik op de **Send Email**-stap
 />
 
 De link naar het formulier in de e-mail neemt de waarde nu mee. Als de ontvanger het formulier verstuurt, wordt de waarde opgeslagen als antwoord op de verborgen vraag, bij de response en in het **Response**-event.
+
+### Via WhatsApp: Send Survey-stap
+
+Open de automatisering die de survey verstuurt en klik op de **Send Survey**-stap. Open op het tabblad **Setup** de sectie **Prefill Questions**. Die toont de vragen van het formulier en hoeveel er een waarde hebben, zoals **1 of 5 configured**. Zoek de verborgen vraag en kies de waarde uit de run, zoals **Match: ID**. Sla de automatisering op.
+
+Als de stap de survey verstuurt, slaat HireData de waarde op als antwoord op de verborgen vraag, bij de response van de kandidaat. Als de kandidaat het formulier afrondt, staat de waarde in het **Response**-event.
+
+Je variabelen in WhatsApp-templates blijven werken zoals voorheen.
 
 ## 3. Gebruik de waarde in de automatisering voor de response
 
@@ -61,12 +73,13 @@ Voeg daarna de Carerix-taak toe die de match bijwerkt. Kies **ID** als identifie
 ## 4. Test het
 
 1. Start de verzendende automatisering voor een match die je veilig kunt aanpassen.
-2. Verstuur het formulier vanuit de e-mail die je ontvangt.
+2. Verstuur het formulier vanuit de e-mail die je ontvangt, of beantwoord de survey in WhatsApp.
 3. Open de response op het tabblad **Responses** van het formulier of de match, en controleer of de verborgen vraag het match-ID bevat.
 4. Open de run van de automatisering voor de response en controleer of de juiste match is bijgewerkt.
 
 ## Gerelateerd
 
 - [Send Email-taak](/nl/reference/automations/tasks/send-email) noemt elke instelling van de stap, ook **Prefill Questions**.
+- [Formulieren in WhatsApp](/nl/apps/messaging/whatsapp/how-to-use-forms-in-whatsapp-conversations) legt uit hoe een **Send Survey**-stap de vragen van een formulier stelt.
 - [Rondleiding door de formulierbouwer](/nl/reference/forms/overview#display-and-requirements) legt verborgen vragen uit.
 - [Test & Evaluate](/nl/reference/forms/testing/test-and-evaluate) toont de variabelen die een response beschikbaar maakt.

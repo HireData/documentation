@@ -57,9 +57,13 @@ On the run page a passed Filter carries the line "Completed" with the time. The 
 
 ## What stops the run
 
-Conditions that do not pass. The timeline records "Filter: Cancelled" with the message "Filter not passed." followed by "Filter: Run Cancelled". Steps after the Filter show no status line, and in the runs list the run's **Step** column reads "Filter".
+Conditions that do not pass. The run ends **Filtered out**, not cancelled. On the run page the Filter step carries the badge **Filtered out**, each set it checked is marked **Invalid** with the value it expected against the value it found, and the line under the Filter reads "Filtered out" with the time. Steps after the Filter don't run. In the runs list the run's **State** reads **Filtered out** and its **Step** column reads "Filter", and you can filter the list on that state.
 
-<img src="/images/automations/38-filter-cancelled-timeline.png" alt="A run timeline with Run Scheduled, Run Started, Run Moved, then Filter: Cancelled with the message Filter not passed. and Filter: Run Cancelled" width="384" />
+<img
+  src="/images/automations/filter-filtered-out-run.webp"
+  alt="A run stopped by a Filter: the Filter step with the line Filtered out under it, and the Filter panel with the Filtered out badge and set 1 marked Invalid, expected Candidate: Nationality with no value, to have a value"
+  width="640"
+/>
 
 A Filter inside a Split stops only its own branch. See [Split](/reference/automations/steps/split).
 
@@ -76,7 +80,7 @@ Other reasons a run can stop are listed in [Run cancellation reasons](/knowledge
 
 - **Saving a row without an operator.** The drawer saves it and the canvas shows the raw key `enums.conditions.undefined` in place of the operator. Open the Filter again and select one.
 - **Searching by number alone.** "Question 2" also matches "Question 12". Type part of the question's title as well.
-- **Expecting a skipped step.** A Filter that does not pass cancels the run, it does not skip to the next step.
+- **Expecting a skipped step.** A Filter that does not pass ends the run as Filtered out, it does not skip to the next step.
 - **Mixing AND and OR without sets.** Rows in one set share one toggle. To combine "A and B" with "C", put A and B in one set, C in another, and set the toggle between the sets to **OR**.
 
 ## Related

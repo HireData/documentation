@@ -1,111 +1,80 @@
 ---
-title: "Criar uma automação Recruitee na HireData"
+title: "Criar uma automação Tellent Recruitee na HireData"
 sidebarTitle: "Criar uma automação"
-description: "Guia passo a passo para criar automações Recruitee na HireData: simplifique fluxos de recrutamento, sincronize candidatos e envie mensagens automáticas."
+description: "Crie uma automação Tellent Recruitee na HireData: escolha o evento que a inicia, adicione um filtro e um atraso, e envie e-mails aos candidatos."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "automação"
+  - "rejeição"
+  - "candidate nps"
 ---
 
-_Bem-vindo ao nosso tutorial sobre como configurar uma automação Recruitee na HireData. Com esta integração, pode automatizar tarefas como o envio de inquéritos NPS a candidatos, melhorando a experiência do candidato e simplificando os seus processos de recrutamento. Acompanhe-nos enquanto demonstramos cada passo para configurar uma automação de forma eficiente._
+Este guia cria um exemplo de automação: quando uma candidatura é rejeitada no Recruitee, a HireData aguarda um dia e envia ao candidato um inquérito de feedback por e-mail.
 
-## Passo 1: Configurar a automação
+## Passo 1: Criar a automação
 
-Depois de ter configurado a [ligação com o Recruitee](/pt/apps/recruitee/connect-with-recruitee), pode criar a sua primeira automação. Inicie sessão na HireData, aceda à página **Automations** e clique em **New Automation**.
+Depois de [ligar o Tellent Recruitee](/pt/apps/recruitee/connect-with-recruitee), vá à página **Automations** e clique em **New Automation**.
 
 ![](/images/intercom/67368294-Screenshot-2025-10-01-at-10_06_02.png)
 
-### 1.1 Selecionar Blank Automation ou um dos templates disponíveis
+Escolha **Blank Automation** para criar cada passo, ou escolha um modelo e a HireData cria a automação por si.
 
-Se pretende ter controlo total e liberdade para desenhar cada passo do seu fluxo de trabalho exatamente como precisa, então **Blank Automation** é a escolha certa. Permite-lhe construir um processo totalmente personalizado a partir do zero.
+## Passo 2: Escolher o que inicia a automação
 
-Por outro lado, se preferir uma solução rápida e pronta a usar, selecione um dos templates e a HireData cria a automação para si.
+Selecione **Tellent Recruitee**, depois a coleção e depois o evento. Para este exemplo, escolha **Application** e **Rejection Created**.
 
-## Passo 2: Definir o trigger
-
-O segundo passo é definir o trigger. Um trigger garante que a HireData "escuta" eventos específicos que ocorrem no Recruitee. Para o configurar, primeiro selecione a app, depois o objeto e, por fim, o trigger que deve iniciar a automação. Também pode aplicar filtros nesta fase para restringir quando a automação corre. Por exemplo, pode visar apenas candidaturas que cumpram determinados critérios.
-
-_Exemplo de trigger: Application: Created or Updated_
-
-![](/images/intercom/66856079-image.png)
-
-Selecione o momento em que a automação deve correr, por exemplo, apenas quando um item é criado, atualizado, ou ambos.
+As candidaturas têm mais eventos: **Created**, **Updated**, **Deleted**, **Stage Moved** e **Hired**. Também pode iniciar uma automação numa data, segundo um agendamento ou manualmente.
 
 ## Passo 3: Adicionar um filtro
 
-Depois de configurar o trigger, adicione filtros para que a automação só seja executada em condições específicas.
-
-Pode adicionar filtros diretamente ao trigger, assegurando que a automação só corre quando são cumpridas condições específicas. Também pode criá-los como um bloco de construção separado, o que é especialmente útil quando precisa de vários conjuntos de filtros para fluxos de trabalho mais complexos. Siga estes passos:
-
-_Exemplo de filtro: Se Outcome for igual a Declined_
-
-![](/images/intercom/65649117-image.png)
-
-_Os filtros garantem que a automação só corre para candidatos que quer alcançar (por exemplo, candidatos rejeitados)._
+Os filtros garantem que só entram na automação as candidaturas que pretende. Adicione-os ao trigger, ou como um passo à parte quando precisar de vários conjuntos de filtros.
 
 ## Passo 4: Adicionar um atraso
 
-Em alguns casos, poderá querer introduzir um atraso antes de executar a automação. Um atraso é quando a automação espera uma certa quantidade de tempo antes de executar a próxima ação. Eis como adicioná-lo:
-
-_Exemplo de atraso: 1 dia (por exemplo, para informar um candidato sobre a admissão antes de enviar um inquérito pós-colocação)_
+Com um atraso, a automação aguarda antes do passo seguinte. Por exemplo, aguarde um dia antes de pedir feedback.
 
 ![](/images/intercom/65649205-Screenshot-2B2024-03-16-2Bat-2B09_37_52.png)
 
-## Passo 5: Configurar a tarefa 'Send Email'
+## Passo 5: Enviar o e-mail
 
-Agora, vamos configurar a tarefa para enviar o inquérito NPS ao candidato. Siga estes passos:
-
-### 5.1 Adicione um bloco a partir do **+** e depois clique em **Message**
+### 5.1 Adicione um passo com **\+** e clique em **Message**
 
 ![](/images/intercom/65649314-image.png)
 
-
-### 5.2 Selecione o tipo de mensagem que quer enviar
+### 5.2 Selecione o tipo de mensagem
 
 ![](/images/intercom/65649315-Schermafbeelding-2B2025-09-16-2B142526.png)
 
-### 5.3 Selecione o template que quer utilizar
+### 5.3 Selecione o modelo
 
 ![](/images/intercom/65649319-Screenshot-2B2024-03-16-2Bat-2B09_33_41.png)
 
-### 5.4 Selecione o Branding do seu email
+### 5.4 Selecione a identidade visual do e-mail
 
 ![](/images/intercom/66856626-image.png)
 
-### 5.5 Selecione o destinatário da mensagem
+### 5.5 Selecione o destinatário
 
 ![](/images/intercom/65649317-image.png)
 
-### 5.6 Especifique o remetente do inquérito
+### 5.6 Selecione o remetente
 
 ![](/images/intercom/65649316-image.png)
 
-### 5.7 Assegure-se de que todas as definições estão corretas e guarde a sua tarefa
+### 5.7 Verifique as definições e guarde o passo
 
 ![](/images/intercom/65649318-image.png)
 
+## Passo 6: Testar e ativar
 
-### 5.8 Rever a automação
-
-Depois de configurar a sua primeira automação, reveja-a para garantir que tudo está configurado corretamente e corre sem problemas.
-
-**Eis como funcionará a automação de exemplo deste guia:**
-
-Quando uma candidatura é atualizada para **Declined**, a HireData receberá um evento do Recruitee. Depois, a automação irá esperar um dia, ignorando fins de semana para evitar atrasos (opcional). Após esta pequena pausa, os candidatos que cumpram os critérios receberão um email personalizado. O email trata-os pelo nome e inclui um formulário de feedback.
-
-Esta abordagem torna o processo de rejeição mais atencioso e profissional, ao mesmo tempo que lhe dá a oportunidade de recolher feedback valioso dos candidatos para melhorar a experiência de contratação.
-
-![](/images/intercom/66856806-image.png)
-
-## Passo 6: Ativar a sua automação
-
-Uma vez concluída a configuração, é hora de ativar a sua automação. Com este passo, a sua automação Recruitee fica pronta a funcionar, simplificando os seus processos de recrutamento sem esforço.
-
-_Clique no botão **Activate** para ligar a sua automação_
+[Teste a automação](/pt/automations/how-to-test-an-automation) primeiro. Depois clique em **Activate** para a ativar.
 
 ![](/images/intercom/65649380-Screenshot-2B2024-03-16-2Bat-2B09_34_37.png)
 
-Com uma automação Recruitee na HireData, pode automatizar tarefas como o envio de inquéritos NPS a candidatos. Isto melhora a experiência do candidato e otimiza os seus fluxos de recrutamento. Siga os passos deste tutorial para configurar e ativar a sua automação, poupando tempo e recursos.
+A partir daí, cada candidato cuja candidatura é rejeitada no Recruitee recebe o e-mail de feedback um dia depois.
 
----
+## Relacionados
 
-## Guia em vídeo
-
-<iframe src="https://www.loom.com/embed/522b7b06ee2f4f05b1bc51ecf04d9b32" title="Loom video" allowFullScreen className="w-full aspect-video rounded-xl"></iframe>
+- [Visão geral da integração com o Tellent Recruitee](/pt/apps/recruitee/overview)
+- [Ligar o seu ATS ou ferramenta de RH](/pt/apps/connect-an-ats-or-hr-tool)

@@ -1,7 +1,7 @@
 ---
 title: "Eine Match-ID mit einer vorausgefüllten Frage an die nächste Automatisierung übergeben"
 sidebarTitle: "Vorausgefüllte Fragen"
-description: "Speichern Sie einen Wert wie eine Carerix-Match-ID in einer versteckten Formularfrage, wenn Sie das Formular per E-Mail versenden, und verwenden Sie ihn in der Automatisierung, die die Antwort verarbeitet."
+description: "Versenden Sie ein Formular per E-Mail oder WhatsApp mit einer vorausgefüllten versteckten Frage wie einer Carerix-Match-ID, für die nächste Automatisierung."
 keywords:
   - "prefill questions"
   - "vorausgefüllte Frage"
@@ -9,15 +9,17 @@ keywords:
   - "Match-ID"
   - "Antwort-Automatisierung"
   - "Daten zwischen Automatisierungen übergeben"
+  - "Send Survey"
+  - "WhatsApp"
 ---
 
-_Versenden Sie ein Formular per E-Mail mit einem bereits ausgefüllten Wert, etwa einer Carerix-Match-ID, und verwenden Sie diesen Wert in der Automatisierung, die die Antwort verarbeitet. Die Antwort aktualisiert dann das richtige Match, ohne dass jemand es heraussuchen muss._
+_Versenden Sie ein Formular per E-Mail oder WhatsApp mit einem bereits ausgefüllten Wert, etwa einer Carerix-Match-ID, und verwenden Sie diesen Wert in der Automatisierung, die die Antwort verarbeitet. Die Antwort aktualisiert dann das richtige Match, ohne dass jemand es heraussuchen muss._
 
 ## Bevor Sie beginnen
 
 Sie benötigen:
 
-- Ein Formular in einer E-Mail-Vorlage, versendet mit einem **Send Email**-Schritt.
+- Ein Formular, das Sie per E-Mail mit einem **Send Email**-Schritt versenden (das Formular steht in einer E-Mail-Vorlage), oder per WhatsApp mit einem **Send Survey**-Schritt.
 - Eine Automatisierung, die bei dem Datensatz startet, den Sie später aktualisieren möchten, etwa einem Carerix-Match.
 
 ## 1. Eine versteckte Frage zum Formular hinzufügen
@@ -32,7 +34,9 @@ Klicken Sie unten rechts auf der Fragekarte auf **Display & requirements** und a
   width="384"
 />
 
-## 2. Die Frage im Send-Email-Schritt vorausfüllen
+## 2. Die Frage in dem Schritt vorausfüllen, der das Formular versendet
+
+### Per E-Mail: Send-Email-Schritt
 
 Öffnen Sie die Automatisierung, die die E-Mail versendet, und klicken Sie auf ihren **Send Email**-Schritt. Öffnen Sie den Abschnitt **Form** (**Set up your form**, wenn Sie einen neuen Schritt hinzufügen) und bleiben Sie auf **Prefill Questions**. Suchen Sie die versteckte Frage und wählen Sie den Wert aus dem Run, etwa **Match: ID**. Speichern Sie die Automatisierung.
 
@@ -43,6 +47,14 @@ Klicken Sie unten rechts auf der Fragekarte auf **Display & requirements** und a
 />
 
 Der Link zum Formular in der E-Mail enthält jetzt den Wert. Wenn die Person das Formular absendet, wird der Wert als Antwort auf die versteckte Frage gespeichert, in der Antwort und im **Response**-Ereignis.
+
+### Per WhatsApp: Send-Survey-Schritt
+
+Öffnen Sie die Automatisierung, die die Umfrage versendet, und klicken Sie auf ihren **Send Survey**-Schritt. Öffnen Sie im Tab **Setup** den Abschnitt **Prefill Questions**. Er listet die Fragen des Formulars und zeigt, wie viele einen Wert haben, etwa **1 of 5 configured**. Suchen Sie die versteckte Frage und wählen Sie den Wert aus dem Run, etwa **Match: ID**. Speichern Sie die Automatisierung.
+
+Wenn der Schritt die Umfrage versendet, speichert HireData den Wert als Antwort auf die versteckte Frage in der Antwort des Kandidaten. Wenn der Kandidat das Formular abschließt, steht der Wert im **Response**-Ereignis.
+
+Ihre Variablen in WhatsApp-Vorlagen funktionieren weiter wie bisher.
 
 ## 3. Den Wert in der Automatisierung für die Antwort verwenden
 
@@ -61,12 +73,13 @@ Fügen Sie dann die Carerix-Aufgabe hinzu, die das Match aktualisiert. Wählen S
 ## 4. Testen
 
 1. Starten Sie die versendende Automatisierung für ein Match, das Sie gefahrlos ändern können.
-2. Senden Sie das Formular aus der erhaltenen E-Mail ab.
+2. Senden Sie das Formular aus der erhaltenen E-Mail ab, oder beantworten Sie die Umfrage in WhatsApp.
 3. Öffnen Sie die Antwort im Tab **Responses** des Formulars oder des Matches und prüfen Sie, ob die versteckte Frage die Match-ID enthält.
 4. Öffnen Sie den Run der Automatisierung für die Antwort und prüfen Sie, ob das richtige Match aktualisiert wurde.
 
 ## Verwandte Themen
 
 - Die [Send-Email-Aufgabe](/de/reference/automations/tasks/send-email) beschreibt jede Einstellung des Schritts, auch **Prefill Questions**.
+- [Formulare in WhatsApp](/de/apps/messaging/whatsapp/how-to-use-forms-in-whatsapp-conversations) erklärt, wie ein **Send Survey**-Schritt die Fragen eines Formulars stellt.
 - Die [Tour durch den Formular-Builder](/de/reference/forms/overview#display-and-requirements) erklärt versteckte Fragen.
 - [Test & Evaluate](/de/reference/forms/testing/test-and-evaluate) zeigt die Variablen, die eine Antwort bereitstellt.

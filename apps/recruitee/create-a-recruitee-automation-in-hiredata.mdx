@@ -1,66 +1,52 @@
 ---
-title: "Create a Recruitee automation in HireData"
+title: "Create a Tellent Recruitee automation in HireData"
 sidebarTitle: "Create an automation"
-description: "Build a Recruitee automation in HireData: select a trigger, map candidate fields, and streamline hiring workflows without writing a single line of code."
+description: "Build a Tellent Recruitee automation in HireData: pick the event that starts it, add a filter and a delay, and email candidates automatically."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "automation"
+  - "rejection"
+  - "candidate nps"
 ---
 
-This guide walks you through setting up a Recruitee automation in HireData. With this integration, you can automate tasks such as sending Candidate NPS surveys to improve candidate experiences and streamline your recruitment processes. Follow each step below to set up the automation.
+This guide builds an example automation: when an application is rejected in Recruitee, HireData waits a day and emails the candidate a feedback survey.
 
-## Step 1: Set up the automation
+## Step 1: Create the automation
 
-After you've set up the [connection with Recruitee](/apps/recruitee/connect-with-recruitee), you can create your first automation. Log in to HireData, go to the **Automations** page, and click **New Automation**.
+After you've [connected Tellent Recruitee](/apps/recruitee/connect-with-recruitee), go to the **Automations** page and click **New Automation**.
 
 ![](/images/intercom/67368294-Screenshot-2025-10-01-at-10_06_02.png)
 
-### 1.1 Select Blank Automation or any of the available templates
+Choose **Blank Automation** to build every step yourself, or pick a template and HireData creates the automation for you.
 
-If you want complete control and the freedom to design every step of your workflow exactly as you need, then **Blank Automation** is the right choice. It allows you to build a fully customised process from the ground up.
+## Step 2: Choose what starts the automation
 
-On the other hand, if you prefer a quick, ready-made solution, select any of the templates, and HireData creates the automation for you.
+Select **Tellent Recruitee**, then the collection, then the event. For this example, choose **Application** and **Rejection Created**.
 
-## Step 2: Define the trigger
-
-The second step is to define the trigger. A trigger makes sure HireData “listens” to specific events occurring within Recruitee. To set this up, first select the app, then the object, and finally the trigger that should start the automation. You can also apply filters at this stage to narrow down when the automation runs. For example, you can target only applications that meet certain criteria.
-
-_Example trigger: Application: Created or Updated_
-
-![](/images/intercom/66856079-image.png)
-
-Select the timing for when the automation should run, e.g. only when an item is created, updated, or both.
+Applications have more events: **Created**, **Updated**, **Deleted**, **Stage Moved** and **Hired**. You can also start an automation on a date, on a schedule or by hand.
 
 ## Step 3: Add a filter
 
-Once you've set up the trigger, add filters so the automation only runs under specific conditions.
-
-You can add filters directly to the trigger, ensuring the automation only runs when specific conditions are met. You can also create them as a separate building block, which is especially useful when you need multiple filter sets for more complex workflows. Follow these steps:
-
-_Example filter: If Outcome equals Declined_
-
-![](/images/intercom/65649117-image.png)
-
-_Filters ensure that the automation only runs for candidates you want to reach (e.g., rejected candidates)._
+Filters make sure only the applications you want enter the automation. Add them to the trigger, or as a separate step when you need several filter sets.
 
 ## Step 4: Add a delay
 
-In some cases, you may want to introduce a delay before executing the automation. A delay is when the automation waits a certain amount of time before performing the next action. Here's how to add it:
-
-_Example delay: 1 day (e.g., to inform a candidate about landing the job before sending a post-placement survey)_
+A delay makes the automation wait before the next step. For example, wait one day before you ask for feedback.
 
 ![](/images/intercom/65649205-Screenshot-2B2024-03-16-2Bat-2B09_37_52.png)
 
-## Step 5: Set up the 'Send Email' task
+## Step 5: Send the email
 
-Next, configure the task to send the Candidate NPS survey. Follow these steps:
-
-### 5.1 Add a block from the **+** and then click **Message**
+### 5.1 Add a step with **\+** and click **Message**
 
 ![](/images/intercom/65649314-image.png)
 
-### 5.2 Select the type of message you want to send
+### 5.2 Select the type of message
 
 ![](/images/intercom/65649315-Schermafbeelding-2B2025-09-16-2B142526.png)
 
-### 5.3 Select the template you want to use
+### 5.3 Select the template
 
 ![](/images/intercom/65649319-Screenshot-2B2024-03-16-2Bat-2B09_33_41.png)
 
@@ -68,42 +54,27 @@ Next, configure the task to send the Candidate NPS survey. Follow these steps:
 
 ![](/images/intercom/66856626-image.png)
 
-### 5.5 Select the recipient of the message
+### 5.5 Select the recipient
 
 ![](/images/intercom/65649317-image.png)
 
-### 5.6 Specify the sender of the survey
+### 5.6 Select the sender
 
 ![](/images/intercom/65649316-image.png)
 
-### 5.7 Ensure all settings are correct and save your task
+### 5.7 Check the settings and save the step
 
 ![](/images/intercom/65649318-image.png)
 
-### 5.8 Review the automation
+## Step 6: Test and activate
 
-After you set up your first automation, review it to make sure everything is set up correctly and runs smoothly.
-
-**Here is how the example automation in this guide will work:**
-
-When an application is updated to **Declined**, HireData will receive an event from Recruitee. Then the automation will wait one day while skipping weekends to avoid delays (optional). After this short pause, the candidates who meet the criteria will receive a personalised email. The email addresses them by name and includes a feedback form.
-
-This approach makes the rejection process more thoughtful and professional, while also giving you the chance to collect valuable feedback from candidates to improve the hiring experience.
-
-![](/images/intercom/66856806-image.png)
-
-## Step 6: Activate your automation
-
-Once you've completed the setup, it's time to activate your automation. With this step, your Recruitee automation is ready to go, streamlining your recruitment processes effortlessly.
-
-_Click the **Activate** button to turn your automation on_
+[Test the automation](/automations/how-to-test-an-automation) first. Then click **Activate** to turn it on.
 
 ![](/images/intercom/65649380-Screenshot-2B2024-03-16-2Bat-2B09_34_37.png)
 
-With a Recruitee automation in HireData, you can automate tasks such as sending Candidate NPS surveys. This improves candidate experiences and optimizes your recruitment workflows. Follow the steps in this tutorial to set up and activate your automation, saving time and resources.
+From then on, every candidate whose application is rejected in Recruitee gets the feedback email one day later.
 
----
+## Related
 
-## Video guide
-
-<iframe src="https://www.loom.com/embed/522b7b06ee2f4f05b1bc51ecf04d9b32" title="Loom video" allowFullScreen className="w-full aspect-video rounded-xl"></iframe>
+- [Tellent Recruitee integration overview](/apps/recruitee/overview)
+- [Connect your ATS or HR tool](/apps/connect-an-ats-or-hr-tool)

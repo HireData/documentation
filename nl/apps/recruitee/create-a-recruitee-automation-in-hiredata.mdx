@@ -1,109 +1,80 @@
 ---
-title: "Een Recruitee-automatisering maken in HireData"
+title: "Een Tellent Recruitee-automatisering maken in HireData"
 sidebarTitle: "Automatisering maken"
-description: "Stapsgewijze gids voor het maken van Recruitee-automatiseringen in HireData zodat je recruitmentworkflows stroomlijnt en tijd bespaart op handwerk."
+description: "Bouw een Tellent Recruitee-automatisering in HireData: kies wat hem start, voeg een filter en vertraging toe en mail kandidaten automatisch."
+keywords:
+  - "recruitee"
+  - "tellent recruitee"
+  - "automatisering"
+  - "afwijzing"
+  - "candidate nps"
 ---
 
-_Welkom bij onze tutorial over het opzetten van een Recruitee-automatisering binnen HireData. Met deze integratie kun je taken automatiseren zoals het versturen van Candidate NPS-enquêtes, waardoor je de kandidaatervaring verbetert en je recruitmentprocessen stroomlijnt. Volg mee terwijl we elke stap demonstreren om een automatisering efficiënt op te zetten._
+Deze handleiding bouwt een voorbeeldautomatisering: wordt een sollicitatie afgewezen in Recruitee, dan wacht HireData een dag en mailt de kandidaat een feedbackenquête.
 
-## Stap 1: Zet de automatisering op
+## Stap 1: Maak de automatisering
 
-Nadat je de [verbinding met Recruitee hebt opgezet](/nl/apps/recruitee/connect-with-recruitee), kun je je eerste automatisering maken. Log in op HireData, ga naar de pagina **Automations** en klik op **New Automation**.
+Heb je [Tellent Recruitee gekoppeld](/nl/apps/recruitee/connect-with-recruitee), ga dan naar de pagina **Automations** en klik op **New Automation**.
 
 ![](/images/intercom/67368294-Screenshot-2025-10-01-at-10_06_02.png)
 
-### 1.1 Selecteer Blank Automation of een van de beschikbare templates
+Kies **Blank Automation** om elke stap zelf te bouwen, of kies een template en HireData maakt de automatisering voor je.
 
-Als je volledige controle wilt en de vrijheid om elke stap van je workflow precies naar behoefte in te richten, dan is **Blank Automation** de juiste keuze. Hiermee kun je een volledig aangepast proces vanaf nul opbouwen.
+## Stap 2: Kies wat de automatisering start
 
-Aan de andere kant, als je liever een snelle, kant-en-klare oplossing hebt, selecteer dan een van de templates en HireData maakt de automatisering voor je aan.
+Selecteer **Tellent Recruitee**, dan de collectie, dan de gebeurtenis. Kies voor dit voorbeeld **Application** en **Rejection Created**.
 
-## Stap 2: Definieer de trigger
-
-De tweede stap is het definiëren van de trigger. Een trigger zorgt ervoor dat HireData "luistert" naar specifieke gebeurtenissen binnen Recruitee. Om dit in te stellen, selecteer je eerst de app, dan het object en ten slotte de trigger die de automatisering moet starten. Je kunt in deze fase ook filters toepassen om te bepalen wanneer de automatisering draait. Je kunt bijvoorbeeld alleen sollicitaties targeten die aan bepaalde criteria voldoen.
-
-_Voorbeeldtrigger: Application: Created or Updated_
-
-![](/images/intercom/66856079-image.png)
-
-Selecteer de timing voor wanneer de automatisering moet draaien, bijv. alleen wanneer een item is aangemaakt, bijgewerkt of beide.
+Sollicitaties hebben meer gebeurtenissen: **Created**, **Updated**, **Deleted**, **Stage Moved** en **Hired**. Je kunt een automatisering ook starten op een datum, volgens een schema of handmatig.
 
 ## Stap 3: Voeg een filter toe
 
-Zodra je de trigger hebt ingesteld, voeg je filters toe zodat de automatisering alleen onder specifieke voorwaarden draait.
-
-Je kunt filters direct aan de trigger toevoegen, zodat de automatisering alleen draait wanneer aan specifieke voorwaarden wordt voldaan. Je kunt ze ook maken als een apart building block, wat vooral handig is wanneer je meerdere filtersets nodig hebt voor complexere workflows. Volg deze stappen:
-
-_Voorbeeldfilter: If Outcome equals Declined_
-
-![](/images/intercom/65649117-image.png)
-
-_Filters zorgen dat de automatisering alleen draait voor kandidaten die je wilt bereiken (bijv. afgewezen kandidaten)._
+Met filters komen alleen de sollicitaties die je wilt in de automatisering. Voeg ze toe aan de trigger, of als aparte stap als je meerdere filtersets nodig hebt.
 
 ## Stap 4: Voeg een vertraging toe
 
-In sommige gevallen wil je een vertraging inbouwen voordat de automatisering wordt uitgevoerd. Een vertraging is wanneer de automatisering een bepaalde tijd wacht voordat de volgende actie wordt uitgevoerd. Zo voeg je hem toe:
-
-_Voorbeeldvertraging: 1 dag (bijvoorbeeld om een kandidaat te informeren over het krijgen van de baan voordat je een post-placement enquête verstuurt)_
+Met een vertraging wacht de automatisering voor de volgende stap. Wacht bijvoorbeeld een dag voordat je om feedback vraagt.
 
 ![](/images/intercom/65649205-Screenshot-2B2024-03-16-2Bat-2B09_37_52.png)
 
-## Stap 5: Stel de 'Send Email'-taak in
+## Stap 5: Verstuur de e-mail
 
-Laten we nu de taak configureren om de Candidate NPS-enquête te versturen. Volg deze stappen:
-
-### 5.1 Voeg een blok toe via de **+** en klik dan op **Message**
+### 5.1 Voeg een stap toe met **\+** en klik op **Message**
 
 ![](/images/intercom/65649314-image.png)
 
-### 5.2 Selecteer het type bericht dat je wilt versturen
+### 5.2 Kies het type bericht
 
 ![](/images/intercom/65649315-Schermafbeelding-2B2025-09-16-2B142526.png)
 
-### 5.3 Selecteer de template die je wilt gebruiken
+### 5.3 Kies de template
 
 ![](/images/intercom/65649319-Screenshot-2B2024-03-16-2Bat-2B09_33_41.png)
 
-### 5.4 Selecteer de branding van je e-mail
+### 5.4 Kies de branding van je e-mail
 
 ![](/images/intercom/66856626-image.png)
 
-### 5.5 Kies de ontvanger van het bericht
+### 5.5 Kies de ontvanger
 
 ![](/images/intercom/65649317-image.png)
 
-### 5.6 Specificeer de afzender van de enquête
+### 5.6 Kies de afzender
 
 ![](/images/intercom/65649316-image.png)
 
-### 5.7 Controleer dat alle instellingen kloppen en sla je taak op
+### 5.7 Controleer de instellingen en sla de stap op
 
 ![](/images/intercom/65649318-image.png)
 
-### 5.8 Controleer de automatisering
+## Stap 6: Test en activeer
 
-Nadat je je eerste automatisering hebt opgezet, controleer je deze om zeker te weten dat alles correct is ingesteld en soepel draait.
-
-**Zo werkt de voorbeeld-automatisering in deze gids:**
-
-Wanneer een sollicitatie wordt bijgewerkt naar **Declined**, ontvangt HireData een event van Recruitee. Vervolgens wacht de automatisering één dag terwijl weekenden worden overgeslagen om vertraging te voorkomen (optioneel). Na deze korte pauze ontvangen de kandidaten die aan de criteria voldoen een gepersonaliseerde e-mail. In de e-mail worden ze bij naam aangesproken en de e-mail bevat een feedbackformulier.
-
-Deze aanpak maakt het afwijsproces attenter en professioneler, terwijl je tegelijkertijd waardevolle feedback van kandidaten kunt verzamelen om de wervingservaring te verbeteren.
-
-![](/images/intercom/66856806-image.png)
-
-## Stap 6: Activeer je automatisering
-
-Nadat je de setup hebt voltooid, is het tijd om je automatisering te activeren. Met deze stap is je Recruitee-automatisering klaar voor gebruik en stroomlijnt hij moeiteloos je recruitmentprocessen.
-
-_Klik op de knop **Activate** om je automatisering aan te zetten_
+[Test de automatisering](/nl/automations/how-to-test-an-automation) eerst. Klik daarna op **Activate** om hem aan te zetten.
 
 ![](/images/intercom/65649380-Screenshot-2B2024-03-16-2Bat-2B09_34_37.png)
 
-Met een Recruitee-automatisering in HireData kun je taken automatiseren zoals het versturen van Candidate NPS-enquêtes. Dit verbetert de kandidaatervaring en optimaliseert je recruitmentworkflows. Volg de stappen in deze tutorial om je automatisering op te zetten en te activeren, zodat je tijd en middelen bespaart.
+Vanaf dan krijgt elke kandidaat van wie de sollicitatie in Recruitee wordt afgewezen een dag later de feedbackmail.
 
----
+## Gerelateerd
 
-## Video-uitleg
-
-<iframe src="https://www.loom.com/embed/522b7b06ee2f4f05b1bc51ecf04d9b32" title="Loom video" allowFullScreen className="w-full aspect-video rounded-xl"></iframe>
+- [Overzicht Tellent Recruitee-integratie](/nl/apps/recruitee/overview)
+- [Je ATS of HR-tool koppelen](/nl/apps/connect-an-ats-or-hr-tool)

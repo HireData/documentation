@@ -14,13 +14,20 @@ Wenn HireData einen Run abbricht, hält der Schritt, der ihn gestoppt hat, eine 
 3. Lesen Sie die Meldung in **Overview**.
 4. Öffnen Sie **Fields**, um die vom Schritt verwendeten Werte zu prüfen.
 
+## Stopps, die keine Abbrüche sind
+
+Seit dem 5. Dezember 2026 enden manche Stopps mit einem eigenen Zustand statt mit **Cancelled**:
+
+- **Filtered out**: Die Bedingungen eines Filters wurden nicht erfüllt. Der **State** des Runs in der Runs-Liste zeigt **Filtered out**. Siehe [Filter](/de/reference/automations/steps/filter).
+- **Not delivered**: Die E-Mail ist gebounct oder wurde blockiert, oder WhatsApp konnte die Nachricht nicht zustellen.
+- **No response**: Der Kandidat hat nicht geantwortet.
+- **Failed**: ein Einrichtungsfehler, ein KI-Fehler oder ein fehlgeschlagener Lookup, etwa `Data lookup failed.` bei einem Loop. Beheben Sie die Einstellung, die die Meldung nennt, und starten Sie dann ein neues Event.
+
 ## Abbruchmeldungen
 
 | Meldung | Was sie bedeutet | Was Sie prüfen |
 | --- | --- | --- |
-| `Filter not passed.` | Eine Filter-Bedingung wurde als falsch ausgewertet. | Die Filter-Bedingungen und die Event-Felder. |
 | `No valid paths found.` | Jeder Zweig eines Split ist an seinem Filter gescheitert. | Die Filter in jedem Split-Zweig. |
-| `Data lookup failed.` | Ein Loop konnte die benötigten Datensätze nicht abrufen. | Die verbundene App, das ausgewählte Object und den Loop-Filter. |
 | `Invalid recipient email.` | Der Send-Email-Empfänger ist keine gültige E-Mail-Adresse. | Das Empfängerfeld oder den festen Empfänger. |
 | `Email invalid.` | HireData hat für den Empfänger ein Ergebnis „ungültige Adresse" vorliegen. | Die Empfängeradresse. Verwenden Sie eine gültige Adresse, bevor Sie es erneut versuchen. |
 | `Email blocked.` | Der Empfänger steht auf der E-Mail-Blockliste des Workspace. | Die Workspace-Blockliste und die Empfängeradresse. |
