@@ -2,7 +2,28 @@
 title: "HTTP Request-taak"
 sidebarTitle: "HTTP Request"
 description: "Verstuur een HTTP-request vanuit een automatisering. Importeer een OpenAPI-spec of cURL-commando, authenticeer, beschrijf de response en test."
-keywords: ["http request", "externe api aanroepen", "api-request vanuit automatisering", "uitgaande api-call", "webhook posten", "openapi importeren", "swagger", "postman collection", "curl", "api key header", "bearer token", "oauth2 client credentials", "path-parameters", "response schema", "een request testen", "timeout", "retries", "automatisering doorlaten bij failure", "request geblokkeerd privéadres", "api koppeling automatisering", "call an external api"]
+keywords:
+  - "http request"
+  - "externe api aanroepen"
+  - "api-request vanuit automatisering"
+  - "uitgaande api-call"
+  - "webhook posten"
+  - "openapi importeren"
+  - "swagger"
+  - "postman collection"
+  - "curl"
+  - "api key header"
+  - "bearer token"
+  - "oauth2 client credentials"
+  - "path-parameters"
+  - "response schema"
+  - "een request testen"
+  - "timeout"
+  - "retries"
+  - "automatisering doorlaten bij failure"
+  - "request geblokkeerd privéadres"
+  - "api koppeling automatisering"
+  - "call an external api"
 ---
 
 _Roep een externe API rechtstreeks vanuit een automatisering aan: importeer een specificatie of bouw het request handmatig op, authenticeer het, beschrijf wat er terugkomt en gebruik die waarden in latere taken._
@@ -105,7 +126,7 @@ Dit hangt af van het document, niet van hoe je het hebt aangeleverd. Dezelfde li
 
 ## Het request handmatig opbouwen
 
-Een import heeft een document nodig om te lezen. Wanneer je alleen een endpoint en de documentatie van de vendor hebt, vul je het request zelf in. Dit zijn dezelfde tabbladen waar een import in schrijft, dus dit is ook hoe je een geïmporteerd request aanpast. Credentials komen in beide gevallen als laatste, onder [Authenticatie](#authenticatie) — met één uitzondering. Het importeren van een *specificatie* stelt het authenticatietype in en laat het secret leeg, omdat een security scheme beschrijft hoe een endpoint authenticeert zonder iemands key te bevatten. Een *cURL-commando* is anders: dat bevat echte credentials, en die worden mee geïmporteerd.
+Een import heeft een document nodig om te lezen. Wanneer je alleen een endpoint en de documentatie van de vendor hebt, vul je het request zelf in. Dit zijn dezelfde tabbladen waar een import in schrijft, dus dit is ook hoe je een geïmporteerd request aanpast. Credentials komen in beide gevallen als laatste, onder [Authenticatie](#authenticatie) — met één uitzondering. Het importeren van een _specificatie_ stelt het authenticatietype in en laat het secret leeg, omdat een security scheme beschrijft hoe een endpoint authenticeert zonder iemands key te bevatten. Een _cURL-commando_ is anders: dat bevat echte credentials, en die worden mee geïmporteerd.
 
 ### Query- en path-parameters {#query--en-path-parameters}
 
@@ -206,19 +227,21 @@ Het token wordt één keer opgehaald en bewaard. HireData hergebruikt het zolang
 
 **Scopes** zijn "Separated by spaces". **Send credentials as** kiest hoe de client ID en het secret het token-endpoint bereiken: in de `Request body`, wat de default is, of als een `Basic auth header`. De documentatie van het token-endpoint zegt welke het verwacht.
 
-<Warning>
-  Elk authenticatietype toont dezelfde regel, en het is de moeite waard die te lezen voordat je het secret van een klant plakt: "Credentials are stored in this step's configuration and visible to anyone who can edit this automation."
+<Note>
+  HireData versleutelt de key, het token, het wachtwoord of het client secret wanneer je de taak opslaat, en toont het daarna nooit meer. Een opgeslagen secret laat het veld leeg, met de placeholder "Saved. Enter a new value to replace it."
 
-  Iedereen die de automatisering kan bewerken, kan de key of het token lezen dat je invoert. Als je dit namens iemand anders instelt, gebruik dan een credential die je mag hebben, met niet meer scope dan dit request nodig heeft.
-</Warning>
+  - **Secret behouden:** laat het veld leeg. Tests en runs blijven de opgeslagen waarde gebruiken.
+  - **Vervangen:** typ de nieuwe waarde en sla de taak op.
+  - **Kan HireData een opgeslagen secret niet lezen**, dan wordt het request niet verstuurd en mislukt de stap met "A stored secret of the configured authentication could not be decrypted. Enter the secret again." Typ het secret opnieuw en sla op.
 
-![Het Auth-tabblad ingesteld op OAuth2, met lege velden en de melding over de zichtbaarheid van credentials eronder](/images/http-request/auth-oauth2.png)
+  Zet een key of token in het tabblad **Auth** en niet in een header: alleen het tabblad **Auth** versleutelt het.
+</Note>
 
 ## De response beschrijven
 
 De sectie **Response** staat onder de tabbladen, altijd zichtbaar, omdat de rest van de automatisering ervan afhangt: "Describe the expected response body to use its values as fields in later steps."
 
-Drie velden krijg je hoe dan ook, of je iets beschrijft of niet — de statuscode, de response body en of de call is geslaagd. Wat het beschrijven van de response toevoegt zijn de waarden *binnen* de body, elk als een eigen veld. Totdat een waarde hier is beschreven, kan geen enkele latere taak die waarde er zelf uit halen.
+Drie velden krijg je hoe dan ook, of je iets beschrijft of niet — de statuscode, de response body en of de call is geslaagd. Wat het beschrijven van de response toevoegt zijn de waarden _binnen_ de body, elk als een eigen veld. Totdat een waarde hier is beschreven, kan geen enkele latere taak die waarde er zelf uit halen.
 
 Er zijn twee trees, en je beschrijft ze afzonderlijk:
 
@@ -276,6 +299,8 @@ De description is dus niet cosmetisch. Het is de eerste helft van elke veldnaam 
   Dit is geen dry run. Een `POST` die je test is een `POST` die het endpoint ontvangt, en een `DELETE` verwijdert. Richt de test op een sandbox-endpoint, of op waarden waarvan de eigenaar van het endpoint het prima vindt dat je ze schrijft, voordat je op **Send** klikt.
 </Warning>
 
+Test je de hele automatisering in de [nieuwe automation builder](/nl/automations/engine-1-3), dan verstuurt de HTTP Request-stap het request niet. De stap legt vast welk request hij zou versturen, dus een testrun kan niets naar het endpoint schrijven. Automatiseringen die vóór de nieuwe builder zijn gebouwd, versturen het request in een testrun wel. De knop **Test** in de taak verstuurt het altijd.
+
 Het dialoogvenster opent met de method en de opgeloste URL, zodat je kunt lezen wat er zo wordt aangeroepen, met **Send** om het af te vuren.
 
 ### De waarden invullen
@@ -303,7 +328,7 @@ Het **Request**-paneel toont de uitgaande call, met een formaatselector voor cUR
 -H 'Authorization: Bearer ***'
 ```
 
-Dezelfde maskering geldt voor het request dat bij een run wordt vastgelegd, dus een key of token belandt ook niet in de activiteit van de run. Wat niet wordt gemaskeerd is de configuratie van de taak zelf: iedereen die de taak kan openen kan nog steeds de credential lezen die je daar hebt ingevoerd — zie [Authenticatie](#authenticatie).
+Dezelfde maskering geldt voor het request dat bij een run wordt vastgelegd, dus een key of token belandt ook niet in de activiteit van de run. Ook de taak zelf toont het secret niet: zie [Authenticatie](#authenticatie).
 
 ### Het resultaat lezen
 

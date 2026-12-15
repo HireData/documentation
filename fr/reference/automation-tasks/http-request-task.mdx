@@ -2,7 +2,28 @@
 title: "Tâche HTTP Request"
 sidebarTitle: "HTTP Request"
 description: "Envoyez une requête HTTP depuis une automatisation HireData : import OpenAPI ou cURL, authentification, description de la réponse, tests et gestion d'échecs."
-keywords: ["requête http", "appeler une api externe", "requête api depuis une automatisation", "appel api sortant", "post webhook", "importer openapi", "swagger", "collection postman", "curl", "clé api en-tête", "bearer token", "oauth2 client credentials", "paramètres de chemin", "schéma de réponse", "tester une requête", "timeout", "retries", "continuer l'automatisation en cas d'échec", "requête bloquée adresse privée", "connecter une api externe", "intégration api automatisation"]
+keywords:
+  - "requête http"
+  - "appeler une api externe"
+  - "requête api depuis une automatisation"
+  - "appel api sortant"
+  - "post webhook"
+  - "importer openapi"
+  - "swagger"
+  - "collection postman"
+  - "curl"
+  - "clé api en-tête"
+  - "bearer token"
+  - "oauth2 client credentials"
+  - "paramètres de chemin"
+  - "schéma de réponse"
+  - "tester une requête"
+  - "timeout"
+  - "retries"
+  - "continuer l'automatisation en cas d'échec"
+  - "requête bloquée adresse privée"
+  - "connecter une api externe"
+  - "intégration api automatisation"
 ---
 
 _Appelez une API externe directement depuis une automatisation : importez une spécification ou construisez la requête à la main, authentifiez-la, décrivez ce qui revient et utilisez ces valeurs dans les tâches suivantes._
@@ -105,7 +126,7 @@ Cela dépend du document, pas de la façon dont vous l'avez fourni. La même lis
 
 ## Construire la requête à la main
 
-Un import a besoin d'un document à lire. Quand vous n'avez qu'un endpoint et la documentation du fournisseur, remplissez la requête vous-même. Ce sont les mêmes onglets que ceux qu'un import renseigne, c'est donc aussi ainsi que vous ajustez une requête importée. Les identifiants viennent en dernier dans les deux cas, sous [Authentification](#authentification) — à une exception près. L'import d'une *spécification* définit le type d'authentification et laisse le secret vide, car un schéma de sécurité décrit comment un endpoint s'authentifie sans porter la clé de qui que ce soit. Une *commande cURL*, c'est différent : elle contient de vrais identifiants, et ils sont importés avec elle.
+Un import a besoin d'un document à lire. Quand vous n'avez qu'un endpoint et la documentation du fournisseur, remplissez la requête vous-même. Ce sont les mêmes onglets que ceux qu'un import renseigne, c'est donc aussi ainsi que vous ajustez une requête importée. Les identifiants viennent en dernier dans les deux cas, sous [Authentification](#authentification) — à une exception près. L'import d'une _spécification_ définit le type d'authentification et laisse le secret vide, car un schéma de sécurité décrit comment un endpoint s'authentifie sans porter la clé de qui que ce soit. Une _commande cURL_, c'est différent : elle contient de vrais identifiants, et ils sont importés avec elle.
 
 ### Paramètres de requête et de chemin
 
@@ -206,19 +227,21 @@ Le token est récupéré une fois puis conservé. HireData le réutilise tant qu
 
 Les **Scopes** sont « Separated by spaces ». **Send credentials as** choisit comment le client ID et le secret atteignent l'endpoint de token : dans le `Request body`, la valeur par défaut, ou dans un `Basic auth header`. La documentation de l'endpoint de token indique ce qu'il attend.
 
-<Warning>
-  Chaque type d'authentification affiche la même phrase, et elle mérite d'être lue avant de coller le secret d'un client : « Credentials are stored in this step's configuration and visible to anyone who can edit this automation. »
+<Note>
+  HireData chiffre la clé, le token, le mot de passe ou le client secret lorsque vous enregistrez la tâche, et ne l'affiche plus jamais. Un secret enregistré laisse son champ vide, avec le texte indicatif « Saved. Enter a new value to replace it. »
 
-  Toute personne pouvant modifier l'automatisation peut lire la clé ou le token que vous saisissez. Si vous configurez ceci pour le compte de quelqu'un d'autre, utilisez un identifiant que vous êtes autorisé à détenir, limité à ce dont cette requête a strictement besoin.
-</Warning>
+  - **Conserver le secret :** laissez le champ vide. Les tests et les exécutions continuent d'utiliser la valeur enregistrée.
+  - **Le remplacer :** saisissez la nouvelle valeur et enregistrez la tâche.
+  - **Si HireData ne peut pas lire un secret enregistré**, la requête n'est pas envoyée et l'étape échoue avec « A stored secret of the configured authentication could not be decrypted. Enter the secret again. » Saisissez à nouveau le secret et enregistrez.
 
-![L'onglet Auth réglé sur OAuth2, avec ses champs vides et l'avertissement de visibilité des identifiants en dessous](/images/http-request/auth-oauth2.png)
+  Placez une clé ou un token dans l'onglet **Auth** plutôt que dans un en-tête : seul l'onglet **Auth** le chiffre.
+</Note>
 
 ## Décrire la réponse
 
 La section **Response** se trouve sous les onglets, toujours visible, car c'est d'elle que dépend le reste de l'automatisation : « Describe the expected response body to use its values as fields in later steps. »
 
-Trois champs arrivent que vous décriviez quelque chose ou non — le code de statut, le corps de la réponse et la réussite ou non de l'appel. Ce que la description de la réponse ajoute, ce sont les valeurs *à l'intérieur* du corps, chacune comme un champ à part entière. Tant qu'une valeur n'est pas décrite ici, aucune tâche ultérieure ne peut l'extraire d'elle-même.
+Trois champs arrivent que vous décriviez quelque chose ou non — le code de statut, le corps de la réponse et la réussite ou non de l'appel. Ce que la description de la réponse ajoute, ce sont les valeurs _à l'intérieur_ du corps, chacune comme un champ à part entière. Tant qu'une valeur n'est pas décrite ici, aucune tâche ultérieure ne peut l'extraire d'elle-même.
 
 Il y a deux arborescences, et vous les décrivez séparément :
 
@@ -276,6 +299,8 @@ La description n'est donc pas cosmétique. C'est la première moitié du nom de 
   Ce n'est pas une simulation. Un `POST` que vous testez est un `POST` que l'endpoint reçoit, et un `DELETE` supprime. Visez un endpoint de test, ou des valeurs que le propriétaire de l'endpoint accepte de vous voir écrire, avant de cliquer sur **Send**.
 </Warning>
 
+Lorsque vous testez toute l'automatisation dans le [nouveau générateur d'automatisations](/fr/automations/engine-1-3), l'étape HTTP Request n'envoie pas la requête. Elle enregistre la requête qu'elle aurait envoyée : un test ne peut donc rien écrire sur l'endpoint. Les automatisations créées avant le nouveau générateur envoient toujours la requête lors d'un test. Le bouton **Test** de la tâche l'envoie toujours.
+
 La boîte de dialogue s'ouvre sur la méthode et l'URL résolue, pour que vous puissiez lire ce qu'elle s'apprête à appeler, avec **Send** pour lancer l'envoi.
 
 ### Remplir les valeurs
@@ -303,7 +328,7 @@ Le panneau **Request** affiche l'appel sortant, avec un sélecteur de format pou
 -H 'Authorization: Bearer ***'
 ```
 
-Le même masquage s'applique à la requête enregistrée sur une exécution : une clé ou un token ne se retrouve donc pas non plus dans l'activité de l'exécution. Ce qui n'est pas masqué, c'est la configuration de la tâche elle-même : toute personne pouvant ouvrir la tâche peut toujours lire l'identifiant que vous y avez saisi — voir [Authentification](#authentification).
+Le même masquage s'applique à la requête enregistrée sur une exécution : une clé ou un token ne se retrouve donc pas non plus dans l'activité de l'exécution. La tâche elle-même n'affiche pas non plus le secret : voir [Authentification](#authentification).
 
 ### Lire le résultat
 

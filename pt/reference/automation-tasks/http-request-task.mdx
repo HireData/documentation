@@ -2,7 +2,28 @@
 title: "Tarefa HTTP Request"
 sidebarTitle: "HTTP Request"
 description: "Envie um pedido HTTP numa automação: importe uma especificação OpenAPI ou um comando cURL, autentique, descreva a resposta, teste e trate falhas."
-keywords: ["pedido http", "chamar uma api externa", "pedido de api a partir de uma automação", "chamada de api de saída", "post webhook", "importar openapi", "swagger", "coleção postman", "curl", "api key no header", "bearer token", "oauth2 client credentials", "parâmetros de path", "schema de resposta", "testar um pedido", "timeout", "retries", "continuar automação em caso de falha", "pedido bloqueado endereço privado", "externe api aanroepen", "api koppeling automatisering"]
+keywords:
+  - "pedido http"
+  - "chamar uma api externa"
+  - "pedido de api a partir de uma automação"
+  - "chamada de api de saída"
+  - "post webhook"
+  - "importar openapi"
+  - "swagger"
+  - "coleção postman"
+  - "curl"
+  - "api key no header"
+  - "bearer token"
+  - "oauth2 client credentials"
+  - "parâmetros de path"
+  - "schema de resposta"
+  - "testar um pedido"
+  - "timeout"
+  - "retries"
+  - "continuar automação em caso de falha"
+  - "pedido bloqueado endereço privado"
+  - "externe api aanroepen"
+  - "api koppeling automatisering"
 ---
 
 _Chame uma API externa diretamente a partir de uma automação: importe uma especificação ou construa o pedido manualmente, autentique-o, descreva o que volta e utilize esses valores em tarefas posteriores._
@@ -105,7 +126,7 @@ Isto depende do documento, não de como o trouxe. A mesma lista de endpoints apa
 
 ## Construir o pedido manualmente
 
-Uma importação precisa de um documento para ler. Quando tudo o que tem é um endpoint e a documentação do fornecedor, preencha o pedido você mesmo. Estes são os mesmos separadores em que uma importação escreve, por isso é também assim que ajusta um pedido importado. As credenciais vêm no fim em qualquer dos casos, em [Autenticação](#autenticação) — com uma exceção. Importar uma *especificação* define o tipo de autenticação e deixa o segredo em branco, porque um security scheme descreve como um endpoint autentica sem transportar a chave de ninguém. Um *comando cURL* é diferente: contém credenciais reais, e elas são importadas com ele.
+Uma importação precisa de um documento para ler. Quando tudo o que tem é um endpoint e a documentação do fornecedor, preencha o pedido você mesmo. Estes são os mesmos separadores em que uma importação escreve, por isso é também assim que ajusta um pedido importado. As credenciais vêm no fim em qualquer dos casos, em [Autenticação](#autenticação) — com uma exceção. Importar uma _especificação_ define o tipo de autenticação e deixa o segredo em branco, porque um security scheme descreve como um endpoint autentica sem transportar a chave de ninguém. Um _comando cURL_ é diferente: contém credenciais reais, e elas são importadas com ele.
 
 ### Parâmetros de query e de path
 
@@ -206,19 +227,21 @@ O token é obtido uma vez e guardado. A HireData reutiliza-o enquanto ainda é v
 
 Os **Scopes** são "Separated by spaces". **Send credentials as** escolhe como o client ID e o secret chegam ao token endpoint: no `Request body`, que é a predefinição, ou como `Basic auth header`. A documentação do token endpoint diz qual deles espera.
 
-<Warning>
-  Todos os tipos de autenticação mostram a mesma linha, e vale a pena lê-la antes de colar o segredo de um cliente: "Credentials are stored in this step's configuration and visible to anyone who can edit this automation."
+<Note>
+  A HireData encripta a chave, o token, a palavra-passe ou o client secret quando guarda a tarefa, e nunca mais o mostra. Um segredo guardado deixa o campo vazio, com o texto de ajuda "Saved. Enter a new value to replace it."
 
-  Qualquer pessoa que possa editar a automação pode ler a chave ou o token que introduzir. Se está a configurar isto em nome de outra pessoa, use uma credencial que esteja autorizado a ter, limitada a não mais do que este pedido precisa.
-</Warning>
+  - **Manter o segredo:** deixe o campo vazio. Os testes e os runs continuam a usar o valor guardado.
+  - **Substituí-lo:** escreva o novo valor e guarde a tarefa.
+  - **Se a HireData não conseguir ler um segredo guardado**, o pedido não é enviado e o passo falha com "A stored secret of the configured authentication could not be decrypted. Enter the secret again." Escreva o segredo de novo e guarde.
 
-![O separador Auth definido como OAuth2, com os campos vazios e o aviso de visibilidade das credenciais por baixo](/images/http-request/auth-oauth2.png)
+  Coloque uma chave ou um token no separador **Auth** e não num header: só o separador **Auth** o encripta.
+</Note>
 
 ## Descrever a resposta
 
 A secção **Response** fica por baixo dos separadores, sempre visível, porque é dela que o resto da automação depende: "Describe the expected response body to use its values as fields in later steps."
 
-Três campos chegam quer descreva algo, quer não — o código de estado, o corpo da resposta e se a chamada teve sucesso. O que descrever a resposta acrescenta são os valores *dentro* do corpo, cada um como um campo próprio. Enquanto um valor não for descrito aqui, nenhuma tarefa posterior consegue escolher esse valor por si própria.
+Três campos chegam quer descreva algo, quer não — o código de estado, o corpo da resposta e se a chamada teve sucesso. O que descrever a resposta acrescenta são os valores _dentro_ do corpo, cada um como um campo próprio. Enquanto um valor não for descrito aqui, nenhuma tarefa posterior consegue escolher esse valor por si própria.
 
 Há duas árvores, e descreve-as separadamente:
 
@@ -276,6 +299,8 @@ A descrição não é cosmética, portanto. É a primeira metade do nome de cada
   Isto não é um ensaio. Um `POST` que testa é um `POST` que o endpoint recebe, e um `DELETE` apaga. Aponte o teste para um endpoint de sandbox, ou para valores que o dono do endpoint aceite que escreva, antes de clicar em **Send**.
 </Warning>
 
+Quando testa a automação inteira no [novo construtor de automações](/pt/automations/engine-1-3), o passo HTTP Request não envia o pedido. Regista o pedido que teria enviado, por isso um teste não consegue escrever no endpoint. As automações criadas antes do novo construtor continuam a enviar o pedido num teste. O botão **Test** na tarefa envia-o sempre.
+
 A caixa de diálogo abre com o método e o URL resolvido, para que possa ler o que está prestes a chamar, com **Send** para o disparar.
 
 ### Preencher os valores
@@ -303,7 +328,7 @@ O painel **Request** apresenta a chamada de saída, com um seletor de formato pa
 -H 'Authorization: Bearer ***'
 ```
 
-O mesmo mascaramento aplica-se ao pedido registado num run, para que uma chave ou um token também não fique guardado na atividade do run. O que não é mascarado é a própria configuração da tarefa: qualquer pessoa que possa abrir a tarefa continua a poder ler a credencial que lá introduziu — veja [Autenticação](#autenticação).
+O mesmo mascaramento aplica-se ao pedido registado num run, para que uma chave ou um token também não fique guardado na atividade do run. A própria tarefa também não mostra o segredo: veja [Autenticação](#autenticação).
 
 ### Ler o resultado
 
