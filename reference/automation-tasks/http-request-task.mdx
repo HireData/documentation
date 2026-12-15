@@ -2,7 +2,28 @@
 title: "HTTP Request task"
 sidebarTitle: "HTTP Request"
 description: "Send an HTTP request from a HireData automation. Import an OpenAPI spec or cURL command, authenticate, describe the response, test, and handle failures."
-keywords: ["http request", "call an external api", "api request from automation", "outbound api call", "post webhook", "import openapi", "swagger", "postman collection", "curl", "api key header", "bearer token", "oauth2 client credentials", "path parameters", "response schema", "test a request", "timeout", "retries", "continue automation on failure", "request blocked private address", "externe api aanroepen", "api koppeling automatisering"]
+keywords:
+  - "http request"
+  - "call an external api"
+  - "api request from automation"
+  - "outbound api call"
+  - "post webhook"
+  - "import openapi"
+  - "swagger"
+  - "postman collection"
+  - "curl"
+  - "api key header"
+  - "bearer token"
+  - "oauth2 client credentials"
+  - "path parameters"
+  - "response schema"
+  - "test a request"
+  - "timeout"
+  - "retries"
+  - "continue automation on failure"
+  - "request blocked private address"
+  - "externe api aanroepen"
+  - "api koppeling automatisering"
 ---
 
 _Call an external API straight from an automation: import a specification or build the request by hand, authenticate it, describe what comes back, and use those values in later tasks._
@@ -105,7 +126,7 @@ This depends on the document, not on how you brought it in. The same list of end
 
 ## Build the request by hand
 
-An import needs a document to read. When all you have is an endpoint and the vendor's documentation, fill the request in yourself. These are the same tabs an import writes into, so this is also how you adjust an imported request. Credentials come last either way, under [Authentication](#authentication), with one exception. Importing a *specification* sets the authentication type and leaves the secret blank, because a security scheme describes how an endpoint authenticates without carrying anyone's key. A *cURL command* is different: it holds real credentials, and they're imported with it.
+An import needs a document to read. When all you have is an endpoint and the vendor's documentation, fill the request in yourself. These are the same tabs an import writes into, so this is also how you adjust an imported request. Credentials come last either way, under [Authentication](#authentication), with one exception. Importing a _specification_ sets the authentication type and leaves the secret blank, because a security scheme describes how an endpoint authenticates without carrying anyone's key. A _cURL command_ is different: it holds real credentials, and they're imported with it.
 
 ### Query and path parameters
 
@@ -206,19 +227,21 @@ The token is fetched once and kept. HireData reuses it while it's still valid an
 
 **Scopes** are "Separated by spaces". **Send credentials as** chooses how the client ID and secret reach the token endpoint: in the `Request body`, which is the default, or as a `Basic auth header`. The token endpoint's documentation says which it expects.
 
-<Warning>
-  Every authentication type shows the same line, and it's worth reading before you paste in a customer's secret: "Credentials are stored in this step's configuration and visible to anyone who can edit this automation."
+<Note>
+  HireData encrypts the key, token, password or client secret when you save the task, and never shows it again. A saved secret leaves its field empty, with the placeholder "Saved. Enter a new value to replace it."
 
-  Anyone who can edit the automation can read the key or token you enter. If you're setting this up on someone else's behalf, use a credential you're allowed to hold, scoped to no more than this request needs.
-</Warning>
+  - **Keep the secret:** leave the field empty. Tests and runs keep using the saved value.
+  - **Replace it:** type the new value and save the task.
+  - **If HireData can't read a saved secret**, the request isn't sent and the step fails with "A stored secret of the configured authentication could not be decrypted. Enter the secret again." Type the secret again and save.
 
-![The Auth tab set to OAuth2, with its fields empty and the credential visibility notice beneath them](/images/http-request/auth-oauth2.png)
+  Put a key or token in the **Auth** tab rather than in a header: only the **Auth** tab encrypts it.
+</Note>
 
 ## Describe the response
 
 The **Response** section sits beneath the tabs, always visible, because it's what the rest of the automation depends on: "Describe the expected response body to use its values as fields in later steps."
 
-Three fields arrive whether you describe anything or not: the status code, the response body, and whether the call succeeded. What describing the response adds is the values *inside* the body, each as a field of its own. Until a value is described here, no later task can pick that value out on its own.
+Three fields arrive whether you describe anything or not: the status code, the response body, and whether the call succeeded. What describing the response adds is the values _inside_ the body, each as a field of its own. Until a value is described here, no later task can pick that value out on its own.
 
 There are two trees, and you describe them separately:
 
@@ -276,6 +299,8 @@ The description isn't cosmetic, then. It's the first half of every field name th
   This is not a dry run. A `POST` you test is a `POST` the endpoint receives, and a `DELETE` deletes. Aim the test at a sandbox endpoint, or at values the endpoint's owner is happy for you to write, before you click **Send**.
 </Warning>
 
+When you test the whole automation in the [new automation builder](/automations/engine-1-3), the HTTP Request step doesn't send the request. It records the request it would have sent, so a test run can't write to the endpoint. Automations built before the new builder still send the request in a test run. The **Test** button in the task always sends it.
+
 The dialog opens on the method and the resolved URL, so you can read what it's about to call, with **Send** to fire it.
 
 ### Fill in the values
@@ -303,7 +328,7 @@ The **Request** panel renders the outgoing call, with a format selector for cURL
 -H 'Authorization: Bearer ***'
 ```
 
-The same masking applies to the request recorded against a run, so a key or token doesn't end up sitting in the run's activity either. What isn't masked is the task's own configuration: anyone who can open the task can still read the credential you entered there. See [Authentication](#authentication).
+The same masking applies to the request recorded against a run, so a key or token doesn't end up sitting in the run's activity either. The task itself doesn't show the secret either: see [Authentication](#authentication).
 
 ### Read the result
 
