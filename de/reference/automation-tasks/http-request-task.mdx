@@ -2,7 +2,28 @@
 title: "HTTP-Request-Aufgabe"
 sidebarTitle: "HTTP Request"
 description: "HTTP-Requests aus Automatisierungen senden: OpenAPI-Spezifikation oder cURL importieren, authentifizieren, Response beschreiben, testen, Fehler behandeln."
-keywords: ["http request", "externe API aufrufen", "API-Request aus Automatisierung", "ausgehender API-Aufruf", "post webhook", "OpenAPI importieren", "swagger", "Postman Collection", "curl", "API-Key-Header", "Bearer-Token", "OAuth2 Client Credentials", "Pfadparameter", "Response-Schema", "Request testen", "Timeout", "Retries", "Automatisierung bei Fehler fortsetzen", "Request blockiert private Adresse", "API-Anbindung Automatisierung", "Daten aus HireData senden"]
+keywords:
+  - "http request"
+  - "externe API aufrufen"
+  - "API-Request aus Automatisierung"
+  - "ausgehender API-Aufruf"
+  - "post webhook"
+  - "OpenAPI importieren"
+  - "swagger"
+  - "Postman Collection"
+  - "curl"
+  - "API-Key-Header"
+  - "Bearer-Token"
+  - "OAuth2 Client Credentials"
+  - "Pfadparameter"
+  - "Response-Schema"
+  - "Request testen"
+  - "Timeout"
+  - "Retries"
+  - "Automatisierung bei Fehler fortsetzen"
+  - "Request blockiert private Adresse"
+  - "API-Anbindung Automatisierung"
+  - "Daten aus HireData senden"
 ---
 
 _Rufen Sie eine externe API direkt aus einer Automatisierung auf: Importieren Sie eine Spezifikation oder bauen Sie den Request von Hand, authentifizieren Sie ihn, beschreiben Sie, was zurückkommt, und verwenden Sie diese Werte in späteren Aufgaben._
@@ -105,7 +126,7 @@ Das hängt vom Dokument ab, nicht davon, wie Sie es eingebracht haben. Dieselbe 
 
 ## Den Request von Hand erstellen
 
-Ein Import braucht ein Dokument zum Lesen. Wenn Sie nur einen Endpunkt und die Dokumentation des Anbieters haben, füllen Sie den Request selbst aus. Es sind dieselben Tabs, in die ein Import schreibt – so passen Sie also auch einen importierten Request an. Zugangsdaten kommen in beiden Fällen zuletzt, unter [Authentifizierung](#authentifizierung) – mit einer Ausnahme. Der Import einer *Spezifikation* setzt den Authentifizierungstyp und lässt das Secret leer, weil ein Security-Schema beschreibt, wie ein Endpunkt authentifiziert, ohne den Key von irgendjemandem zu enthalten. Ein *cURL-Befehl* ist anders: Er enthält echte Zugangsdaten, und sie werden mit importiert.
+Ein Import braucht ein Dokument zum Lesen. Wenn Sie nur einen Endpunkt und die Dokumentation des Anbieters haben, füllen Sie den Request selbst aus. Es sind dieselben Tabs, in die ein Import schreibt – so passen Sie also auch einen importierten Request an. Zugangsdaten kommen in beiden Fällen zuletzt, unter [Authentifizierung](#authentifizierung) – mit einer Ausnahme. Der Import einer _Spezifikation_ setzt den Authentifizierungstyp und lässt das Secret leer, weil ein Security-Schema beschreibt, wie ein Endpunkt authentifiziert, ohne den Key von irgendjemandem zu enthalten. Ein _cURL-Befehl_ ist anders: Er enthält echte Zugangsdaten, und sie werden mit importiert.
 
 ### Query- und Pfadparameter {#query--und-pfadparameter}
 
@@ -206,19 +227,21 @@ Der Token wird einmal abgerufen und behalten. HireData verwendet ihn weiter, sol
 
 **Scopes** sind „Separated by spaces". **Send credentials as** wählt, wie Client-ID und Secret den Token-Endpunkt erreichen: im `Request body`, das ist der Standard, oder als `Basic auth header`. Die Dokumentation des Token-Endpunkts sagt, was er erwartet.
 
-<Warning>
-  Jeder Authentifizierungstyp zeigt dieselbe Zeile, und sie ist lesenswert, bevor Sie das Secret eines Kunden einfügen: „Credentials are stored in this step's configuration and visible to anyone who can edit this automation."
+<Note>
+  HireData verschlüsselt den Key, das Token, das Passwort oder das Client Secret, wenn Sie die Aufgabe speichern, und zeigt es danach nie wieder an. Ein gespeichertes Secret lässt das Feld leer, mit dem Platzhalter „Saved. Enter a new value to replace it."
 
-  Jede Person, die die Automatisierung bearbeiten kann, kann den Key oder Token lesen, den Sie eingeben. Wenn Sie dies im Auftrag von jemand anderem einrichten, verwenden Sie ein Zugangsdatum, das Sie besitzen dürfen, und beschränken Sie es auf nicht mehr, als dieser Request braucht.
-</Warning>
+  - **Secret behalten:** Lassen Sie das Feld leer. Tests und Runs verwenden weiter den gespeicherten Wert.
+  - **Ersetzen:** Geben Sie den neuen Wert ein und speichern Sie die Aufgabe.
+  - **Kann HireData ein gespeichertes Secret nicht lesen**, wird der Request nicht gesendet und der Schritt schlägt fehl mit „A stored secret of the configured authentication could not be decrypted. Enter the secret again." Geben Sie das Secret erneut ein und speichern Sie.
 
-![Der Auth-Tab eingestellt auf OAuth2, mit leeren Feldern und dem Hinweis zur Sichtbarkeit der Zugangsdaten darunter](/images/http-request/auth-oauth2.png)
+  Tragen Sie einen Key oder Token im Tab **Auth** ein, nicht in einem Header: Nur der Tab **Auth** verschlüsselt ihn.
+</Note>
 
 ## Die Response beschreiben
 
 Der Bereich **Response** sitzt unterhalb der Tabs, immer sichtbar, denn von ihm hängt der Rest der Automatisierung ab: „Describe the expected response body to use its values as fields in later steps."
 
-Drei Felder kommen an, ob Sie etwas beschreiben oder nicht – der Statuscode, der Response-Body und ob der Aufruf erfolgreich war. Was das Beschreiben der Response hinzufügt, sind die Werte *innerhalb* des Bodys, jeder als eigenes Feld. Solange ein Wert hier nicht beschrieben ist, kann keine spätere Aufgabe diesen Wert selbstständig herausgreifen.
+Drei Felder kommen an, ob Sie etwas beschreiben oder nicht – der Statuscode, der Response-Body und ob der Aufruf erfolgreich war. Was das Beschreiben der Response hinzufügt, sind die Werte _innerhalb_ des Bodys, jeder als eigenes Feld. Solange ein Wert hier nicht beschrieben ist, kann keine spätere Aufgabe diesen Wert selbstständig herausgreifen.
 
 Es gibt zwei Bäume, und Sie beschreiben sie getrennt:
 
@@ -276,6 +299,8 @@ Die Beschreibung ist also nicht kosmetisch. Sie ist die erste Hälfte jedes Feld
   Das ist kein Trockenlauf. Ein `POST`, den Sie testen, ist ein `POST`, den der Endpunkt empfängt, und ein `DELETE` löscht. Richten Sie den Test auf einen Sandbox-Endpunkt oder auf Werte, deren Schreiben der Betreiber des Endpunkts akzeptiert, bevor Sie auf **Send** klicken.
 </Warning>
 
+Wenn Sie die ganze Automatisierung im [neuen Automation Builder](/de/automations/engine-1-3) testen, sendet der HTTP-Request-Schritt den Request nicht. Er zeichnet auf, welchen Request er senden würde, sodass ein Testlauf nichts an den Endpunkt schreiben kann. Automatisierungen, die vor dem neuen Builder erstellt wurden, senden den Request in einem Testlauf weiterhin. Der Button **Test** in der Aufgabe sendet ihn immer.
+
 Der Dialog öffnet sich mit der Methode und der aufgelösten URL, sodass Sie lesen können, was gleich aufgerufen wird, mit **Send** zum Abschicken.
 
 ### Die Werte ausfüllen
@@ -303,7 +328,7 @@ Das **Request**-Panel stellt den ausgehenden Aufruf dar, mit einer Formatauswahl
 -H 'Authorization: Bearer ***'
 ```
 
-Dieselbe Maskierung gilt für den Request, der bei einem Run aufgezeichnet wird – ein Key oder Token landet also auch nicht in der Aktivität des Runs. Was nicht maskiert wird, ist die Konfiguration der Aufgabe selbst: Jede Person, die die Aufgabe öffnen kann, kann das dort eingetragene Zugangsdatum weiterhin lesen – siehe [Authentifizierung](#authentifizierung).
+Dieselbe Maskierung gilt für den Request, der bei einem Run aufgezeichnet wird – ein Key oder Token landet also auch nicht in der Aktivität des Runs. Auch die Aufgabe selbst zeigt das Secret nicht an: siehe [Authentifizierung](#authentifizierung).
 
 ### Das Ergebnis lesen
 
