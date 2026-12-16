@@ -9,13 +9,13 @@ Eén formulier past zelden bij elke vacature. Een klant staat erop een killervra
 
 Daar heb je geen formulier per vacature voor nodig. Bouw één formulier en zet zijn vragen per record aan of uit. Elke vacature serveert alleen de vragen die erbij horen, en het formulier zelf verandert nooit.
 
-## Voordat je begint
+## Voordat je begint {#before-you-start}
 
 Je kunt een formulier per record configureren zodra het formulier aan een object is gekoppeld en dat object als eerste in de lijst van het formulier staat. Koppel het op het **Objects**-paneel in de formulierbuilder, beschreven in [Objects](/nl/reference/forms/objects).
 
 Zet Vacancy als eerste en je configureert het formulier per vacature. Objecten daaronder, zoals Match of Candidate, geven je nog steeds hun variabelen en koppelen de response aan hun record. Voor die objecten kun je het formulier niet configureren.
 
-## De formulieren van een collectie vinden
+## De formulieren van een collectie vinden {#find-the-forms-for-a-collection}
 
 Open **Data** in het hoofdmenu en kies een collectie, bijvoorbeeld **Vacancy**. Een collectie bevat elk record van één objecttype dat een gekoppelde app naar HireData synchroniseert.
 
@@ -26,13 +26,15 @@ Elke collectie heeft een **Forms**-tabblad en een **Responses**-tabblad.
 - **Forms** toont elk gepubliceerd formulier dat aan dit objecttype is gekoppeld, met een chip per object dat het formulier gebruikt. Concepten en gearchiveerde of ingetrokken formulieren verschijnen niet.
 - **Responses** toont elke response die voor een record van dit type is verzameld.
 
-## Een formulier configureren voor één record
+## Een formulier configureren voor één record {#configure-a-form-for-one-record}
 
 Open het tabblad **Records**, klik op een record en open dan zijn tabblad **Forms**. Elk gepubliceerd formulier dat aan de collectie van dit record is gekoppeld, krijgt een eigen tabblad. Wil je een concept hier configureren, publiceer het dan eerst.
 
 ![Het Forms-tabblad van een vacaturerecord, met een tabblad per gekoppeld formulier en een tabel met vragen met de kolommen Available en Criteria, waarbij de eerste vraag twee variabelebadges draagt](/images/record-forms/02-record-forms-configuration.png)
 
 De kolom **Question** toont de vragen die voor dit record kunnen worden geconfigureerd. De kolom **Available** bepaalt of elke vraag wordt getoond. Zet een vraag op **Off** en deze vacature slaat hem over. Zet hem op **On** en hij komt terug.
+
+De kolom **Criteria** bepaalt hoe een vraag meetelt in de evaluatie voor dit record. Markeer hem als **Must-have** en een fout antwoord valt de kandidaat af voor deze vacature. Markeer hem als **Nice-to-have** en hij telt alleen mee voor de score. De criteriumregels zelf, zoals welk antwoord juist is, blijven in de formulierbouwer. Zie [Formulierevaluaties instellen](/nl/knowledge-base/cookbook/set-up-form-evaluations).
 
 HireData slaat elke wijziging op terwijl je die maakt. De lijst markeert elke vraag die niet langer het formulier volgt, zodat je kunt zien wat dit record heeft gewijzigd.
 
@@ -41,7 +43,7 @@ Twee dingen blijven zoals ze zijn:
 - Vragen waarbij **Always include** in de formulierbuilder aanstaat. Het formulier serveert ze wat het record ook zegt. Zie [Weergave en vereisten](/nl/reference/forms/overview#display-and-requirements).
 - Ending screens en redirects. Het zijn geen vragen, dus ze bereiken de lijst nooit.
 
-### Variabelen in de vragenlijst
+### Variabelen in de vragenlijst {#variables-in-the-question-list}
 
 Een vraag die een variabele gebruikt, toont die als een badge zoals **Vacancy: Job Title**. Beweeg over de badge om de waarde te zien die dit record levert en, bij een variabele met een fallback, wat de respondenten te lezen krijgen.
 
@@ -49,7 +51,7 @@ Een vraag die een variabele gebruikt, toont die als een badge zoals **Vacancy: J
 
 Wanneer het record geen waarde voor het veld heeft, toont de popover **No value provided** en laat het de fallback als resultaat zien. Zonder fallback gaat de vraag uit met een gat, dus gebruik dit tabblad om een vacature te controleren voordat je haar formulier verstuurt. Zie [Variabelen](/nl/variables/introduction).
 
-### Snelkoppelingen
+### Snelkoppelingen {#shortcuts}
 
 **Preview** opent het formulier zoals dit record het zou serveren, met de eigen waarden van het record ingevuld in de vragen. Het biedt dezelfde weergaven [Interactive, Conversational](/nl/reference/forms/testing/previews) en [Test & Evaluate](/nl/reference/forms/testing/test-and-evaluate) als de builder, plus een taalkiezer. Gebruik het om te controleren of een vraag nog goed leest zodra zijn variabelen zijn ingevuld.
 
@@ -59,7 +61,7 @@ Het menu naast **Preview** bevat drie acties:
 - **Enable all** wist de wijzigingen van dit record, zodat elke vraag weer het formulier volgt. Het verschijnt zodra minstens één vraag uit staat.
 - **Mandatory only** schakelt alles uit behalve de vragen die moeten blijven. In een formulier waarin niets op **Always include** staat, schakelt dat elke vraag uit.
 
-## De responses van een record lezen
+## De responses van een record lezen {#read-the-responses-for-a-record}
 
 Het tabblad **Responses** van een record toont wat er is teruggekomen, via welk kanaal het ook binnenkwam.
 
@@ -71,7 +73,7 @@ Open een response om de antwoorden te lezen. De highlights erboven tonen het kan
 
 De twee knoppen boven de antwoorden wisselen tussen een compacte lijst en een ruimere weergave. **Previous** en **Next** bladeren door de responses zonder terug te gaan naar de lijst.
 
-## Waarom per record configureren
+## Waarom per record configureren {#why-configure-per-record}
 
 Een uitzendbureau draait één pre-screeningformulier over honderden vacatures. Per record configureren is wat dat werkbaar houdt.
 

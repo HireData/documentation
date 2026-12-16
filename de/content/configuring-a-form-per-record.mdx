@@ -9,13 +9,13 @@ Ein Formular passt selten zu jeder Vakanz. Ein Kunde besteht auf einer Killer-Fr
 
 Dafür brauchen Sie kein Formular pro Vakanz. Bauen Sie ein Formular und schalten Sie dessen Fragen dann pro Datensatz ein oder aus. Jede Vakanz stellt nur die Fragen, die zu ihr gehören, und das Formular selbst ändert sich nie.
 
-## Bevor Sie beginnen
+## Bevor Sie beginnen {#before-you-start}
 
 Sie können ein Formular pro Datensatz konfigurieren, sobald das Formular mit einem Objekt verknüpft ist und dieses Objekt an erster Stelle in der Liste des Formulars steht. Verknüpfen Sie es über das **Objects**-Panel im Formular-Builder, beschrieben in [Objekte](/de/reference/forms/objects).
 
 Setzen Sie Vacancy an die erste Stelle, und Sie konfigurieren das Formular pro Vakanz. Objekte darunter, etwa Match oder Candidate, geben Ihnen weiterhin ihre Variablen und binden die Antwort an ihren Datensatz. Gegen sie können Sie das Formular nicht konfigurieren.
 
-## Die Formulare einer Collection finden
+## Die Formulare einer Collection finden {#find-the-forms-for-a-collection}
 
 Öffnen Sie **Data** im Hauptmenü und wählen Sie eine Collection, zum Beispiel **Vacancy**. Eine Collection enthält jeden Datensatz eines Objekttyps, den eine verbundene App nach HireData synchronisiert.
 
@@ -26,13 +26,15 @@ Jede Collection hat einen **Forms**-Tab und einen **Responses**-Tab.
 - **Forms** listet jedes veröffentlichte Formular auf, das mit diesem Objekttyp verknüpft ist, mit einem Chip pro Objekt, das das Formular verwendet. Entwürfe sowie archivierte und zurückgezogene Formulare erscheinen nicht.
 - **Responses** listet jede Antwort auf, die zu einem Datensatz dieses Typs gesammelt wurde.
 
-## Ein Formular für einen Datensatz konfigurieren
+## Ein Formular für einen Datensatz konfigurieren {#configure-a-form-for-one-record}
 
 Öffnen Sie den Tab **Records**, klicken Sie auf einen Datensatz und öffnen Sie dann dessen **Forms**-Tab. Jedes veröffentlichte Formular, das mit der Collection dieses Datensatzes verknüpft ist, bekommt einen eigenen Tab. Um einen Entwurf hier zu konfigurieren, veröffentlichen Sie ihn zuerst.
 
 ![Der Forms-Tab eines Vakanz-Datensatzes, mit einem Tab pro verknüpftem Formular und einer Tabelle der Fragen mit den Spalten Available und Criteria, wobei die erste Frage zwei Variablen-Badges trägt](/images/record-forms/02-record-forms-configuration.png)
 
 Die Spalte **Question** listet die Fragen auf, die für diesen Datensatz konfiguriert werden können. Die Spalte **Available** entscheidet, ob die jeweilige Frage angezeigt wird. Setzen Sie eine Frage auf **Off**, und diese Vakanz überspringt sie. Setzen Sie sie auf **On**, und sie kommt zurück.
+
+Die Spalte **Criteria** entscheidet, wie eine Frage in die Bewertung für diesen Datensatz eingeht. Markieren Sie sie als **Must-have**, und eine falsche Antwort schließt den Kandidaten für diese Vakanz aus. Markieren Sie sie als **Nice-to-have**, und sie zählt nur zur Punktzahl. Die Kriterienregeln selbst, zum Beispiel welche Antwort richtig ist, bleiben im Formular-Builder. Siehe [Formularbewertungen einrichten](/de/knowledge-base/cookbook/set-up-form-evaluations).
 
 HireData speichert jede Änderung, sobald Sie sie vornehmen. Die Liste hebt jede Frage hervor, die nicht mehr dem Formular folgt, damit Sie erkennen, was dieser Datensatz geändert hat.
 
@@ -41,7 +43,7 @@ Zwei Dinge bleiben, wie sie sind:
 - Fragen, bei denen im Formular-Builder **Always include** eingeschaltet ist. Das Formular stellt sie, egal was der Datensatz sagt. Siehe [Anzeige und Anforderungen](/de/reference/forms/overview#display-and-requirements).
 - Ending Screens und Redirects. Sie sind keine Fragen, also erreichen sie die Liste nie.
 
-### Variablen in der Fragenliste
+### Variablen in der Fragenliste {#variables-in-the-question-list}
 
 Eine Frage, die eine Variable verwendet, zeigt sie als Badge wie **Vacancy: Job Title**. Fahren Sie mit der Maus über das Badge, um den Wert zu sehen, den dieser Datensatz liefert, und bei einer Variable mit Fallback, was die befragten Personen lesen werden.
 
@@ -49,7 +51,7 @@ Eine Frage, die eine Variable verwendet, zeigt sie als Badge wie **Vacancy: Job 
 
 Wenn der Datensatz keinen Wert für das Feld hat, zeigt das Popover **No value provided** und den Fallback als Ergebnis. Ohne Fallback geht die Frage mit einer Lücke hinaus, prüfen Sie eine Vakanz also über diesen Tab, bevor Sie ihr Formular senden. Siehe [Variablen](/de/variables/introduction).
 
-### Abkürzungen
+### Abkürzungen {#shortcuts}
 
 **Preview** öffnet das Formular so, wie dieser Datensatz es ausliefern würde, mit den eigenen Werten des Datensatzes in den Fragen. Es bietet dieselben Ansichten [Interactive, Conversational](/de/reference/forms/testing/previews) und [Test & Evaluate](/de/reference/forms/testing/test-and-evaluate) wie der Builder sowie eine Sprachauswahl. Prüfen Sie damit, ob eine Frage noch richtig klingt, sobald ihre Variablen aufgelöst sind.
 
@@ -59,7 +61,7 @@ Das Menü neben **Preview** enthält drei Aktionen:
 - **Enable all** löscht die Änderungen dieses Datensatzes, sodass jede Frage wieder dem Formular folgt. Es erscheint, sobald mindestens eine Frage ausgeschaltet ist.
 - **Mandatory only** schaltet alles aus außer den Fragen, die bleiben müssen. In einem Formular, in dem nichts auf **Always include** steht, schaltet das jede Frage aus.
 
-## Die Antworten eines Datensatzes lesen
+## Die Antworten eines Datensatzes lesen {#read-the-responses-for-a-record}
 
 Der **Responses**-Tab eines Datensatzes listet auf, was zurückkam, über welchen Kanal es auch eintraf.
 
@@ -71,7 +73,7 @@ Der **Responses**-Tab eines Datensatzes listet auf, was zurückkam, über welche
 
 Die zwei Schaltflächen über den Antworten wechseln zwischen einer kompakten Liste und einem großzügigeren Layout. **Previous** und **Next** bewegen sich durch die Antworten, ohne zur Liste zurückzukehren.
 
-## Warum pro Datensatz konfigurieren
+## Warum pro Datensatz konfigurieren {#why-configure-per-record}
 
 Ein Personaldienstleister betreibt ein einziges Pre-Screening-Formular über Hunderte von Vakanzen. Die Konfiguration pro Datensatz ist es, was das praktikabel hält.
 
