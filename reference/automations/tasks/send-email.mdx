@@ -13,6 +13,8 @@ keywords:
   - "cc"
   - "bcc"
   - "carbon copy"
+  - "reply-to"
+  - "reply address"
   - "utm campaign"
   - "email delivered"
   - "invalid sender email"
@@ -63,6 +65,14 @@ The **Settings** tab of the last step holds one section per setting. Open a sect
 - **CC** and **BCC**. Click **+** to add a copy recipient. Each entry has a **Name** and an **Address**. Both take a field from the run or typed text: type it and select the **Create** option that appears under the box. Fill both before saving. **–** removes an entry. CC addresses are visible to everyone on the email; BCC addresses are not. A test send drops CC and BCC.
 - **UTM Campaign**. **Campaign Name**, **Campaign Source**, **Campaign Medium**, **Campaign Term**, and **Campaign Content**, added to every link in the email. The placeholders show the template's own UTM values. Leave a field empty to keep the template's value.
 - **Objects**. Shown when the template or its form reads from a data source. Picks the record each object refers to in this run, by **External ID**, by **Fields**, or by choosing a **Record**. An object marked with an asterisk is required: leave it empty and every run stops with "Required data reference missing."
+
+### Where replies go
+
+A reply goes to the sender's address. It arrives in that mailbox, not in HireData. If HireData sent the email from a default sender, the reply goes to that address.
+
+To receive replies in another mailbox, choose a different **Sender**.
+
+You can also keep the sender and give the task its own reply address. **Settings** has no field for this, but an [AI assistant connected to HireData](/apps/mcp/connect-hiredata-to-your-ai-assistant) can set it for you. The reply address must belong to a domain verified in HireData. When it does not, replies go to the sender.
 
 ### On the canvas
 
