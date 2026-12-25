@@ -4,11 +4,48 @@ sidebarTitle: "Visão geral"
 description: "Descubra o que a integração da HireData com o OTYS sincroniza, quais as automações que suporta e como começar a ligar o seu ATS em poucos passos."
 ---
 
-<Note>
-  Este artigo é um marcador de posição. O conteúdo abaixo descreve aquilo que irá abranger.
-</Note>
+Ligue o OTYS à HireData para iniciar automações a partir de events de recrutamento e usar os dados do OTYS em mensagens, inquéritos, condições e workflows de acompanhamento.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+## O que a integração disponibiliza {#what-the-integration-provides}
+
+A HireData recebe events do OTYS e disponibiliza a uma automação o registo selecionado e os dados relacionados. Por exemplo, a criação ou atualização de um procedimento pode iniciar um workflow. Pode adicionar filtros para que o workflow só continue para as fases, estados ou outros valores que escolher.
+
+## O que pode automatizar {#what-you-can-automate}
+
+Com uma ligação ao OTYS, pode:
+
+- Iniciar workflows quando registos suportados do OTYS são criados ou atualizados
+- Filtrar events com campos do OTYS e registos relacionados
+- Enviar mensagens de email, WhatsApp ou inquéritos personalizados
+- Adicionar atrasos antes de uma mensagem ou de um acompanhamento
+- Combinar dados do OTYS com formulários, templates e tarefas de mensagens da HireData
+
+Os objetos, campos e tarefas apresentados no construtor de automações são as capacidades disponíveis para a sua ligação.
+
+## Como os dados se mantêm atualizados {#how-data-stays-current}
+
+Depois de criar a ligação, a HireData importa os dados da ligação, como utilizadores, objetos, campos e estados, e agenda ressincronizações diárias. Se adicionar ou alterar algo no OTYS e precisar disso imediatamente, execute uma [sincronização manual](/pt/apps/otys/manually-sync-otys-with-hiredata).
+
+## Começar {#get-started}
+
+<Steps>
+  <Step title="Ligar o OTYS">
+    Adicione a app OTYS na HireData com o nome da sua conta e a chave de API. Peça estas credenciais ao seu representante do OTYS se não as tiver.
+  </Step>
+  <Step title="Criar uma automação">
+    Selecione o OTYS como app de trigger, selecione o objeto e o event e inclua todos os registos relacionados de que vai precisar mais tarde no workflow.
+  </Step>
+  <Step title="Adicionar condições e tarefas">
+    Limite o público com filtros, adicione o atraso necessário e configure a mensagem, o inquérito ou outra tarefa disponível.
+  </Step>
+  <Step title="Testar antes de ativar">
+    Execute a automação com dados de exemplo e confirme que cada passo usa os valores do OTYS esperados.
+  </Step>
+</Steps>
+
+## Guias do OTYS {#otys-guides}
 
 - [Ligar ao OTYS](/pt/apps/otys/connect-with-otys)
+- [Sincronizar o OTYS manualmente](/pt/apps/otys/manually-sync-otys-with-hiredata)
 - [Criar uma automação OTYS](/pt/apps/otys/create-an-otys-automation-in-hiredata)
+- [Testar uma automação](/pt/automations/how-to-test-an-automation)

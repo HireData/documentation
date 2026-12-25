@@ -5,7 +5,7 @@ description: "Comprenez le fonctionnement des événements HireData, comment ils
 
 _Lorsque vous connectez votre ATS, tel que Carerix, Salesforce, OTYS, etc., à HireData, il commencera à envoyer des événements, qui sont des notifications indiquant que quelque chose s'est produit dans votre système. Les événements déclenchent vos automatisations, ce qui les rend cruciaux pour le fonctionnement de HireData en arrière-plan. Dans cet article, nous expliquerons comment fonctionnent les événements, où les trouver et comment les analyser si quelque chose ne se passe pas comme prévu._
 
-## Qu'est-ce qu'un événement
+## Qu'est-ce qu'un événement {#what-is-an-event}
 
 Un événement est un signal envoyé depuis votre app connectée vers HireData. Il représente généralement une action ou un changement spécifique, par exemple, la création d'un nouveau candidat, la mise à jour d'une offre, la finalisation d'un placement, etc. HireData utilise ces événements pour déclencher les automatisations que vous avez mises en place. Chaque événement comprend des **Event Data**, des **External Records** et des **Runs**.
 
@@ -13,7 +13,7 @@ _Exemple d'événement :_
 
 ![Page d'un événement individuel](/images/intercom/48025433-Screenshot-2025-05-05-at-10_51_18.png)
 
-## Comment consulter les détails d'un événement
+## Comment consulter les détails d'un événement {#how-to-view-event-details}
 
 Rendez-vous dans le menu **Settings** et ouvrez la page **Events** pour voir la liste de tous les événements envoyés depuis vos apps connectées :
 
@@ -41,7 +41,7 @@ Cela ouvre la vue détaillée de l'événement, qui comprend :
 
 ![Exécutions d'automatisation créées par un événement](/images/intercom/48024037-Screenshot-2025-05-05-at-10_52_01.png)
 
-## Rejouer des événements
+## Rejouer des événements {#replaying-events}
 
 Si un événement ne déclenche pas une automatisation comme prévu, ou si une exécution échoue avant de terminer ses tâches, vous pouvez le rejouer. Rejouer un ou plusieurs événements redéclenche les automatisations et remet les choses sur les rails.
 
@@ -49,7 +49,7 @@ Si un événement ne déclenche pas une automatisation comme prévu, ou si une e
   Lorsque vous rejouez un événement, cela peut déclencher des exécutions dans plusieurs automatisations à la fois. Avant de rejouer, vérifiez toujours quelles automatisations et exécutions seront affectées, en particulier si l'une d'elles inclut l'envoi d'un e-mail ou d'un message. Rejouer ceux-ci sans vérifier au préalable pourrait envoyer des messages en double aux candidats ou contacts.
 </Warning>
 
-### Que se passe-t-il lorsqu'un événement est rejoué ?
+### Que se passe-t-il lorsqu'un événement est rejoué ? {#what-happens-when-an-event-is-replayed}
 
 HireData retraite le ou les événements sélectionnés et déclenche les automatisations associées. HireData exécute les tâches affectées comme si l'événement venait de se produire.
 
@@ -59,7 +59,7 @@ HireData retraite le ou les événements sélectionnés et déclenche les automa
 
 - **Automatisations planifiées (ponctuelles)** — Pour les automatisations qui s'exécutent à une date ou une planification fixe, rejouer l'événement ne change ni ne replanifie la date d'exécution prévue de l'automatisation. Le replay ne fait que réévaluer si l'événement correspond aux conditions de l'automatisation.
 
-### Comment rejouer des événements
+### Comment rejouer des événements {#how-to-replay-events}
 
 <Steps>
   <Step title="Trouver l'événement à rejouer">
@@ -104,17 +104,18 @@ HireData retraite le ou les événements sélectionnés et déclenche les automa
   - **Le replay en masse est utile lorsque plusieurs événements ont échoué en même temps**, par exemple après un problème temporaire de synchronisation. Au lieu de les rejouer un par un, vous pouvez sélectionner tous les événements affectés et les rejouer ensemble.
 </Tip>
 
-## Dépannage des événements
+## Dépannage des événements {#troubleshooting-events}
 
 Si une automatisation ne s'est pas exécutée comme prévu, ou si vous voyez des données inattendues :
 
 - Rendez-vous dans l'onglet **Runs** de l'événement et vérifiez si des exécutions ont été créées.
 - Cliquez sur l'exécution pour consulter les journaux et voir si une étape a échoué ou a été ignorée.
 - Comparez les **Event Data** avec les conditions de votre automatisation pour vous assurer qu'elles correspondent.
+- Utilisez la vue des données en code ou en JSON pour repérer des champs manquants, des noms de champs différents ou des formats de valeur inattendus.
 
 Si aucune exécution n'a été créée, il se peut que l'événement n'ait pas répondu aux critères d'une automatisation active. Consultez [Pourquoi mon automatisation ne s'est-elle pas exécutée ?](/fr/knowledge-base/why-didnt-my-automation-run) pour une checklist complète.
 
-### Besoin d'aide supplémentaire ?
+### Besoin d'aide supplémentaire ? {#still-need-help}
 
 Si vous n'êtes pas sûr de pourquoi un événement n'a pas déclenché votre automatisation ou souhaitez de l'aide pour interpréter les données de l'événement, contactez l'équipe HireData à [support@hiredata.com](mailto:support@hiredata.com). Si vous le faites, incluez :
 

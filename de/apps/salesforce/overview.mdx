@@ -4,11 +4,49 @@ sidebarTitle: "Übersicht"
 description: "Erfahren Sie, was die Salesforce-Integration synchronisiert, welche Automatisierungen sie unterstützt und wie Sie die Verbindung mit HireData einrichten."
 ---
 
+Verbinden Sie Salesforce mit HireData, um autorisierte Salesforce-Daten für Recruiting-Workflows verfügbar zu machen. Welche Datensätze und Aktionen Sie verwenden können, hängt von Ihrer Salesforce-Konfiguration und den Berechtigungen des Benutzers ab, der die Verbindung autorisiert.
+
+## So funktioniert die Verbindung {#how-the-connection-works}
+
+HireData verbindet sich über den Autorisierungsablauf von Salesforce. Melden Sie sich mit einem Benutzer an, der den erforderlichen Administratorzugriff hat, und genehmigen Sie die Verbindung. Wenn Ihre Organisation eine benutzerdefinierte Salesforce-Domain verwendet, wählen Sie bei der Anmeldung **Use custom domain**.
+
+Öffnen Sie nach dem Verbinden den HireData-Automatisierungs-Builder und wählen Sie Salesforce, um die Objekte, Felder, Events und Aufgaben zu sehen, die für Ihre Organisation verfügbar sind.
+
+## Was Sie aufbauen können {#what-you-can-build}
+
+Je nach den Funktionen, die über Ihre Verbindung verfügbar sind, kann ein Salesforce-basierter Workflow:
+
+- Mit einem unterstützten Salesforce-Event starten
+- Bedingungen mit Feldern anwenden, die von Salesforce empfangen werden
+- Salesforce-Werte und verknüpfte HireData-Werte in Nachrichten oder Formularen verwenden
+- Salesforce-Daten mit E-Mail-, WhatsApp-, Umfrage-, Verzögerungs- und anderen HireData-Aufgaben kombinieren
+- Jede Ausführung in den Event- und Run-Logs von HireData festhalten
+
 <Note>
-  Dieser Artikel ist ein Platzhalter. Der Inhalt unten skizziert, was er abdecken wird.
+  Salesforce-Organisationen können sich stark unterscheiden. Verwenden Sie den Automatisierungs-Builder als maßgebliche Quelle für die Objekte und Aktionen, die für Ihre Verbindung aktiviert sind.
 </Note>
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links.
-   Note: Salesforce currently only has a connect guide — automation/task guides to be written. */}
+## Erste Schritte {#get-started}
+
+<Steps>
+  <Step title="Salesforce verbinden">
+    Öffnen Sie **Apps** in HireData, wählen Sie Salesforce und starten Sie eine neue Verbindung.
+  </Step>
+  <Step title="Die richtige Organisation autorisieren">
+    Melden Sie sich mit einem Salesforce-Benutzer an, der den erforderlichen Zugriff hat. Verwenden Sie Ihre benutzerdefinierte Domain, wenn Ihre Organisation dies erfordert.
+  </Step>
+  <Step title="Die verfügbaren Funktionen prüfen">
+    Erstellen oder öffnen Sie eine Automatisierung und wählen Sie Salesforce, um die verfügbaren Trigger-Objekte, Felder und Aufgaben zu prüfen.
+  </Step>
+  <Step title="Vor dem Aktivieren testen">
+    Verwenden Sie einen sicheren Testdatensatz und prüfen Sie die Event-Daten und die Run-Timeline, bevor Sie echte Datensätze verarbeiten.
+  </Step>
+</Steps>
+
+## Salesforce-Anleitungen {#salesforce-guides}
 
 - [Verbindung mit Salesforce herstellen](/de/apps/salesforce/connect-with-salesforce)
+- [Automatisierungen erstellen und verwalten](/de/automations/automations)
+- [Eine Automatisierung testen](/de/automations/how-to-test-an-automation)
+- [Events prüfen](/de/settings/logs/events)
+- [Automatisierungs-Runs lesen](/de/settings/logs/runs)

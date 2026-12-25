@@ -9,13 +9,13 @@ Um formulário raramente serve todas as vagas. Um cliente insiste numa killer qu
 
 Não precisa de um formulário por vaga para isso. Construa um formulário e depois ative ou desative as suas perguntas por registo. Cada vaga serve apenas as perguntas que lhe pertencem, e o próprio formulário nunca muda.
 
-## Antes de começar
+## Antes de começar {#before-you-start}
 
 Pode configurar um formulário por registo assim que o formulário estiver ligado a um objeto e esse objeto for o primeiro da lista do formulário. Ligue-o no painel **Objects** do construtor de formulários, descrito em [Objetos](/pt/reference/forms/objects).
 
 Coloque Vacancy em primeiro lugar e configura o formulário por vaga. Os objetos abaixo dele, como Match ou Candidate, continuam a dar-lhe as suas variáveis e a associar a resposta ao seu registo. Não pode configurar o formulário em relação a eles.
 
-## Encontrar os formulários de uma coleção
+## Encontrar os formulários de uma coleção {#find-the-forms-for-a-collection}
 
 Abra **Data** no menu principal e escolha uma coleção, por exemplo **Vacancy**. Uma coleção contém todos os registos de um tipo de objeto que uma app ligada sincroniza para a HireData.
 
@@ -26,13 +26,15 @@ Cada coleção tem um separador **Forms** e um separador **Responses**.
 - **Forms** lista todos os formulários publicados ligados a este tipo de objeto, com um chip por objeto que o formulário usa. Os rascunhos e os formulários arquivados ou retirados não aparecem.
 - **Responses** lista todas as respostas recolhidas em registos deste tipo.
 
-## Configurar um formulário para um registo
+## Configurar um formulário para um registo {#configure-a-form-for-one-record}
 
 Abra o separador **Records**, clique num registo e abra depois o seu separador **Forms**. Cada formulário publicado ligado à coleção deste registo recebe um separador próprio. Para configurar um rascunho aqui, publique-o primeiro.
 
 ![O separador Forms de um registo de vaga, com um separador por formulário ligado e uma tabela de perguntas com colunas Available e Criteria, tendo a primeira pergunta dois badges de variável](/images/record-forms/02-record-forms-configuration.png)
 
 A coluna **Question** lista as perguntas que podem ser configuradas para este registo. A coluna **Available** decide se cada uma é mostrada. Defina uma pergunta como **Off** e esta vaga salta-a. Defina-a como **On** e ela volta.
+
+A coluna **Criteria** decide como uma pergunta conta na avaliação deste registo. Marque-a como **Must-have** e uma resposta errada elimina o candidato desta vaga. Marque-a como **Nice-to-have** e ela apenas soma à pontuação. As próprias regras dos critérios, como qual é a resposta correta, ficam no construtor de formulários. Consulte [Configurar avaliações de formulários](/pt/knowledge-base/cookbook/set-up-form-evaluations).
 
 A HireData guarda cada alteração à medida que a faz. A lista destaca todas as perguntas que já não seguem o formulário, para que consiga ver o que este registo alterou.
 
@@ -41,7 +43,7 @@ Duas coisas ficam como estão:
 - As perguntas com **Always include** ativado no construtor de formulários. O formulário serve-as independentemente do que o registo diga. Veja [Apresentação e requisitos](/pt/reference/forms/overview#display-and-requirements).
 - Os ecrãs de fim e os redirecionamentos. Não são perguntas, por isso nunca chegam à lista.
 
-### Variáveis na lista de perguntas
+### Variáveis na lista de perguntas {#variables-in-the-question-list}
 
 Uma pergunta que usa uma variável mostra-a como um badge, como **Vacancy: Job Title**. Passe o cursor sobre o badge para ver o valor que este registo fornece e, para uma variável com um valor de recurso, o que os seus inquiridos vão ler.
 
@@ -49,7 +51,7 @@ Uma pergunta que usa uma variável mostra-a como um badge, como **Vacancy: Job T
 
 Quando o registo não tem valor para o campo, o popover lê **No value provided** e mostra o valor de recurso como resultado. Sem um valor de recurso, a pergunta sai com um espaço em branco, por isso use este separador para verificar uma vaga antes de enviar o seu formulário. Veja [Variáveis](/pt/variables/introduction).
 
-### Atalhos
+### Atalhos {#shortcuts}
 
 **Preview** abre o formulário tal como este registo o serviria, com os valores do próprio registo preenchidos nas perguntas. Oferece as mesmas vistas [Interactive, Conversational](/pt/reference/forms/testing/previews) e [Test & Evaluate](/pt/reference/forms/testing/test-and-evaluate) do construtor, e um seletor de idioma. Use-o para verificar que uma pergunta continua a ler-se corretamente depois de as suas variáveis serem resolvidas.
 
@@ -59,7 +61,7 @@ O menu ao lado de **Preview** contém três ações:
 - **Enable all** limpa as alterações deste registo, para que todas as perguntas voltem a seguir o formulário. Aparece assim que pelo menos uma pergunta está desativada.
 - **Mandatory only** desativa tudo exceto as perguntas que têm de ficar. Num formulário sem nada definido como **Always include**, isso desativa todas as perguntas.
 
-## Ler as respostas de um registo
+## Ler as respostas de um registo {#read-the-responses-for-a-record}
 
 O separador **Responses** de um registo lista o que chegou, seja qual for o canal por onde chegou.
 
@@ -71,7 +73,7 @@ Abra uma resposta para ler as respostas dadas. Os destaques por cima delas mostr
 
 Os dois botões por cima das respostas alternam entre uma lista compacta e um layout mais espaçoso. **Previous** e **Next** percorrem as respostas sem voltar à lista.
 
-## Porquê configurar por registo
+## Porquê configurar por registo {#why-configure-per-record}
 
 Uma agência de staffing usa um único formulário de pré-triagem em centenas de vagas. Configurar por registo é o que mantém isso viável.
 

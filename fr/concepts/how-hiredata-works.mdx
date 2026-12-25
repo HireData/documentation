@@ -4,21 +4,92 @@ sidebarTitle: "Comment fonctionne HireData"
 description: "Le modèle qui sous-tend HireData : les événements déclenchent les automatisations, qui créent des exécutions et réalisent des tâches concrètes."
 ---
 
-<Note>
-  Cet article est un espace réservé. Le contenu ci-dessous décrit ce qu'il couvrira.
-</Note>
+HireData relie les changements dans vos outils de recrutement à des workflows reproductibles. Le flux de base est le suivant :
 
-{/* TODO(docs-reorg): THE canonical concepts page. Cover, with a diagram:
-   - Event: a signal from your connected app (candidate created, stage changed...)
-   - Automation: your rules — a trigger plus filters plus tasks
-   - Run: one execution of an automation for one event
-   - Task: a single action inside a run (send email, update field, schedule task)
-   - Where to see each of these in the app (Events page, Runs page, Task History)
-   Cross-link: /settings/logs/events, /settings/logs/runs, /pages/task-history */}
+**Événement → Automatisation → Exécution → Tâche**
 
-Pendant que cette page est en cours d'écriture, les éléments sont documentés séparément :
+Comprendre ces quatre éléments vous aide à construire une automatisation et à diagnostiquer ce qui s'est passé ensuite.
 
-- [Événements](/fr/settings/logs/events)
-- [Exécutions](/fr/settings/logs/runs)
-- [Automatisations](/fr/automations/automations)
-- [Historique des tâches](/fr/pages/task-history)
+## Événement : quelque chose a changé {#event-something-changed}
+
+Un **événement** est un signal provenant d'une app connectée. Il contient l'enregistrement et les valeurs disponibles au moment où le changement s'est produit.
+
+Exemples :
+
+- Un candidat a été créé
+- Une candidature ou un match a changé d'étape
+- Un poste a été mis à jour
+- Un placement a été finalisé
+- Une conversation WhatsApp s'est terminée
+
+HireData conserve les événements reçus pour que vous puissiez inspecter leurs données et voir quelles automatisations les ont traités. Pour en savoir plus, consultez [Événements](/fr/settings/logs/events).
+
+## Automatisation : les règles que vous définissez {#automation-the-rules-you-define}
+
+Une **automatisation** décrit quand HireData doit agir et ce qu'il doit faire. Elle contient généralement :
+
+1. Un déclencheur qui sélectionne l'app, l'objet et l'événement
+2. Des conditions ou des filtres qui décident si l'enregistrement doit continuer
+3. Des délais ou des branches facultatifs
+4. Une ou plusieurs tâches
+
+Une automatisation doit être active pour que de nouveaux événements correspondants puissent la démarrer. Consultez [Automatisations](/fr/automations/automations) et [Tester vos automatisations](/fr/automations/how-to-test-an-automation).
+
+## Exécution : un passage d'une automatisation {#run-one-execution-of-an-automation}
+
+HireData crée une **exécution** lorsqu'un événement entre dans une automatisation. L'exécution enregistre le chemin exact suivi par cet événement dans le workflow.
+
+Une exécution affiche :
+
+- Le déclencheur et l'événement qui l'ont démarrée
+- Les conditions remplies ou non remplies
+- Les délais et les branches
+- Chaque tâche terminée, arrêtée ou annulée
+- Les champs utilisés ou créés par chaque étape
+
+Utilisez [Exécutions](/fr/settings/logs/runs) lorsque vous devez comprendre pourquoi un workflow a produit un résultat donné.
+
+## Tâche : une action dans une exécution {#task-one-action-inside-a-run}
+
+Une **tâche** est une action réalisée par une automatisation. Exemples :
+
+- Envoyer un e-mail ou un message WhatsApp
+- Envoyer un formulaire ou une enquête
+- Mettre à jour un champ dans un ATS
+- Créer une activité ou une tâche planifiée pour un recruteur
+- Envoyer une requête HTTP à un autre système
+
+Les actions terminées et annulées sont également disponibles dans [Task History](/fr/pages/task-history).
+
+## Exemple : relance après un placement {#example-follow-up-after-a-placement}
+
+Supposons qu'un match passe à **Placed** dans votre ATS :
+
+1. L'ATS envoie à HireData un **événement** de mise à jour du match.
+2. Une **automatisation** active de relance après placement vérifie si l'étape est **Placed**.
+3. HireData crée une **exécution** pour cet événement.
+4. L'exécution attend sept jours, puis réalise une **tâche** qui envoie une enquête au candidat.
+5. L'événement, l'exécution et le résultat de la tâche restent disponibles dans les journaux.
+
+Chaque nouvel événement correspondant crée sa propre exécution, de sorte que plusieurs candidats peuvent passer par la même automatisation de manière indépendante.
+
+## Où inspecter chaque élément {#where-to-inspect-each-part}
+
+| Élément | Ce qu'il faut vérifier | Où le trouver |
+| --- | --- | --- |
+| Événement | Champs reçus, payload brut et processus associés | [Événements](/fr/settings/logs/events) |
+| Automatisation | Déclencheur, conditions, étapes et statut actif | [Automatisations](/fr/automations/automations) |
+| Exécution | Timeline, résultat des étapes, champs et événement associé | [Exécutions](/fr/settings/logs/runs) |
+| Tâche | Action terminée ou annulée et son événement source | [Task History](/fr/pages/task-history) |
+
+## Quand quelque chose ne s'exécute pas {#when-something-does-not-run}
+
+Commencez par le début du flux :
+
+1. Vérifiez que l'événement est bien arrivé.
+2. Vérifiez que l'automatisation était active et que son déclencheur correspondait.
+3. Ouvrez l'exécution, si elle a été créée.
+4. Inspectez la première étape qui s'est arrêtée ou a été annulée.
+5. Corrigez la configuration et testez avec un nouvel événement ou un replay soigneusement vérifié.
+
+Pour le diagnostic complet, consultez [Pourquoi mon automatisation ne s'est-elle pas exécutée ?](/fr/knowledge-base/why-didnt-my-automation-run).
