@@ -75,29 +75,40 @@ Meta vérifie la catégorie quand vous soumettez un modèle. Meta peut la vérif
 
 | Ce qui se passe | Ce que fait Meta |
 | --- | --- |
-| Vous soumettez un modèle Utility avec un contenu marketing | Meta l'approuve en **Marketing** |
+| Vous soumettez un modèle Utility avec un contenu marketing | Meta le passe en **Marketing** et l'examine comme d'habitude |
 | Vous soumettez un modèle dont la catégorie ne convient pas pour une autre raison | Meta le rejette pour catégorie incorrecte |
 | Un modèle Utility approuvé se révèle être du marketing | Meta le passe en **Marketing** et il reste approuvé |
+| Un modèle Marketing ou Utility approuvé se révèle être de l'authentification | Meta le rejette un jour après vous avoir prévenu, et vous ne pouvez plus l'envoyer |
 
-Meta annonce généralement le changement d'un modèle approuvé un jour à l'avance. Si Meta a déjà averti votre compte pour de mauvaises catégories, le changement est immédiat.
+Meta annonce généralement un passage de Utility à Marketing un jour à l'avance. Si Meta a déjà averti votre compte pour de mauvaises catégories, le changement est immédiat.
 
 Un message qui mêle une information et une promotion compte comme du marketing. Une confirmation d'entretien qui présente aussi d'autres postes en est un exemple.
 
-HireData reprend la nouvelle catégorie. Vos automatisations continuent d'envoyer le modèle, avec deux différences :
+HireData reprend la nouvelle catégorie. Vos automatisations continuent d'envoyer un modèle passé en Marketing, avec trois différences :
 
-- Meta applique son tarif marketing.
+- Meta applique son tarif marketing à chaque message délivré.
 - Les personnes qui ont refusé les messages marketing ne le reçoivent plus.
+- Meta peut décider de ne pas le délivrer aux personnes qui reçoivent déjà beaucoup de messages marketing. Vous voyez alors l'[erreur 131049](/fr/apps/messaging/whatsapp/whatsapp-error-codes-explained).
+
+Si Meta indique qu'un modèle relève de la catégorie Authentication, créez un nouveau modèle dans cette catégorie. Remplacez l'ancien modèle dans vos automatisations avant que Meta ne le rejette.
 
 ### Demander un réexamen à Meta
 
-Si vous pensez que Meta se trompe, demandez un réexamen dans les 60 jours suivant le changement. Cela se fait chez Meta, pas dans HireData.
+Si vous pensez que Meta se trompe, demandez un réexamen chez Meta, pas dans HireData. C'est possible pour :
 
-1. Ouvrez **WhatsApp Manager** et allez dans **Message templates**.
+- Un modèle Marketing approuvé, dans les 60 jours suivant sa création.
+- Un modèle que Meta a passé de Utility à Marketing, dans les 60 jours suivant le changement.
+- Un passage en Marketing annoncé, avant qu'il ne prenne effet.
+- Un modèle Marketing ou Utility rejeté.
+
+Vous ne pouvez pas demander de réexamen quand Meta indique qu'un modèle approuvé relève de la catégorie Authentication.
+
+1. Ouvrez **WhatsApp Manager**, dépliez **Message Templates** dans la barre latérale et sélectionnez **Message Templates**.
 2. Cliquez sur **Go to Business Support** dans la bannière concernant votre modèle.
 3. Ouvrez **Template Category Updates**.
 4. Sélectionnez le modèle et cliquez sur **Request Review**.
 
-Si Meta vous donne raison, la catégorie change. Sinon, elle reste la même. Vous pouvez alors créer un nouveau modèle avec un autre contenu.
+Si Meta vous donne raison, Meta corrige la catégorie ou annule le changement annoncé. Sinon, la catégorie reste la même ou le changement annoncé prend effet. Vous pouvez alors créer un nouveau modèle avec un autre contenu.
 
 ### Besoin d'aide supplémentaire ?
 

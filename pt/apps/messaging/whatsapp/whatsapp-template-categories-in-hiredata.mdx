@@ -75,29 +75,40 @@ A Meta verifica a categoria quando submete um template. Pode voltar a verificá-
 
 | O que acontece | O que a Meta faz |
 | --- | --- |
-| Submete um template Utility com conteúdo de marketing | A Meta aprova-o como **Marketing** |
+| Submete um template Utility com conteúdo de marketing | A Meta altera-o para **Marketing** e analisa-o como habitualmente |
 | Submete um template cuja categoria não corresponde por outro motivo | A Meta rejeita-o por categoria incorreta |
 | Um template Utility aprovado revela-se marketing | A Meta altera-o para **Marketing** e continua aprovado |
+| Um template Marketing ou Utility aprovado revela-se autenticação | A Meta rejeita-o um dia depois de o avisar, e deixa de o poder enviar |
 
-A Meta costuma anunciar a alteração de um template aprovado com um dia de antecedência. Se a Meta já tiver avisado a sua conta por categorias erradas, a alteração é imediata.
+A Meta costuma anunciar uma alteração de Utility para Marketing com um dia de antecedência. Se a Meta já tiver avisado a sua conta por categorias erradas, a alteração é imediata.
 
 Uma mensagem que mistura uma atualização com promoção conta como marketing. Um exemplo é a confirmação de uma entrevista que também apresenta outras vagas.
 
-A HireData assume a nova categoria. As suas automações continuam a enviar o template, com duas diferenças:
+A HireData assume a nova categoria. As suas automações continuam a enviar um template que passou a Marketing, com três diferenças:
 
-- A Meta cobra a tarifa de marketing.
+- A Meta cobra a tarifa de marketing por cada mensagem entregue.
 - As pessoas que recusaram mensagens de marketing deixam de o receber.
+- A Meta pode decidir não o entregar a pessoas que já recebem muitas mensagens de marketing. Nesse caso, vê o [erro 131049](/pt/apps/messaging/whatsapp/whatsapp-error-codes-explained).
+
+Se a Meta indicar que um template deve ser Authentication, crie um novo template nessa categoria. Substitua o template antigo nas suas automações antes de a Meta o rejeitar.
 
 ### Pedir uma revisão à Meta
 
-Se achar que a Meta está errada, peça uma revisão no prazo de 60 dias após a alteração. Faz isso na Meta, não na HireData.
+Se achar que a Meta está errada, peça uma revisão na Meta, não na HireData. Pode fazê-lo para:
 
-1. Abra o **WhatsApp Manager** e vá a **Message templates**.
+- Um template Marketing aprovado, no prazo de 60 dias após a criação.
+- Um template que a Meta alterou de Utility para Marketing, no prazo de 60 dias após a alteração.
+- Uma alteração anunciada para Marketing, antes de entrar em vigor.
+- Um template Marketing ou Utility rejeitado.
+
+Não pode pedir uma revisão quando a Meta indica que um template aprovado deve ser Authentication.
+
+1. Abra o **WhatsApp Manager**, expanda **Message Templates** na barra lateral e selecione **Message Templates**.
 2. Clique em **Go to Business Support** no aviso sobre o seu template.
 3. Abra **Template Category Updates**.
 4. Selecione o template e clique em **Request Review**.
 
-Se a Meta lhe der razão, altera a categoria. Caso contrário, a categoria mantém-se. Pode então criar um novo template com outro conteúdo.
+Se a Meta lhe der razão, corrige a categoria ou cancela a alteração anunciada. Caso contrário, a categoria mantém-se ou a alteração anunciada entra em vigor. Pode então criar um novo template com outro conteúdo.
 
 ### Precisa de mais ajuda?
 

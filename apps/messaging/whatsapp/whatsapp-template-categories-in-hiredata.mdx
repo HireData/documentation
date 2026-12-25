@@ -75,29 +75,40 @@ Meta checks the category when you submit a template. It can check it again after
 
 | What happened | What Meta does |
 | --- | --- |
-| You submit a Utility template with marketing content | Meta approves it as **Marketing** |
+| You submit a Utility template with marketing content | Meta changes it to **Marketing** and reviews it as usual |
 | You submit a template with another mismatch | Meta rejects it for an incorrect category |
 | An approved Utility template turns out to be marketing | Meta changes it to **Marketing** and it stays approved |
+| An approved Marketing or Utility template turns out to be authentication | Meta rejects it one day after telling you, and you can no longer send it |
 
-Meta usually announces a change to an approved template one day ahead. If Meta has warned your account about wrong categories before, the change is immediate.
+Meta usually announces a change from Utility to Marketing one day ahead. If Meta has warned your account about wrong categories before, the change is immediate.
 
 A message that mixes an update with promotion counts as marketing. An interview confirmation that also lists other vacancies is an example.
 
-HireData takes over the new category. Your automations keep sending the template, with two differences:
+HireData takes over the new category. Your automations keep sending a template that became Marketing, with three differences:
 
-- Meta charges its marketing rate.
+- Meta charges its marketing rate for each delivered message.
 - People who opted out of marketing messages no longer receive it.
+- Meta can decide not to deliver it to people who already receive many marketing messages. You then see [error 131049](/apps/messaging/whatsapp/whatsapp-error-codes-explained).
+
+If Meta says a template should be Authentication, create a new one in that category. Replace the old template in your automations before Meta rejects it.
 
 ### Ask Meta for a review
 
-If you think Meta is wrong, request a review within 60 days of the change. You do this at Meta, not in HireData.
+If you think Meta is wrong, request a review at Meta, not in HireData. You can do this for:
 
-1. Open **WhatsApp Manager** and go to **Message templates**.
+- An approved Marketing template, within 60 days of creating it.
+- A template that Meta changed from Utility to Marketing, within 60 days of the change.
+- An announced change to Marketing, before it takes effect.
+- A rejected Marketing or Utility template.
+
+You can't request a review when Meta says an approved template should be Authentication.
+
+1. Open **WhatsApp Manager**, expand **Message Templates** in the sidebar, and select **Message Templates**.
 2. Click **Go to Business Support** in the banner about your template.
 3. Open **Template Category Updates**.
 4. Select the template and click **Request Review**.
 
-If Meta agrees with you, it changes the category. If not, the category stays as it is. You can then create a new template with different content.
+If Meta agrees with you, it corrects the category or cancels the announced change. If not, the category stays as it is, or the announced change goes ahead. You can then create a new template with different content.
 
 ### Need more help?
 
