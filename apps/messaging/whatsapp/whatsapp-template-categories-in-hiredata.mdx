@@ -59,7 +59,7 @@ The category selector is also available when converting form fields into message
 
 ### Edit and update categories on draft templates
 
-If a template is still in draft, you can change its category from the settings drawer. Once you submit a template and Meta approves it, the category is fixed. You'll need to create a new template if you want to change it.
+If a template is still in draft, you can change its category from the settings drawer. Once the template is active, you can't change its category in HireData. Create a new template if you need another category. Meta can still [change the category](#when-meta-disagrees-with-your-category) itself.
 
 ![Edit and update categories on draft templates](/images/intercom/135077217-message-template-category-in-draft.png)
 
@@ -68,6 +68,47 @@ If a template is still in draft, you can change its category from the settings d
 You can see the category of each template in the template list, where a **Category** column is shown next to the template name.
 
 ![Template categories](/images/intercom/135077220-message-template-list-with-category.png)
+
+## When Meta disagrees with your category
+
+Meta checks the category when you submit a template. It can check it again after approval.
+
+| What happened | What Meta does |
+| --- | --- |
+| You submit a Utility template with marketing content | Meta changes it to **Marketing** and reviews it as usual |
+| You submit a template with another mismatch | Meta rejects it for an incorrect category |
+| An approved Utility template turns out to be marketing | Meta changes it to **Marketing** and it stays approved |
+| An approved Marketing or Utility template turns out to be authentication | Meta rejects it one day after telling you, and you can no longer send it |
+
+Meta usually announces a change from Utility to Marketing one day ahead. If Meta has warned your account about wrong categories before, the change is immediate.
+
+A message that mixes an update with promotion counts as marketing. An interview confirmation that also lists other vacancies is an example.
+
+HireData takes over the new category. Your automations keep sending a template that became Marketing, with three differences:
+
+- Meta charges its marketing rate for each delivered message.
+- People who opted out of marketing messages no longer receive it.
+- Meta can decide not to deliver it to people who already receive many marketing messages. You then see [error 131049](/apps/messaging/whatsapp/whatsapp-error-codes-explained).
+
+If Meta says a template should be Authentication, create a new one in that category. Replace the old template in your automations before Meta rejects it.
+
+### Ask Meta for a review
+
+If you think Meta is wrong, request a review at Meta, not in HireData. You can do this for:
+
+- An approved Marketing template, within 60 days of creating it.
+- A template that Meta changed from Utility to Marketing, within 60 days of the change.
+- An announced change to Marketing, before it takes effect.
+- A rejected Marketing or Utility template.
+
+You can't request a review when Meta says an approved template should be Authentication.
+
+1. Open **WhatsApp Manager**, expand **Message Templates** in the sidebar, and select **Message Templates**.
+2. Click **Go to Business Support** in the banner about your template.
+3. Open **Template Category Updates**.
+4. Select the template and click **Request Review**.
+
+If Meta agrees with you, it corrects the category or cancels the announced change. If not, the category stays as it is, or the announced change goes ahead. You can then create a new template with different content.
 
 ### Need more help?
 

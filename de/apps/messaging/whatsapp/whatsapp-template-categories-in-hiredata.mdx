@@ -59,7 +59,7 @@ Der Kategorie-Selektor ist auch verfügbar, wenn Sie Formularfelder im Automatis
 
 ### Kategorien bei Entwurfsvorlagen bearbeiten und aktualisieren
 
-Wenn eine Vorlage noch im Entwurf ist, können Sie ihre Kategorie über den Einstellungs-Drawer ändern. Sobald Sie eine Vorlage einreichen und Meta sie genehmigt, ist die Kategorie fix. Sie müssen eine neue Vorlage erstellen, wenn Sie sie ändern möchten.
+Wenn eine Vorlage noch im Entwurf ist, können Sie ihre Kategorie über den Einstellungs-Drawer ändern. Sobald die Vorlage aktiv ist, können Sie ihre Kategorie in HireData nicht mehr ändern. Erstellen Sie eine neue Vorlage, wenn Sie eine andere Kategorie brauchen. Meta kann die Kategorie weiterhin selbst [ändern](#wenn-meta-mit-ihrer-kategorie-nicht-einverstanden-ist).
 
 ![Edit and update categories on draft templates](/images/intercom/135077217-message-template-category-in-draft.png)
 
@@ -68,6 +68,47 @@ Wenn eine Vorlage noch im Entwurf ist, können Sie ihre Kategorie über den Eins
 Sie sehen die Kategorie jeder Vorlage in der Vorlagenliste, in der neben dem Vorlagennamen eine Spalte **Category** angezeigt wird.
 
 ![Template categories](/images/intercom/135077220-message-template-list-with-category.png)
+
+## Wenn Meta mit Ihrer Kategorie nicht einverstanden ist
+
+Meta prüft die Kategorie, wenn Sie eine Vorlage einreichen. Nach der Genehmigung kann Meta sie erneut prüfen.
+
+| Was passiert | Was Meta tut |
+| --- | --- |
+| Sie reichen eine Utility-Vorlage mit Marketing-Inhalt ein | Meta ändert sie in **Marketing** und prüft sie wie gewohnt |
+| Sie reichen eine Vorlage ein, deren Kategorie aus einem anderen Grund nicht passt | Meta lehnt sie wegen falscher Kategorie ab |
+| Eine genehmigte Utility-Vorlage erweist sich als Marketing | Meta ändert sie in **Marketing**, und sie bleibt genehmigt |
+| Eine genehmigte Marketing- oder Utility-Vorlage erweist sich als Authentifizierung | Meta lehnt sie einen Tag nach der Mitteilung ab, und Sie können sie nicht mehr senden |
+
+Meta kündigt eine Änderung von Utility in Marketing meist einen Tag vorher an. Hat Meta Ihr Konto bereits wegen falscher Kategorien verwarnt, gilt die Änderung sofort.
+
+Eine Nachricht, die ein Update mit Werbung mischt, zählt als Marketing. Ein Beispiel ist die Bestätigung eines Vorstellungsgesprächs, die auch andere Stellen nennt.
+
+HireData übernimmt die neue Kategorie. Ihre Automatisierungen senden eine Vorlage, die zu Marketing geworden ist, weiter, mit drei Unterschieden:
+
+- Meta berechnet den Marketing-Tarif für jede zugestellte Nachricht.
+- Personen, die Marketing-Nachrichten abbestellt haben, erhalten sie nicht mehr.
+- Meta kann entscheiden, sie Personen nicht zuzustellen, die bereits viele Marketing-Nachrichten erhalten. Sie sehen dann den [Fehler 131049](/de/apps/messaging/whatsapp/whatsapp-error-codes-explained).
+
+Wenn Meta sagt, dass eine Vorlage zu Authentication gehört, erstellen Sie eine neue Vorlage in dieser Kategorie. Ersetzen Sie die alte Vorlage in Ihren Automatisierungen, bevor Meta sie ablehnt.
+
+### Meta um eine Überprüfung bitten
+
+Wenn Sie glauben, dass Meta falsch liegt, beantragen Sie eine Überprüfung bei Meta, nicht in HireData. Das ist möglich für:
+
+- Eine genehmigte Marketing-Vorlage, innerhalb von 60 Tagen nach dem Erstellen.
+- Eine Vorlage, die Meta von Utility in Marketing geändert hat, innerhalb von 60 Tagen nach der Änderung.
+- Eine angekündigte Änderung in Marketing, bevor sie gilt.
+- Eine abgelehnte Marketing- oder Utility-Vorlage.
+
+Sie können keine Überprüfung beantragen, wenn Meta sagt, dass eine genehmigte Vorlage zu Authentication gehört.
+
+1. Öffnen Sie den **WhatsApp Manager**, klappen Sie in der Seitenleiste **Message Templates** auf und wählen Sie **Message Templates**.
+2. Klicken Sie im Banner zu Ihrer Vorlage auf **Go to Business Support**.
+3. Öffnen Sie **Template Category Updates**.
+4. Wählen Sie die Vorlage aus und klicken Sie auf **Request Review**.
+
+Gibt Meta Ihnen recht, korrigiert Meta die Kategorie oder nimmt die angekündigte Änderung zurück. Wenn nicht, bleibt die Kategorie, wie sie ist, oder die angekündigte Änderung tritt in Kraft. Sie können dann eine neue Vorlage mit anderem Inhalt erstellen.
 
 ### Brauchen Sie mehr Hilfe?
 
