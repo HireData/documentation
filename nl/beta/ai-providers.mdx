@@ -33,13 +33,17 @@ Owners, Admins en partnermanagers kunnen providers koppelen en modellen kiezen.
 ## Koppel een provider
 
 1. Ga naar **Settings** → **AI providers**.
-2. Klik op **Add provider** en kies je provider.
+2. Kies je provider. Heb je er al een? Klik dan eerst op **Add provider**.
 3. Vul je sleutel in. **Open key page** opent de website van je provider.
 4. Kies de **Data location** als je provider beide aanbiedt.
 5. Klik op **Add provider**. HireData controleert de sleutel en toont je modellen.
 6. Kies een **Model** en waarvoor je het gebruikt. Klik dan op **Set as default**.
 
-Klik in de laatste stap op **Skip** om de provider nog niet te gebruiken.
+Klik in de laatste stap op **Skip** om je standaardmodellen te laten zoals ze zijn.
+
+DeepL slaat die stap over.
+
+Staat **Translations** op **Automatic**? Dan neemt DeepL de vertalingen meteen over.
 
 Nog geen sleutel? Zie [Een sleutel voor je AI-provider aanmaken](/nl/beta/ai-provider-keys).
 
@@ -53,7 +57,7 @@ HireData bewaart je sleutel versleuteld en toont hem nooit meer.
 
 ## Kies waar je gegevens worden verwerkt
 
-Nieuwe workspaces staan alleen providers in de EU toe.
+Nieuwe workspaces staan alleen providers toe die onder **In the EU** staan.
 
 | Datalocatie | Providers |
 | --- | --- |
@@ -67,10 +71,11 @@ Zet **Allow** naast **Outside the EU** aan om een provider buiten de EU te gebru
 - Dit geldt voor de hele workspace.
 - Tot die tijd tonen deze providers **Not allowed** en doen ze geen werk.
 - Wil je **Allow** weer uitzetten? Zet dan eerst de providers buiten de EU uit.
+  - Wijzig ook elk standaardmodel dat buiten de EU draait.
 
 <Warning>
-  Sommige providers vragen een bepaald abonnement of goedkeuring voor de EU.
-  [Controleer je provider](/nl/beta/ai-provider-keys) voordat je hem koppelt.
+  **In the EU** garandeert niet dat alle verwerking in de EU blijft.
+  [Bekijk wat je provider nodig heeft](/nl/beta/ai-provider-keys) voordat je hem koppelt.
 </Warning>
 
 <Frame caption="Je providers, gegroepeerd op datalocatie.">
@@ -130,9 +135,13 @@ Wil je die aanpassen? Klik op **⋯** naast de provider, dan op **Edit**. Ga naa
 
 ## Bepaal wat er gebeurt als je provider uitvalt
 
-Met **Backup** aan neemt de AI van HireData het over als je provider niet antwoordt.
+**Backup** staat standaard aan.
+
+De AI van HireData neemt het dan over als je provider niet kan antwoorden.
 
 - Antwoorden van de back-up kosten credits tegen het normale tarief.
+  - Na een storing kan de AI van HireData tot 5 minuten blijven antwoorden.
+- Een chatantwoord dat al begonnen is, kan niet worden overgenomen.
 - In een chat zie je dan **Answered by HireData's AI** onder het antwoord.
 - Is je workspace gepauzeerd om credits? Dan is er geen back-up voor chats.
   - Hetzelfde geldt voor automatiseringen.
@@ -158,9 +167,10 @@ Klik op **⋯** naast de provider.
 
 - **Turn off** bewaart de provider en de sleutel.
   - Stopt er werk? Dan toont HireData eerst welk, zoals Ask AI-stappen.
-  - Dat werk staat stil tot je een ander model kiest.
+  - Het gaat verder als je de provider aanzet of een ander model kiest.
 - **Delete** verwijdert de provider en de sleutel.
-  - Het werk gaat terug naar de AI van HireData, tegen normale credits.
+  - De standaardmodellen gaan terug naar **Automatic**, tegen normale credits.
+  - Ask AI-stappen gaan terug naar de standaard voor **Automations**.
 
 ## Als iets niet werkt
 

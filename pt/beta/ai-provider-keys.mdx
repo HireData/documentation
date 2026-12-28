@@ -52,7 +52,8 @@ O EUrouter trata tudo na Europa.
 ## Orq.ai
 
 1. No [Orq.ai](https://my.orq.ai), ligue um fornecedor e ative os modelos de que precisa.
-2. Crie uma chave de API nas definições do seu espaço de trabalho Orq.ai.
+2. Vá a **Settings** → **API Keys** e crie uma chave.
+   - Escolha um projeto que possa usar esses modelos.
 3. Cole-a na HireData e escolha a **Data location**.
 
 **In the EU** só permite modelos que o Orq.ai executa na UE.
@@ -70,7 +71,7 @@ Pode iniciar sessão com uma chave de API ou com uma chave de acesso.
 
 Não use uma chave de curta duração. Deixa de funcionar ao fim de 12 horas, no máximo.
 
-Uma chave de longa duração tem data de fim. Substitua-a a tempo na HireData.
+A sua chave de longa duração tem data de fim? Substitua-a a tempo na HireData.
 
 **Com uma chave de acesso**
 
@@ -92,6 +93,8 @@ Estas regiões contam como estando na UE:
 
 Londres e Zurique contam como estando fora da UE.
 
+Para ficar na UE, não escolha um modelo com **Global** no nome ou no ID.
+
 Para alguns modelos da Anthropic, a AWS pede primeiro um formulário de utilização.
 
 ## Microsoft Azure
@@ -101,7 +104,8 @@ Para alguns modelos da Anthropic, a AWS pede primeiro um formulário de utiliza�
    - O endereço é parecido com `https://example.openai.azure.com`.
 3. Na HireData, preencha o **Address** e a **API key**.
 4. Escolha a **Data location** que corresponde à sua implementação.
-5. Em **Models**, clique em **Add model** para cada implementação que quer usar.
+5. Em **Models**, preencha o **Deployment name**.
+6. Clique em **Add model** para adicionar outra implementação.
 
 O tipo de implementação decide onde o Azure trata os seus dados.
 
@@ -113,15 +117,18 @@ A HireData não vê este tipo. Verifique-o antes de escolher **In the EU**.
 
 ## Google Vertex AI
 
-1. No Google Cloud, abra [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
-2. Crie uma conta de serviço com a função `roles/aiplatform.user`.
-3. Abra a conta e vá a **Keys** → **Add key** → **Create new key**.
-4. Escolha **JSON**. A Google transfere um ficheiro.
-5. Largue esse ficheiro na HireData e escolha a **Data location**.
+1. No Google Cloud, ative a faturação e a API `aiplatform.googleapis.com`.
+2. Abra [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Crie uma conta de serviço com a função `roles/aiplatform.user`.
+4. Abra a conta e vá a **Keys** → **Add key** → **Create new key**.
+5. Escolha **JSON** e clique em **Create**. A Google transfere um ficheiro.
+6. Largue esse ficheiro na HireData e escolha a **Data location**.
 
 A Google bloqueia novas chaves? O admin do Google Cloud tem de as permitir primeiro.
 
-Ative os modelos Claude no Model Garden antes de os usar.
+Para usar o Claude, ative primeiro o modelo no Model Garden da Google.
+
+Depois ative-o na HireData, em **Edit** → **Models**.
 
 ## Mistral
 
@@ -132,16 +139,19 @@ Precisa de um plano Mistral com acesso à API.
 
 A Mistral aloja os dados na UE por predefinição.
 
+Não garante que todos os pedidos sejam tratados lá.
+
 ## OpenAI
 
 1. Abra as [chaves da OpenAI](https://platform.openai.com/api-keys) e crie uma chave.
 2. Cole-a na HireData e escolha a **Data location**.
 
-**In the EU** só funciona com uma chave de um projeto OpenAI na Europa.
+**In the EU** exige um projeto OpenAI com residência de dados na Europa.
 
 - A OpenAI tem de aprovar a sua organização. Contacte a equipa de vendas deles.
 - Escolhe a região ao criar o projeto. Não a pode alterar depois.
 - A OpenAI cobra mais pelos modelos mais recentes nesta região.
+- A região também abrange a Suíça e o resto do EEE.
 
 ## DeepL
 
@@ -153,6 +163,10 @@ O DeepL só faz traduções.
 Precisa de um plano pago da API do DeepL.
 
 A HireData não aceita chaves do plano gratuito.
+
+Por predefinição, o DeepL também pode tratar textos fora da UE.
+
+Tudo tem de ficar na UE? Pergunte ao DeepL pela residência de dados.
 
 ## Anthropic
 

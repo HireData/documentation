@@ -31,13 +31,15 @@ Owners, Admins and partner managers can connect providers and choose default mod
 ## Connect a provider
 
 1. Go to **Settings** → **AI providers**.
-2. Click **Add provider** and choose your provider.
+2. Choose your provider. Already have one? Click **Add provider** first.
 3. Fill in your key. **Open key page** takes you to your provider's website.
 4. Choose the **Data location** if your provider offers both.
 5. Click **Add provider**. HireData checks the key and lists your models.
 6. Choose a **Model** and what to use it for, then click **Set as default**.
 
-Click **Skip** in the last step to connect the provider without using it yet.
+Click **Skip** in the last step to leave your default models as they are.
+
+DeepL skips that step. If **Translations** is on **Automatic**, DeepL takes over at once.
 
 No key yet? See [Get a key for your AI provider](/beta/ai-provider-keys).
 
@@ -51,7 +53,7 @@ HireData stores your key encrypted and never shows it again.
 
 ## Choose where your data is processed
 
-New workspaces only allow providers in the EU.
+New workspaces only allow the providers that HireData lists under **In the EU**.
 
 | Data location | Providers |
 | --- | --- |
@@ -65,10 +67,11 @@ To use a provider outside the EU, turn on **Allow** next to **Outside the EU**.
 - This applies to the whole workspace.
 - Until then, those providers show **Not allowed** and do no work.
 - To turn **Allow** off again, first turn off the providers outside the EU.
+  - Also change any default model that runs outside the EU.
 
 <Warning>
-  Some providers need a certain plan or approval for processing in the EU.
-  [Check your provider](/beta/ai-provider-keys) before you connect it.
+  **In the EU** alone doesn't guarantee that all processing stays in the EU.
+  [Check what your provider needs](/beta/ai-provider-keys) before you connect it.
 </Warning>
 
 <Frame caption="Your providers, grouped by data location.">
@@ -128,9 +131,11 @@ To change it, click **⋯** next to the provider, then **Edit**. Go to **Models*
 
 ## Decide what happens when your provider fails
 
-With **Backup** on, HireData's AI takes over when your provider can't answer.
+**Backup** is on by default: HireData's AI takes over if your provider can't answer.
 
 - Backup answers use credits at normal rates.
+  - After a failure, HireData's AI can keep answering for up to 5 minutes.
+- A chat answer that has already started can't be taken over.
 - In a chat, you see **Answered by HireData's AI** under the answer.
 - If your workspace is paused for credits, chats and automations get no backup.
 - With **Backup** off, that work stops until your provider answers again.
@@ -155,9 +160,10 @@ Click **⋯** next to the provider.
 
 - **Turn off** keeps the provider and its key.
   - If work stops, HireData first shows which, such as Ask AI steps.
-  - That work stays stopped until you choose another model.
+  - It starts again when you turn the provider on or choose another model.
 - **Delete** removes the provider and its key.
-  - Its work goes back to HireData's AI, at normal credit rates.
+  - Its default models go back to **Automatic**, at normal credit rates.
+  - Ask AI steps that used it go back to the default for **Automations**.
 
 ## If something doesn't work
 

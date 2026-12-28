@@ -35,13 +35,18 @@ Ils choisissent aussi les modèles par défaut.
 ## Connecter un fournisseur
 
 1. Allez dans **Settings** → **AI providers**.
-2. Cliquez sur **Add provider** et choisissez votre fournisseur.
+2. Choisissez votre fournisseur.
+   - Vous en avez déjà un ? Cliquez d'abord sur **Add provider**.
 3. Saisissez votre clé. **Open key page** ouvre le site de votre fournisseur.
 4. Choisissez la **Data location** si votre fournisseur propose les deux.
 5. Cliquez sur **Add provider**. HireData vérifie la clé et liste vos modèles.
 6. Choisissez un **Model** et son usage, puis cliquez sur **Set as default**.
 
-À la dernière étape, **Skip** connecte le fournisseur sans l'utiliser pour l'instant.
+À la dernière étape, **Skip** laisse vos modèles par défaut inchangés.
+
+DeepL saute cette étape.
+
+Si **Translations** est sur **Automatic**, DeepL prend aussitôt le relais.
 
 Pas encore de clé ? Voir [Obtenir une clé pour votre fournisseur d'IA](/fr/beta/ai-provider-keys).
 
@@ -55,7 +60,7 @@ HireData chiffre votre clé et ne l'affiche plus jamais.
 
 ## Choisir où vos données sont traitées
 
-Un nouvel espace de travail n'autorise que les fournisseurs dans l'UE.
+Un nouvel espace de travail n'autorise que les fournisseurs sous **In the EU**.
 
 | Emplacement des données | Fournisseurs |
 | --- | --- |
@@ -69,10 +74,11 @@ Pour un fournisseur hors de l'UE, activez **Allow** à côté de **Outside the E
 - Ce réglage s'applique à tout l'espace de travail.
 - D'ici là, ces fournisseurs affichent **Not allowed** et ne font aucun travail.
 - Pour désactiver **Allow**, désactivez d'abord les fournisseurs hors de l'UE.
+  - Changez aussi tout modèle par défaut situé hors de l'UE.
 
 <Warning>
-  Pour l'UE, certains fournisseurs exigent un abonnement précis ou un accord.
-  [Vérifiez votre fournisseur](/fr/beta/ai-provider-keys) avant de le connecter.
+  **In the EU** ne garantit pas que tout le traitement reste dans l'UE.
+  [Vérifiez ce qu'exige votre fournisseur](/fr/beta/ai-provider-keys) avant de le connecter.
 </Warning>
 
 <Frame caption="Vos fournisseurs, regroupés par emplacement des données.">
@@ -137,9 +143,13 @@ Choisissez ensuite un fournisseur et un modèle.
 
 ## Décider quoi faire en cas de panne
 
-Avec **Backup**, l'IA de HireData prend le relais si votre fournisseur ne répond pas.
+**Backup** est activé par défaut.
+
+L'IA de HireData prend le relais si votre fournisseur ne peut pas répondre.
 
 - Les réponses de secours utilisent des crédits au tarif normal.
+  - Après une panne, elles peuvent continuer pendant 5 minutes au plus.
+- Le secours ne peut pas reprendre une réponse de chat déjà commencée.
 - Dans un chat, **Answered by HireData's AI** s'affiche sous la réponse.
 - Si votre espace de travail est en pause faute de crédits, il n'y a pas de secours.
   - Cela vaut pour les chats et les automatisations.
@@ -165,9 +175,10 @@ Cliquez sur **⋯** à côté du fournisseur.
 
 - **Turn off** conserve le fournisseur et sa clé.
   - Si un travail s'arrête, HireData le montre d'abord (étapes Ask AI, etc.).
-  - Ce travail reste arrêté jusqu'à ce que vous choisissiez un autre modèle.
+  - Il reprend si vous réactivez le fournisseur ou changez de modèle.
 - **Delete** supprime le fournisseur et sa clé.
-  - L'IA de HireData reprend son travail, au tarif normal en crédits.
+  - Ses modèles par défaut repassent sur **Automatic** (crédits normaux).
+  - Ses étapes Ask AI reprennent le modèle par défaut d'**Automations**.
 
 ## Si quelque chose ne fonctionne pas
 

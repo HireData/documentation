@@ -52,7 +52,8 @@ EUrouter verwerkt alles in Europa.
 ## Orq.ai
 
 1. Koppel in [Orq.ai](https://my.orq.ai) een provider en zet de modellen aan die je nodig hebt.
-2. Ga naar de instellingen van je Orq.ai-workspace en maak een API-sleutel aan.
+2. Ga naar **Settings** → **API Keys** en maak een sleutel aan.
+   - Kies een project dat deze modellen mag gebruiken.
 3. Plak hem in HireData en kies de **Data location**.
 
 **In the EU** staat alleen modellen toe die Orq.ai in de EU draait.
@@ -70,7 +71,7 @@ Je kunt inloggen met een API-sleutel of met een access key.
 
 Gebruik geen kortlopende sleutel. Die werkt na maximaal 12 uur niet meer.
 
-Een langlopende sleutel heeft een einddatum. Vervang hem in HireData op tijd.
+Heeft je langlopende sleutel een einddatum? Vervang hem dan op tijd in HireData.
 
 **Met een access key**
 
@@ -92,6 +93,8 @@ Deze regio's tellen als in de EU:
 
 Londen en Zürich tellen als buiten de EU.
 
+Wil je in de EU blijven? Kies dan geen model met **Global** in de naam of ID.
+
 Voor sommige Anthropic-modellen vul je bij AWS eerst een gebruiksformulier in.
 
 ## Microsoft Azure
@@ -101,7 +104,8 @@ Voor sommige Anthropic-modellen vul je bij AWS eerst een gebruiksformulier in.
    - Het adres ziet eruit als `https://example.openai.azure.com`.
 3. Vul in HireData het **Address** en de **API key** in.
 4. Kies de **Data location** die bij je deployment past.
-5. Klik onder **Models** op **Add model** voor elke deployment die je wilt gebruiken.
+5. Vul onder **Models** de **Deployment name** in.
+6. Klik op **Add model** om nog een deployment toe te voegen.
 
 Het type deployment bepaalt waar Azure je gegevens verwerkt.
 
@@ -113,15 +117,18 @@ HireData ziet je type deployment niet. Controleer het voordat je **In the EU** k
 
 ## Google Vertex AI
 
-1. Open in Google Cloud [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
-2. Maak een serviceaccount aan met de rol `roles/aiplatform.user`.
-3. Open het account en ga naar **Keys** → **Add key** → **Create new key**.
-4. Kies **JSON**. Google downloadt een bestand.
-5. Sleep dat bestand naar HireData en kies de **Data location**.
+1. Zet in Google Cloud facturering en de API `aiplatform.googleapis.com` aan.
+2. Open [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Maak een serviceaccount aan met de rol `roles/aiplatform.user`.
+4. Open het account en ga naar **Keys** → **Add key** → **Create new key**.
+5. Kies **JSON** en klik op **Create**. Google downloadt een bestand.
+6. Sleep dat bestand naar HireData en kies de **Data location**.
 
 Blokkeert Google nieuwe sleutels? Laat je Google Cloud-beheerder ze eerst toestaan.
 
-Zet Claude-modellen aan in de Model Garden voordat je ze gebruikt.
+Wil je Claude gebruiken? Zet het model eerst aan in de Model Garden van Google.
+
+Zet het daarna aan in HireData, onder **Edit** → **Models**.
 
 ## Mistral
 
@@ -132,16 +139,19 @@ Je hebt een Mistral-abonnement met API-toegang nodig.
 
 Mistral host gegevens standaard in de EU.
 
+Het belooft niet dat elk verzoek daar wordt verwerkt.
+
 ## OpenAI
 
 1. Open [de sleutels van OpenAI](https://platform.openai.com/api-keys) en maak een sleutel aan.
 2. Plak hem in HireData en kies de **Data location**.
 
-**In the EU** werkt alleen met een sleutel van een OpenAI-project in Europa.
+Voor **In the EU** heb je een OpenAI-project met dataresidentie in Europa nodig.
 
 - OpenAI moet je organisatie hiervoor goedkeuren. Neem contact op met hun salesteam.
 - Je kiest de regio als je het project aanmaakt. Later wijzigen kan niet.
 - OpenAI rekent meer voor nieuwere modellen in deze regio.
+- De regio omvat ook Zwitserland en de rest van de EER.
 
 ## DeepL
 
@@ -153,6 +163,10 @@ DeepL doet alleen vertalingen.
 Je hebt een betaald DeepL API-abonnement nodig.
 
 HireData accepteert geen sleutel van het gratis abonnement.
+
+Standaard kan DeepL teksten ook buiten de EU verwerken.
+
+Moet alles in de EU blijven? Vraag DeepL dan naar dataresidentie.
 
 ## Anthropic
 

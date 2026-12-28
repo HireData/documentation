@@ -33,13 +33,18 @@ Owner, Admins und Partner-Manager können Anbieter verbinden und Modelle festleg
 ## Einen Anbieter verbinden
 
 1. Gehen Sie zu **Settings** → **AI providers**.
-2. Klicken Sie auf **Add provider** und wählen Sie Ihren Anbieter.
+2. Wählen Sie Ihren Anbieter.
+   - Haben Sie schon einen? Klicken Sie zuerst auf **Add provider**.
 3. Geben Sie Ihren Schlüssel ein. **Open key page** öffnet die Website des Anbieters.
 4. Wählen Sie die **Data location**, wenn Ihr Anbieter beide bietet.
 5. Klicken Sie auf **Add provider**. HireData prüft den Schlüssel und zeigt die Modelle.
 6. Wählen Sie ein **Model** und seinen Zweck. Klicken Sie auf **Set as default**.
 
-Klicken Sie im letzten Schritt auf **Skip**, um den Anbieter noch nicht zu nutzen.
+Mit **Skip** im letzten Schritt bleiben Ihre Standardmodelle unverändert.
+
+DeepL überspringt diesen Schritt.
+
+Steht **Translations** auf **Automatic**, übernimmt DeepL die Übersetzungen sofort.
 
 Noch kein Schlüssel? Siehe [Schlüssel für Ihren KI-Anbieter erstellen](/de/beta/ai-provider-keys).
 
@@ -53,7 +58,7 @@ HireData speichert Ihren Schlüssel verschlüsselt und zeigt ihn nie wieder an.
 
 ## Festlegen, wo Ihre Daten verarbeitet werden
 
-Neue Workspaces erlauben nur Anbieter in der EU.
+Neue Workspaces erlauben nur Anbieter, die unter **In the EU** stehen.
 
 | Datenstandort | Anbieter |
 | --- | --- |
@@ -67,10 +72,11 @@ Für Anbieter außerhalb der EU schalten Sie **Allow** neben **Outside the EU** 
 - Das gilt für den ganzen Workspace.
 - Bis dahin zeigen diese Anbieter **Not allowed** und arbeiten nicht.
 - Vor dem Ausschalten von **Allow** schalten Sie zuerst diese Anbieter aus.
+  - Ändern Sie auch Standardmodelle, die außerhalb der EU laufen.
 
 <Warning>
-  Manche Anbieter verlangen für die EU einen bestimmten Tarif oder eine Freigabe.
-  [Prüfen Sie Ihren Anbieter](/de/beta/ai-provider-keys), bevor Sie ihn verbinden.
+  **In the EU** garantiert nicht, dass die gesamte Verarbeitung in der EU bleibt.
+  [Prüfen Sie, was Ihr Anbieter braucht](/de/beta/ai-provider-keys), bevor Sie ihn verbinden.
 </Warning>
 
 <Frame caption="Ihre Anbieter, nach Datenstandort gruppiert.">
@@ -134,9 +140,13 @@ Wählen Sie dann einen Anbieter und ein Modell.
 
 ## Festlegen, was bei einem Ausfall passiert
 
-Mit **Backup** springt die KI von HireData ein, wenn Ihr Anbieter nicht antwortet.
+**Backup** ist standardmäßig eingeschaltet.
+
+Die KI von HireData springt ein, wenn Ihr Anbieter nicht antworten kann.
 
 - Antworten des Backups verbrauchen Credits zum normalen Satz.
+  - Nach einem Ausfall kann das Backup bis zu 5 Minuten weiter antworten.
+- Eine bereits begonnene Chat-Antwort kann das Backup nicht übernehmen.
 - Im Chat steht dann **Answered by HireData's AI** unter der Antwort.
 - Ist Ihr Workspace wegen Credits pausiert, gibt es für Chats kein Backup.
   - Dasselbe gilt für Automatisierungen.
@@ -162,9 +172,10 @@ Klicken Sie neben dem Anbieter auf **⋯**.
 
 - **Turn off** behält den Anbieter und seinen Schlüssel.
   - Stoppt dadurch Arbeit, zeigt HireData sie zuerst, etwa Ask-AI-Schritte.
-  - Diese Arbeit ruht, bis Sie ein anderes Modell wählen.
+  - Sie ruht, bis Sie ihn einschalten oder ein anderes Modell wählen.
 - **Delete** entfernt den Anbieter und seinen Schlüssel.
-  - Seine Arbeit übernimmt wieder die KI von HireData, zu normalen Credits.
+  - Seine Standardmodelle gehen auf **Automatic** zurück (normale Credits).
+  - Ask-AI-Schritte nutzen wieder den Standard für **Automations**.
 
 ## Wenn etwas nicht funktioniert
 

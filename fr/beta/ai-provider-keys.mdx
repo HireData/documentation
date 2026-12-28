@@ -52,7 +52,8 @@ EUrouter traite tout en Europe.
 ## Orq.ai
 
 1. Dans [Orq.ai](https://my.orq.ai), connectez un fournisseur et activez vos modèles.
-2. Créez une clé API dans les réglages de votre espace de travail Orq.ai.
+2. Allez dans **Settings** → **API Keys** et créez une clé.
+   - Choisissez un projet qui a accès à ces modèles.
 3. Collez-la dans HireData et choisissez la **Data location**.
 
 **In the EU** n'autorise que les modèles qu'Orq.ai exécute dans l'UE.
@@ -70,7 +71,7 @@ Vous pouvez vous connecter avec une clé API ou avec une clé d'accès.
 
 N'utilisez pas de clé à court terme. Elle expire au bout de 12 heures au plus.
 
-Une clé à long terme a une date de fin. Remplacez-la à temps dans HireData.
+Votre clé à long terme a une date de fin ? Remplacez-la à temps dans HireData.
 
 **Avec une clé d'accès**
 
@@ -92,6 +93,8 @@ Ces régions comptent comme étant dans l'UE :
 
 Londres et Zurich comptent comme étant hors de l'UE.
 
+Pour rester dans l'UE, évitez les modèles avec **Global** dans le nom ou l'ID.
+
 Pour certains modèles d'Anthropic, AWS demande d'abord un formulaire d'usage.
 
 ## Microsoft Azure
@@ -101,7 +104,8 @@ Pour certains modèles d'Anthropic, AWS demande d'abord un formulaire d'usage.
    - L'adresse ressemble à `https://example.openai.azure.com`.
 3. Dans HireData, saisissez l'**Address** et l'**API key**.
 4. Choisissez la **Data location** qui correspond à votre déploiement.
-5. Sous **Models**, cliquez sur **Add model** pour chaque déploiement à utiliser.
+5. Sous **Models**, saisissez le **Deployment name**.
+6. Cliquez sur **Add model** pour ajouter un autre déploiement.
 
 Le type de déploiement détermine où Azure traite vos données.
 
@@ -113,15 +117,19 @@ HireData ne voit pas ce type. Vérifiez-le avant de choisir **In the EU**.
 
 ## Google Vertex AI
 
-1. Dans Google Cloud, ouvrez [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
-2. Créez un compte de service avec le rôle `roles/aiplatform.user`.
-3. Ouvrez le compte, puis **Keys** → **Add key** → **Create new key**.
-4. Choisissez **JSON**. Google télécharge un fichier.
-5. Déposez ce fichier dans HireData et choisissez la **Data location**.
+1. Dans Google Cloud, activez la facturation.
+   - Activez aussi l'API `aiplatform.googleapis.com`.
+2. Ouvrez [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Créez un compte de service avec le rôle `roles/aiplatform.user`.
+4. Ouvrez le compte, puis **Keys** → **Add key** → **Create new key**.
+5. Choisissez **JSON** et cliquez sur **Create** pour télécharger le fichier.
+6. Déposez ce fichier dans HireData et choisissez la **Data location**.
 
 Google bloque les nouvelles clés ? Votre admin Google Cloud doit les autoriser.
 
-Activez les modèles Claude dans le Model Garden avant de les utiliser.
+Pour Claude, activez d'abord le modèle dans le Model Garden de Google.
+
+Activez-le ensuite dans HireData, sous **Edit** → **Models**.
 
 ## Mistral
 
@@ -132,16 +140,19 @@ Il vous faut un abonnement Mistral avec accès à l'API.
 
 Mistral héberge les données dans l'UE par défaut.
 
+Il ne garantit pas que chaque requête y soit traitée.
+
 ## OpenAI
 
 1. Ouvrez les [clés OpenAI](https://platform.openai.com/api-keys) et créez une clé.
 2. Collez-la dans HireData et choisissez la **Data location**.
 
-**In the EU** exige une clé d'un projet OpenAI situé en Europe.
+**In the EU** exige un projet OpenAI avec résidence des données en Europe.
 
 - OpenAI doit approuver votre organisation. Contactez leur équipe commerciale.
 - Vous choisissez la région à la création du projet. Elle est ensuite définitive.
 - OpenAI facture plus cher les modèles récents dans cette région.
+- La région couvre aussi la Suisse et le reste de l'EEE.
 
 ## DeepL
 
@@ -153,6 +164,10 @@ DeepL ne fait que des traductions.
 Il vous faut un abonnement payant à l'API DeepL.
 
 HireData n'accepte pas les clés de l'offre gratuite.
+
+Par défaut, DeepL peut aussi traiter des textes hors de l'UE.
+
+Tout doit rester dans l'UE ? Demandez la résidence des données à DeepL.
 
 ## Anthropic
 

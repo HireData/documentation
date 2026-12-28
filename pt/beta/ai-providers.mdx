@@ -35,13 +35,17 @@ Também escolhem os modelos predefinidos.
 ## Ligar um fornecedor
 
 1. Vá a **Settings** → **AI providers**.
-2. Clique em **Add provider** e escolha o seu fornecedor.
+2. Escolha o seu fornecedor. Já tem um? Clique primeiro em **Add provider**.
 3. Introduza a sua chave. **Open key page** abre o site do seu fornecedor.
 4. Escolha a **Data location** se o seu fornecedor oferecer ambas.
 5. Clique em **Add provider**. A HireData verifica a chave e lista os modelos.
 6. Escolha um **Model** e para que o usar. Depois clique em **Set as default**.
 
-No último passo, **Skip** liga o fornecedor sem o usar para já.
+No último passo, **Skip** mantém os seus modelos predefinidos como estão.
+
+O DeepL salta esse passo.
+
+Se **Translations** estiver em **Automatic**, o DeepL assume logo as traduções.
 
 Ainda não tem uma chave? Consulte [Obter uma chave para o seu fornecedor de IA](/pt/beta/ai-provider-keys).
 
@@ -55,7 +59,7 @@ A HireData guarda a sua chave cifrada e nunca mais a mostra.
 
 ## Escolher onde os seus dados são tratados
 
-Um novo espaço de trabalho só permite fornecedores na UE.
+Um novo espaço de trabalho só permite os fornecedores em **In the EU**.
 
 | Localização dos dados | Fornecedores |
 | --- | --- |
@@ -69,10 +73,11 @@ Para usar um fornecedor fora da UE, ative **Allow** ao lado de **Outside the EU*
 - Aplica-se a todo o espaço de trabalho.
 - Até lá, esses fornecedores mostram **Not allowed** e não fazem nada.
 - Para desativar **Allow**, desative primeiro os fornecedores fora da UE.
+  - Altere também os modelos predefinidos que correm fora da UE.
 
 <Warning>
-  Para a UE, alguns fornecedores exigem um certo plano ou aprovação.
-  [Verifique o seu fornecedor](/pt/beta/ai-provider-keys) antes de o ligar.
+  **In the EU** não garante que todo o tratamento fique na UE.
+  [Veja o que o seu fornecedor exige](/pt/beta/ai-provider-keys) antes de o ligar.
 </Warning>
 
 <Frame caption="Os seus fornecedores, agrupados por localização dos dados.">
@@ -136,9 +141,13 @@ Depois escolha um fornecedor e um modelo.
 
 ## Decidir o que acontece quando o fornecedor falha
 
-Com **Backup** ativo, a IA da HireData assume se o seu fornecedor não responder.
+**Backup** está ativo por predefinição.
+
+A IA da HireData assume se o seu fornecedor não puder responder.
 
 - As respostas de reserva usam créditos à taxa normal.
+  - Após uma falha, podem continuar durante um máximo de 5 minutos.
+- A reserva não pode assumir uma resposta de chat que já começou.
 - Num chat, vê **Answered by HireData's AI** por baixo da resposta.
 - Se o espaço de trabalho estiver em pausa por falta de créditos, não há reserva.
   - Isto aplica-se aos chats e às automações.
@@ -166,9 +175,10 @@ Clique em **⋯** ao lado do fornecedor.
 
 - **Turn off** mantém o fornecedor e a chave.
   - Se algo parar, a HireData mostra-o primeiro, como passos Ask AI.
-  - Esse trabalho fica parado até escolher outro modelo.
+  - Recomeça quando ativar o fornecedor ou escolher outro modelo.
 - **Delete** remove o fornecedor e a chave.
-  - O trabalho volta para a IA da HireData, com créditos normais.
+  - Os modelos predefinidos voltam a **Automatic**, com créditos normais.
+  - Os passos Ask AI voltam ao predefinido de **Automations**.
 
 ## Se algo não funcionar
 

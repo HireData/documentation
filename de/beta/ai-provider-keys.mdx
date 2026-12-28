@@ -52,7 +52,8 @@ EUrouter verarbeitet alles in Europa.
 ## Orq.ai
 
 1. Verbinden Sie in [Orq.ai](https://my.orq.ai) einen Anbieter und schalten Sie die Modelle ein.
-2. Erstellen Sie in den Einstellungen Ihres Orq.ai-Workspace einen API-Schlüssel.
+2. Gehen Sie zu **Settings** → **API Keys** und erstellen Sie einen Schlüssel.
+   - Wählen Sie ein Projekt, das diese Modelle nutzen darf.
 3. Fügen Sie ihn in HireData ein und wählen Sie die **Data location**.
 
 **In the EU** erlaubt nur Modelle, die Orq.ai in der EU betreibt.
@@ -70,7 +71,7 @@ Sie können sich mit einem API-Schlüssel oder einem Access Key anmelden.
 
 Nutzen Sie keinen kurzfristigen Schlüssel. Er gilt höchstens 12 Stunden.
 
-Ein langfristiger Schlüssel läuft ab. Ersetzen Sie ihn in HireData rechtzeitig.
+Hat Ihr langfristiger Schlüssel ein Ablaufdatum? Ersetzen Sie ihn rechtzeitig.
 
 **Mit einem Access Key**
 
@@ -92,6 +93,8 @@ Diese Regionen zählen zur EU:
 
 London und Zürich zählen als außerhalb der EU.
 
+Für die EU wählen Sie kein Modell mit **Global** im Namen oder in der ID.
+
 Für einige Anthropic-Modelle füllen Sie bei AWS zuerst ein Formular zur Nutzung aus.
 
 ## Microsoft Azure
@@ -102,7 +105,8 @@ Für einige Anthropic-Modelle füllen Sie bei AWS zuerst ein Formular zur Nutzun
    - Die Adresse sieht so aus: `https://example.openai.azure.com`.
 3. Geben Sie in HireData **Address** und **API key** ein.
 4. Wählen Sie die **Data location**, die zu Ihrer Bereitstellung passt.
-5. Klicken Sie unter **Models** für jede Bereitstellung auf **Add model**.
+5. Geben Sie unter **Models** den **Deployment name** ein.
+6. Mit **Add model** fügen Sie eine weitere Bereitstellung hinzu.
 
 Der Bereitstellungstyp bestimmt, wo Azure Ihre Daten verarbeitet.
 
@@ -114,15 +118,19 @@ HireData sieht den Typ nicht. Prüfen Sie ihn, bevor Sie **In the EU** wählen.
 
 ## Google Vertex AI
 
-1. Öffnen Sie in Google Cloud die [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
-2. Erstellen Sie ein Dienstkonto mit der Rolle `roles/aiplatform.user`.
-3. Öffnen Sie das Konto. Gehen Sie zu **Keys** → **Add key** → **Create new key**.
-4. Wählen Sie **JSON**. Google lädt eine Datei herunter.
-5. Ziehen Sie die Datei in HireData und wählen Sie die **Data location**.
+1. Aktivieren Sie in Google Cloud die Abrechnung.
+   - Aktivieren Sie auch die API `aiplatform.googleapis.com`.
+2. Öffnen Sie die [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Erstellen Sie ein Dienstkonto mit der Rolle `roles/aiplatform.user`.
+4. Öffnen Sie das Konto. Gehen Sie zu **Keys** → **Add key** → **Create new key**.
+5. Wählen Sie **JSON** und klicken Sie auf **Create**, um die Datei zu laden.
+6. Ziehen Sie die Datei in HireData und wählen Sie die **Data location**.
 
 Blockiert Google neue Schlüssel? Dann muss Ihr Google-Cloud-Admin sie erst erlauben.
 
-Schalten Sie Claude-Modelle im Model Garden ein, bevor Sie sie nutzen.
+Für Claude schalten Sie das Modell zuerst im Model Garden von Google ein.
+
+Schalten Sie es danach in HireData ein, unter **Edit** → **Models**.
 
 ## Mistral
 
@@ -133,16 +141,19 @@ Sie brauchen einen Mistral-Tarif mit API-Zugang.
 
 Mistral speichert Daten standardmäßig in der EU.
 
+Es sagt aber nicht zu, dass jede Anfrage dort verarbeitet wird.
+
 ## OpenAI
 
 1. Öffnen Sie die [Schlüssel bei OpenAI](https://platform.openai.com/api-keys) und erstellen Sie einen.
 2. Fügen Sie ihn in HireData ein und wählen Sie die **Data location**.
 
-**In the EU** funktioniert nur mit einem Schlüssel aus einem OpenAI-Projekt in Europa.
+**In the EU** erfordert ein OpenAI-Projekt mit Datenresidenz in Europa.
 
 - OpenAI muss Ihre Organisation freigeben. Wenden Sie sich an deren Vertrieb.
 - Sie wählen die Region beim Anlegen des Projekts. Später geht das nicht mehr.
 - OpenAI berechnet für neuere Modelle in dieser Region mehr.
+- Die Region umfasst auch die Schweiz und den übrigen EWR.
 
 ## DeepL
 
@@ -154,6 +165,10 @@ DeepL übernimmt nur Übersetzungen.
 Sie brauchen einen kostenpflichtigen DeepL-API-Tarif.
 
 Schlüssel aus dem kostenlosen Tarif nimmt HireData nicht an.
+
+Standardmäßig kann DeepL Texte auch außerhalb der EU verarbeiten.
+
+Muss alles in der EU bleiben? Fragen Sie DeepL nach Datenresidenz.
 
 ## Anthropic
 
