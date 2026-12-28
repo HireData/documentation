@@ -38,7 +38,7 @@ Ils choisissent aussi les modèles par défaut.
 2. Choisissez votre fournisseur.
    - Vous en avez déjà un ? Cliquez d'abord sur **Add provider**.
 3. Saisissez votre clé. **Open key page** ouvre le site de votre fournisseur.
-4. Choisissez la **Data location** si votre fournisseur propose les deux.
+4. Choisissez la **Data location** si possible : dans l'UE ou hors de l'UE.
 5. Cliquez sur **Add provider**. HireData vérifie la clé et liste vos modèles.
 6. Choisissez un **Model** et son usage, puis cliquez sur **Set as default**.
 
@@ -51,7 +51,7 @@ Si **Translations** est sur **Automatic**, DeepL prend aussitôt le relais.
 Pas encore de clé ? Voir [Obtenir une clé pour votre fournisseur d'IA](/fr/beta/ai-provider-keys).
 
 <Frame caption="Choisissez un fournisseur.">
-  <img src="/images/beta/new-app/ai-add-provider.webp" alt="Le panneau Add provider avec neuf fournisseurs dans l'UE, Anthropic et Google Gemini hors de l'UE, et deux points de terminaison personnalisés" width="380" />
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="Le panneau Add provider avec neuf fournisseurs dans l'UE, Anthropic et Google Gemini hors de l'UE, et deux endpoints personnalisés" width="380" />
 </Frame>
 
 Vous pouvez ajouter jusqu'à 20 fournisseurs.
@@ -66,13 +66,13 @@ Un nouvel espace de travail n'autorise que les fournisseurs sous **In the EU**.
 | --- | --- |
 | Dans l'UE | EUrouter, Mistral, DeepL |
 | Hors de l'UE | Anthropic, Google Gemini |
-| À vous de choisir | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, points de terminaison personnalisés |
+| À vous de choisir | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, endpoints personnalisés |
 | Selon la région AWS | Amazon Bedrock |
 
 Pour un fournisseur hors de l'UE, activez **Allow** à côté de **Outside the EU**.
 
 - Ce réglage s'applique à tout l'espace de travail.
-- D'ici là, ces fournisseurs affichent **Not allowed** et ne font aucun travail.
+- Sans cela, ces fournisseurs affichent **Not allowed** et ne font aucun travail.
 - Pour désactiver **Allow**, désactivez d'abord les fournisseurs hors de l'UE.
   - Changez aussi tout modèle par défaut situé hors de l'UE.
 
@@ -113,7 +113,7 @@ HireData active pour vous une sélection des modèles de votre fournisseur.
 
 Pour la modifier, cliquez sur **⋯** à côté du fournisseur, puis sur **Edit**.
 
-Allez ensuite à **Models**.
+Allez ensuite dans **Models**.
 
 - Les modèles activés sont proposés dans les chats et les étapes Ask AI.
   - Vous pouvez aussi en faire des modèles par défaut.
@@ -151,11 +151,11 @@ L'IA de HireData prend le relais si votre fournisseur ne peut pas répondre.
   - Après une panne, elles peuvent continuer pendant 5 minutes au plus.
 - Le secours ne peut pas reprendre une réponse de chat déjà commencée.
 - Dans un chat, **Answered by HireData's AI** s'affiche sous la réponse.
-- Si votre espace de travail est en pause faute de crédits, il n'y a pas de secours.
+- Si l'espace de travail est en pause faute de crédits, il n'y a pas de secours.
   - Cela vaut pour les chats et les automatisations.
 - Sans **Backup**, ce travail s'arrête jusqu'à ce que votre fournisseur réponde.
 
-HireData vous le demande une fois, quand votre fournisseur devient le choix par défaut.
+HireData le demande une fois, quand votre fournisseur devient celui par défaut.
 
 Vous pouvez changer d'avis plus tard sous **Default models**.
 
@@ -174,8 +174,9 @@ Les Admins reçoivent une notification quand un fournisseur a un problème.
 Cliquez sur **⋯** à côté du fournisseur.
 
 - **Turn off** conserve le fournisseur et sa clé.
-  - Si un travail s'arrête, HireData le montre d'abord (étapes Ask AI, etc.).
+  - Si un travail s'arrête, HireData vous dit lequel (étapes Ask AI, etc.).
   - Il reprend si vous réactivez le fournisseur ou changez de modèle.
+  - **Backup** ne remplace pas un fournisseur que vous désactivez.
 - **Delete** supprime le fournisseur et sa clé.
   - Ses modèles par défaut repassent sur **Automatic** (crédits normaux).
   - Ses étapes Ask AI reprennent le modèle par défaut d'**Automations**.
@@ -198,7 +199,7 @@ Cliquez sur **⋯** à côté du fournisseur, puis sur **Test**.
 
 Ouvrez [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) dans la nouvelle application.
 
-## Pages associées
+## Voir aussi
 
 - [Obtenir une clé pour votre fournisseur d'IA](/fr/beta/ai-provider-keys)
 - [L'agent](/fr/beta/agent)
