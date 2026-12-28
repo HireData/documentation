@@ -1,0 +1,190 @@
+---
+title: "Get a key for your AI provider"
+sidebarTitle: "AI provider keys"
+description: "Where to get the key for each AI provider you can connect to HireData, and what you need to keep your data in the EU."
+keywords:
+  - "api key"
+  - "ai provider"
+  - "amazon bedrock"
+  - "azure"
+  - "google vertex ai"
+  - "openrouter"
+  - "eurouter"
+  - "orq.ai"
+  - "openai"
+  - "mistral"
+  - "deepl"
+  - "anthropic"
+  - "gemini"
+---
+
+<Note>
+  This is part of the HireData beta. See [How the Beta Works](/beta/how-the-beta-works) to join.
+</Note>
+
+You create the key at your provider and paste it in HireData.
+
+[Connect your own AI provider](/beta/ai-providers) explains the steps in HireData.
+
+Three tips for every provider:
+
+- Create a separate key for HireData, so you can replace it on its own.
+- Check that your account has a balance or a payment method.
+- Copy the key right away, because many providers show it only once.
+
+## OpenRouter
+
+1. Open [OpenRouter keys](https://openrouter.ai/keys) and create a key.
+2. Paste it in HireData and choose the **Data location**.
+
+**In the EU** needs a Business or Enterprise plan at OpenRouter.
+
+OpenRouter's EU region also covers the UK and Switzerland.
+
+## EUrouter
+
+1. Add credit to your EUrouter account.
+2. Open [EUrouter keys](https://www.eurouter.ai/dashboard/keys) and create a key.
+3. Paste it in HireData.
+
+EUrouter processes everything in Europe.
+
+## Orq.ai
+
+1. In [Orq.ai](https://my.orq.ai), connect a provider and turn on the models you need.
+2. Go to the settings of your Orq.ai workspace and create an API key.
+3. Paste it in HireData and choose the **Data location**.
+
+**In the EU** only allows models that Orq.ai runs in the EU.
+
+## Amazon Bedrock
+
+You can sign in with an API key or with an access key.
+
+**With an API key**
+
+1. Open the [Bedrock console](https://console.aws.amazon.com/bedrock) in the region you want to use.
+2. Go to **API keys** → **Long-term API keys** and generate a key.
+3. In HireData, set **Sign in with** to **API key** and paste the key.
+4. Choose the same **AWS region**.
+
+Don't use a short-term key. It stops working after 12 hours at most.
+
+A long-term key has an end date. Replace it in HireData before then.
+
+**With an access key**
+
+1. Create an access key for an IAM user that can use Bedrock models.
+2. In HireData, set **Sign in with** to **Access key**.
+3. Fill in the **Access key ID** and **Secret access key**.
+4. Choose the **AWS region**.
+
+<img src="/images/beta/new-app/ai-add-bedrock.webp" alt="The Add Amazon Bedrock panel with Sign in with set to API key, an empty API key field and the AWS region eu-central-1" width="448" />
+
+These regions count as in the EU:
+
+- `eu-central-1` (Frankfurt)
+- `eu-west-1` (Ireland)
+- `eu-west-3` (Paris)
+- `eu-north-1` (Stockholm)
+- `eu-south-1` (Milan)
+- `eu-south-2` (Spain)
+
+London and Zurich count as outside the EU.
+
+Some Anthropic models ask you to fill in a use case form at AWS first.
+
+## Microsoft Azure
+
+1. Deploy a model in your Azure resource and note the **deployment name**.
+2. Copy the address and a key of the resource.
+   - The address looks like `https://example.openai.azure.com`.
+3. In HireData, fill in the **Address** and **API key**.
+4. Choose the **Data location** that matches your deployment.
+5. Under **Models**, click **Add model** for each deployment you want to use.
+
+The deployment type decides where Azure processes your data.
+
+- **Data Zone Standard** in the EU zone stays in the EU Data Boundary.
+- **Standard** stays in the Azure geography of your resource.
+- **Global Standard** can process data in any region.
+
+HireData can't see your deployment type, so check it before you choose **In the EU**.
+
+## Google Vertex AI
+
+1. In Google Cloud, open [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+2. Create a service account with the role `roles/aiplatform.user`.
+3. Open the account and go to **Keys** → **Add key** → **Create new key**.
+4. Choose **JSON**. Google downloads a file.
+5. Drop that file in HireData and choose the **Data location**.
+
+Does Google block new keys? Your Google Cloud admin has to allow them first.
+
+Turn on Claude models in the Model Garden before you use them.
+
+## Mistral
+
+1. Open [Mistral keys](https://console.mistral.ai/api-keys) and create a key.
+2. Paste it in HireData.
+
+You need a Mistral plan with API access.
+
+Mistral hosts data in the EU by default.
+
+## OpenAI
+
+1. Open [OpenAI keys](https://platform.openai.com/api-keys) and create a key.
+2. Paste it in HireData and choose the **Data location**.
+
+**In the EU** only works with a key from an OpenAI project in Europe.
+
+- OpenAI has to approve your organisation for this. Contact their sales team.
+- You choose the region when you create the project. You can't change it later.
+- OpenAI charges more for newer models in this region.
+
+## DeepL
+
+DeepL only does translations.
+
+1. Open [DeepL keys](https://www.deepl.com/your-account/keys) and create a key.
+2. Paste it in HireData.
+
+You need a paid DeepL API plan. HireData doesn't accept a key from the free plan.
+
+## Anthropic
+
+1. Open [Anthropic keys](https://platform.claude.com/keys/api-keys) and create a key.
+2. Paste it in HireData.
+
+Anthropic has no option to process data only in the EU.
+
+To keep Claude in the EU, use Amazon Bedrock or EUrouter, for example.
+
+## Google Gemini
+
+1. Open [Gemini keys](https://aistudio.google.com/apikey) and create a key.
+2. Paste it in HireData.
+
+Turn on billing for the Google project of your key.
+
+Google Gemini has no option to process data only in the EU.
+
+To keep Gemini in the EU, use Google Vertex AI.
+
+## Custom endpoint
+
+Use this for an AI service that isn't in the list, or for one you run yourself.
+
+1. Choose **OpenAI-compatible** or **Anthropic-compatible**.
+2. Fill in a **Name** and the **Address**, such as `https://ai.example.com/v1`.
+3. Add an **API key** or **Headers** if your endpoint needs them.
+4. Choose the **Data location**. HireData can't check this for you.
+5. Click **Add model** if your endpoint doesn't list its models.
+
+The address must be public and start with `https://`.
+
+## Related
+
+- [Connect your own AI provider](/beta/ai-providers)
+- [How the Beta Works](/beta/how-the-beta-works)

@@ -1,7 +1,7 @@
 ---
 title: "Prompt"
 sidebarTitle: "Prompt"
-description: "The Prompt step in a HireData automation, the Ask AI drawer: intents, inputs, output fields, language, model settings, and what it returns."
+description: "The Prompt step in a HireData automation, the Ask AI drawer: intents, inputs, output fields, language, answer length, and what it returns."
 keywords:
   - "prompt step"
   - "ask ai"
@@ -11,7 +11,6 @@ keywords:
   - "classify"
   - "output field"
   - "reference as"
-  - "speed vs quality"
 ---
 
 **Prompt** asks an AI model to do something with the run's data and returns the answer as fields for later steps. The drawer is headed **Ask AI**. **Preview** in its footer runs the prompt against sample data before you save.
@@ -33,8 +32,6 @@ The drawer opens on the question **What should the AI do?** with eight intents. 
 - **Language**. The language of the answer, default **None**, which matches the language of the input.
 - **Advanced**. Collapsed by default.
   - **Step name**. Replaces the automatic name in the drawer header only. The canvas card and the variable names keep the automatic name. Every task drawer offers the same rename when you hover its name in the header.
-  - **Speed vs quality**. **Fast** (quick, lower cost), **Balanced**, or **Quality** (best results, slower).
-  - **Creativity**. **Precise** (consistent, factual), **Balanced**, or **Creative** (more varied).
   - **Answer length**. **Short**, **Medium**, **Long**, or **Auto**.
 
 ### New output field
@@ -44,13 +41,13 @@ The drawer opens on the question **What should the AI do?** with eight intents. 
 - **Choose Field Type**. A **Search types...** box and the types in groups. Basics: Text, Number, Yes / No, List, ID. Date & Time: Date, Time, Datetime. People & Places: Email, Phone, Address, Country, Language, Locale, Timezone. Web & Media: URL, Domain, IP Address, Image, File, Color, Font. Advanced: Whole number, Decimal.
 - **Configure your field**. **Name** is the label you see. **Reference as** is the variable name, default `text` for a Text field. **What is it for? (optional)** tells the model what to put in the field. **Save & New** saves and starts another; **Done** closes.
 
-<img src="/images/automations/17-prompt-drawer.png" alt="The Ask AI drawer with Custom chosen, a prompt in the Input tab, an empty Hints box, one output field named Greeting, Language set to None, and the Advanced section open on Fast, Precise, and Auto" width="384" />
+<img src="/images/automations/17-prompt-drawer.png" alt="The Ask AI drawer with Custom chosen, a prompt in the Input tab, an empty Hints box, one output field named Greeting, Language set to None, and the Advanced section open with Answer length on Auto" width="384" />
 
 ### On the canvas
 
-The card shows a **Task** badge, "Ask AI" followed by the intent, the prompt text, a chip per output field, and the three Advanced values. A variable in the prompt shows as a badge with the field's name.
+The card shows a **Task** badge, "Ask AI" followed by the intent, the prompt text, a chip per output field, and the answer length. A variable in the prompt shows as a badge with the field's name.
 
-<img src="/images/automations/27-prompt-card.png" alt="An Ask AI: Custom card on the canvas with the prompt text, a Greeting output chip, and the chips Fast, Precise, and Auto" width="380" />
+<img src="/images/automations/27-prompt-card.png" alt="An Ask AI: Custom card on the canvas with the prompt text, a Greeting output chip, and the chip Auto" width="380" />
 
 ## What it outputs
 

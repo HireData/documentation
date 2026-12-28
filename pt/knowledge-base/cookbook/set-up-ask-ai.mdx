@@ -82,22 +82,22 @@ Dê a cada campo o seu próprio nome em **Reference as**. É por esse nome que o
   Use um campo **List** ou **Yes / No** para tudo aquilo em que um passo seguinte se baseia para escolher um ramo. Uma lista só pode devolver uma das suas opções; texto livre dá uma frase diferente de cada vez.
 </Tip>
 
-### 5. Defina a língua e as opções do modelo
+### 5. Defina a língua e a extensão da resposta
 
 - **Language**: deixe em **None** para responder na língua da entrada, ou defina uma língua fixa quando o registo ou a mensagem a exige.
-- **Advanced**: escolha **Speed vs quality**, **Creativity** e **Answer length**. Para pontuações e verificações, **Precise** dá as respostas mais consistentes.
+- **Advanced**: escolha a **Answer length**: **Short**, **Medium**, **Long** ou **Auto**.
 
 <img
   src="/images/automations/17-prompt-drawer.png"
-  alt="O painel Ask AI com Custom escolhido, um prompt no separador Input, a caixa Hints vazia, um campo de resultado, Language em None e a secção Advanced aberta em Fast, Precise e Auto"
+  alt="O painel Ask AI com Custom escolhido, um prompt no separador Input, a caixa Hints vazia, um campo de resultado, Language em None e a secção Advanced aberta com Answer length em Auto"
   width="384"
 />
 
-Depois de guardado, o passo aparece na tela com o seu prompt, uma etiqueta por campo de resultado e as definições Advanced:
+Depois de guardado, o passo aparece na tela com o seu prompt, uma etiqueta por campo de resultado e a extensão da resposta:
 
 <img
   src="/images/automations/27-prompt-card.png"
-  alt="Um cartão Ask AI: Custom na tela com o texto do prompt, uma etiqueta de resultado e as etiquetas Fast, Precise e Auto"
+  alt="Um cartão Ask AI: Custom na tela com o texto do prompt, uma etiqueta de resultado e a etiqueta Auto"
   width="380"
 />
 
@@ -137,7 +137,7 @@ Passos seguintes comuns:
 | A resposta é vaga ou ignora este registo | A instrução não tem variáveis. Insira os campos necessários em **Input** ou adicione-os em **Variables**. |
 | Um campo de resultado está sempre vazio ou é substituído | Dois campos têm o mesmo **Reference as**. Dê a cada campo o seu próprio nome. |
 | A resposta vem na língua errada | **Language** está em **None**, por isso segue a entrada. Defina uma língua fixa. |
-| As respostas variam muito entre registos semelhantes | Defina **Creativity** como **Precise** e torne a instrução mais específica sobre o que uma boa resposta contém. |
+| As respostas variam muito entre registos semelhantes | Torne a instrução mais específica sobre o que uma boa resposta contém. |
 | A execução aparece como Cancelled no passo Ask AI | O modelo não conseguiu devolver uma resposta que corresponda aos campos. Leia o motivo na cronologia, verifique as entradas e simplifique os campos. |
 | Um passo seguinte usa um valor errado | Verifique o resultado com um **Filter** antes desse passo e teste o caso em **Preview**. |
 | O nome do passo na tela não mudou | **Step name** só altera o título do painel. O cartão e os nomes das variáveis mantêm o nome automático. |

@@ -1,7 +1,7 @@
 ---
 title: "Prompt"
 sidebarTitle: "Prompt"
-description: "De Prompt-stap in een HireData-automatisering, de Ask AI-drawer: intents, inputs, outputvelden, taal, modelinstellingen en wat deze teruggeeft."
+description: "De Prompt-stap in een HireData-automatisering, de Ask AI-drawer: intents, inputs, outputvelden, taal, antwoordlengte en wat deze teruggeeft."
 keywords:
   - "prompt-stap"
   - "ask ai"
@@ -11,7 +11,6 @@ keywords:
   - "classificeren"
   - "outputveld"
   - "reference as"
-  - "speed vs quality"
 ---
 
 **Prompt** vraagt een AI-model iets te doen met de data van de run en geeft het antwoord terug als velden voor latere stappen. De drawer heeft de kop **Ask AI**. **Preview** in de footer ervan draait de prompt tegen voorbeelddata voordat je opslaat.
@@ -33,8 +32,6 @@ De drawer opent op de vraag **What should the AI do?** met acht intents. **Custo
 - **Language**. De taal van het antwoord, standaard **None**, wat de taal van de input volgt.
 - **Advanced**. Standaard ingeklapt.
   - **Step name**. Vervangt alleen de automatische naam in de kop van de drawer. De canvaskaart en de variabelenamen behouden de automatische naam. Elke taak-drawer biedt dezelfde hernoeming wanneer je over de naam in de kop hovert.
-  - **Speed vs quality**. **Fast** (snel, lagere kosten), **Balanced** of **Quality** (beste resultaten, langzamer).
-  - **Creativity**. **Precise** (consistent, feitelijk), **Balanced** of **Creative** (gevarieerder).
   - **Answer length**. **Short**, **Medium**, **Long** of **Auto**.
 
 ### Nieuw outputveld
@@ -44,13 +41,13 @@ De drawer opent op de vraag **What should the AI do?** met acht intents. **Custo
 - **Choose Field Type**. Een **Search types...**-vak en de types in groepen. Basics: Text, Number, Yes / No, List, ID. Date & Time: Date, Time, Datetime. People & Places: Email, Phone, Address, Country, Language, Locale, Timezone. Web & Media: URL, Domain, IP Address, Image, File, Color, Font. Advanced: Whole number, Decimal.
 - **Configure your field**. **Name** is het label dat je ziet. **Reference as** is de variabelenaam, standaard `text` voor een Text-veld. **What is it for? (optional)** vertelt het model wat er in het veld moet. **Save & New** slaat op en begint een volgend veld; **Done** sluit af.
 
-<img src="/images/automations/17-prompt-drawer.png" alt="De Ask AI-drawer met Custom gekozen, een prompt in het Input-tabblad, een leeg Hints-vak, één outputveld genaamd Greeting, Language op None, en de Advanced-sectie open op Fast, Precise en Auto" width="384" />
+<img src="/images/automations/17-prompt-drawer.png" alt="De Ask AI-drawer met Custom gekozen, een prompt in het Input-tabblad, een leeg Hints-vak, één outputveld genaamd Greeting, Language op None, en de Advanced-sectie open met Answer length op Auto" width="384" />
 
 ### Op het canvas
 
-De kaart toont een **Task**-badge, "Ask AI" gevolgd door de intent, de prompttekst, een chip per outputveld en de drie Advanced-waarden. Een variabele in de prompt verschijnt als een badge met de naam van het veld.
+De kaart toont een **Task**-badge, "Ask AI" gevolgd door de intent, de prompttekst, een chip per outputveld en de antwoordlengte. Een variabele in de prompt verschijnt als een badge met de naam van het veld.
 
-<img src="/images/automations/27-prompt-card.png" alt="Een Ask AI: Custom-kaart op het canvas met de prompttekst, een Greeting-outputchip en de chips Fast, Precise en Auto" width="380" />
+<img src="/images/automations/27-prompt-card.png" alt="Een Ask AI: Custom-kaart op het canvas met de prompttekst, een Greeting-outputchip en de chip Auto" width="380" />
 
 ## Wat het oplevert
 

@@ -1,0 +1,187 @@
+---
+title: "Koppel je eigen AI-provider"
+sidebarTitle: "AI-providers"
+description: "Laat de AI in HireData werken met je eigen AI-provider. Kies waar je gegevens worden verwerkt, welk model welk werk doet en wat er gebeurt als je provider uitvalt."
+keywords:
+  - "ai-provider"
+  - "eigen api-sleutel"
+  - "ai-model"
+  - "eigen sleutel"
+  - "amazon bedrock"
+  - "azure"
+  - "openrouter"
+  - "deepl"
+  - "eu"
+  - "credits"
+  - "back-up"
+---
+
+<Note>
+  Dit is onderdeel van de HireData-bèta. Zie [Zo werkt de bèta](/nl/beta/how-the-beta-works) om deel te nemen.
+</Note>
+
+AI in HireData werkt zonder instellingen: de AI van HireData staat klaar.
+
+Je kunt ook je eigen AI-provider koppelen en zelf de modellen kiezen.
+
+AI-functies op je eigen provider kosten geen credits.
+
+Je provider factureert je direct.
+
+Owners, Admins en partnermanagers kunnen providers koppelen en modellen kiezen.
+
+## Koppel een provider
+
+1. Ga naar **Settings** → **AI providers**.
+2. Klik op **Add provider** en kies je provider.
+3. Vul je sleutel in. **Open key page** opent de website van je provider.
+4. Kies de **Data location** als je provider beide aanbiedt.
+5. Klik op **Add provider**. HireData controleert de sleutel en toont je modellen.
+6. Kies een **Model** en waarvoor je het gebruikt. Klik dan op **Set as default**.
+
+Klik in de laatste stap op **Skip** om de provider nog niet te gebruiken.
+
+Nog geen sleutel? Zie [Een sleutel voor je AI-provider aanmaken](/nl/beta/ai-provider-keys).
+
+<Frame caption="Kies een provider.">
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="Het paneel Add provider met negen providers in de EU, Anthropic en Google Gemini buiten de EU, en twee eigen endpoints" width="380" />
+</Frame>
+
+Je kunt maximaal 20 providers toevoegen.
+
+HireData bewaart je sleutel versleuteld en toont hem nooit meer.
+
+## Kies waar je gegevens worden verwerkt
+
+Nieuwe workspaces staan alleen providers in de EU toe.
+
+| Datalocatie | Providers |
+| --- | --- |
+| In de EU | EUrouter, Mistral, DeepL |
+| Buiten de EU | Anthropic, Google Gemini |
+| Jij kiest | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, eigen endpoints |
+| Volgt de AWS-regio | Amazon Bedrock |
+
+Zet **Allow** naast **Outside the EU** aan om een provider buiten de EU te gebruiken.
+
+- Dit geldt voor de hele workspace.
+- Tot die tijd tonen deze providers **Not allowed** en doen ze geen werk.
+- Wil je **Allow** weer uitzetten? Zet dan eerst de providers buiten de EU uit.
+
+<Warning>
+  Sommige providers vragen een bepaald abonnement of goedkeuring voor de EU.
+  [Controleer je provider](/nl/beta/ai-provider-keys) voordat je hem koppelt.
+</Warning>
+
+<Frame caption="Je providers, gegroepeerd op datalocatie.">
+  <img src="/images/beta/new-app/ai-providers-list.webp" alt="De sectie Providers met EUrouter en OpenRouter aan in de EU, en Anthropic en OpenAI niet toegestaan buiten de EU" />
+</Frame>
+
+## Kies de standaardmodellen
+
+Onder **Default models** kies je één model per soort werk.
+
+| Soort werk | Waar het voor is |
+| --- | --- |
+| **Chat** | Chats met de agent |
+| **Automations** | Ask AI-stappen, AI-variabelen en AI-matching bij het opzoeken van gegevens |
+| **Conversations** | WhatsApp-gesprekken, formulierevaluaties en samenvattingen van reacties |
+| **Translations** | Formulieren en e-mailtemplates |
+| **Background work** | Kleinere taken, zoals chattitels, suggesties en inzichten in Scan |
+
+**Automatic** betekent dat de AI van HireData het werk doet, tegen normale credits.
+
+Klik op het info-icoon naast een soort werk om alles te zien wat eronder valt.
+
+Klik op **Save** als je klaar bent.
+
+<Frame caption="Eén model per soort werk.">
+  <img src="/images/beta/new-app/ai-default-models.webp" alt="De sectie Default models met Chat, Automations, Conversations, Translations en Background work op Automatic, en Backup aan" />
+</Frame>
+
+### Zet modellen aan of uit
+
+HireData zet een selectie van de modellen van je provider voor je aan.
+
+Wil je die aanpassen? Klik op **⋯** naast de provider, dan op **Edit**. Ga naar **Models**.
+
+- Modellen die aanstaan kun je kiezen in chats, Ask AI-stappen en standaardmodellen.
+- **Refresh models** haalt de nieuwste lijst op bij je provider.
+- **Add model** voegt een model toe dat niet in de lijst staat.
+- Een standaardmodel blijft aan tot je een ander standaardmodel kiest.
+
+## Kies zelf een model
+
+**In een chat:** klik op de modelnaam onder het chatvak. Kies een provider en een model.
+
+<Frame caption="De modellen van EUrouter in een chat.">
+  <img src="/images/beta/new-app/ai-chat-model.webp" alt="Het modelmenu onder het chatvak met de modellen van EUrouter en de redeneerniveaus Low, Medium en High" width="516" />
+</Frame>
+
+**In een Ask AI-stap:** open **Advanced** en kies een **AI model**.
+
+- De stap gebruikt dat model in plaats van de standaard voor **Automations**.
+- **Use default model** zet de stap terug op de standaard.
+- Je ziet **AI model** alleen als je workspace een provider heeft.
+
+<Frame caption="Kies een model voor één Ask AI-stap.">
+  <img src="/images/beta/new-app/ai-step-model.webp" alt="Het veld AI model in de sectie Advanced van een Ask AI-stap, open op de modellen van EUrouter" width="535" />
+</Frame>
+
+## Bepaal wat er gebeurt als je provider uitvalt
+
+Met **Backup** aan neemt de AI van HireData het over als je provider niet antwoordt.
+
+- Antwoorden van de back-up kosten credits tegen het normale tarief.
+- In een chat zie je dan **Answered by HireData's AI** onder het antwoord.
+- Is je workspace gepauzeerd om credits? Dan is er geen back-up voor chats.
+  - Hetzelfde geldt voor automatiseringen.
+- Met **Backup** uit stopt dat werk tot je provider weer antwoordt.
+
+Je kiest dit één keer, als je eigen provider voor het eerst de standaard wordt.
+
+Je past het later aan onder **Default models**.
+
+Admins krijgen een melding als een provider aandacht nodig heeft.
+
+## Wat het kost
+
+- AI-functies op je eigen provider kosten geen HireData-credits.
+- Een WhatsApp-gesprek kost nog steeds de normale credits.
+- De AI van HireData kost credits tegen het normale tarief, ook als back-up.
+
+[Facturatie en verbruik](/nl/beta/billing-and-usage) toont wat elke taak kost.
+
+## Zet een provider uit of verwijder hem
+
+Klik op **⋯** naast de provider.
+
+- **Turn off** bewaart de provider en de sleutel.
+  - Stopt er werk? Dan toont HireData eerst welk, zoals Ask AI-stappen.
+  - Dat werk staat stil tot je een ander model kiest.
+- **Delete** verwijdert de provider en de sleutel.
+  - Het werk gaat terug naar de AI van HireData, tegen normale credits.
+
+## Als iets niet werkt
+
+Klik op **⋯** naast de provider en dan op **Test**.
+
+| Wat je ziet | Wat je doet |
+| --- | --- |
+| **Key not accepted** | Maak een nieuwe sleutel bij je provider en vul die in onder **Edit**. |
+| **Wrong data location** | Controleer of je account de gekozen locatie mag gebruiken. |
+| **Access denied** | Geef de sleutel bij je provider toegang tot het model. |
+| **No balance left** | Voeg tegoed of een betaalmethode toe bij je provider. |
+| **Model unavailable** | Kies een ander model, of zet het model aan bij je provider. |
+| **Too many requests** | Wacht even, of verhoog de limiet bij je provider. |
+| **No answer** | Controleer het adres, of de statuspagina van je provider. |
+
+## Probeer het zelf
+
+Open [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) in de nieuwe app.
+
+## Gerelateerd
+
+- [Een sleutel voor je AI-provider aanmaken](/nl/beta/ai-provider-keys)
+- [De agent](/nl/beta/agent)
+- [Facturatie en verbruik](/nl/beta/billing-and-usage)

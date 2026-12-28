@@ -82,22 +82,22 @@ Geef elk veld een eigen **Reference as**-naam. Met die naam vinden latere stappe
   Gebruik een **List**- of **Yes / No**-veld voor alles waarop een latere stap een vertakking maakt. Een lijst kan alleen een van je opties teruggeven; vrije tekst geeft elke keer een andere zin.
 </Tip>
 
-### 5. Stel de taal en modelopties in
+### 5. Stel de taal en antwoordlengte in
 
 - **Language**: laat dit op **None** staan om te antwoorden in de taal van de input, of stel een vaste taal in als het record of bericht daarom vraagt.
-- **Advanced**: kies **Speed vs quality**, **Creativity** en **Answer length**. Voor scores en checks geeft **Precise** de meest consistente antwoorden.
+- **Advanced**: kies de **Answer length**: **Short**, **Medium**, **Long** of **Auto**.
 
 <img
   src="/images/automations/17-prompt-drawer.png"
-  alt="Het Ask AI-paneel met Custom gekozen, een prompt in het tabblad Input, een leeg Hints-veld, één outputveld, Language op None en de sectie Advanced open op Fast, Precise en Auto"
+  alt="Het Ask AI-paneel met Custom gekozen, een prompt in het tabblad Input, een leeg Hints-veld, één outputveld, Language op None en de sectie Advanced open met Answer length op Auto"
   width="384"
 />
 
-Na het opslaan staat de stap op het canvas met de prompt, een chip per outputveld en de Advanced-instellingen:
+Na het opslaan staat de stap op het canvas met de prompt, een chip per outputveld en de antwoordlengte:
 
 <img
   src="/images/automations/27-prompt-card.png"
-  alt="Een kaart Ask AI: Custom op het canvas met de prompttekst, een outputchip en de chips Fast, Precise en Auto"
+  alt="Een kaart Ask AI: Custom op het canvas met de prompttekst, een outputchip en de chip Auto"
   width="380"
 />
 
@@ -137,7 +137,7 @@ Veelgebruikte volgende stappen:
 | Het antwoord is vaag of negeert dit record | De instructie heeft geen variabelen. Voeg de benodigde velden in bij **Input** of voeg ze toe onder **Variables**. |
 | Eén outputveld is altijd leeg of wordt overschreven | Twee velden hebben dezelfde **Reference as**. Geef elk veld een eigen naam. |
 | Het antwoord is in de verkeerde taal | **Language** staat op **None**, dus het volgt de input. Stel een vaste taal in. |
-| Antwoorden verschillen sterk tussen vergelijkbare records | Zet **Creativity** op **Precise** en maak de instructie specifieker over wat een goed antwoord bevat. |
+| Antwoorden verschillen sterk tussen vergelijkbare records | Maak de instructie specifieker over wat een goed antwoord bevat. |
 | De run toont Cancelled bij de Ask AI-stap | Het model kon geen antwoord geven dat in de velden past. Lees de reden in de timeline, controleer de inputs en vereenvoudig de velden. |
 | Een latere stap gebruikt een verkeerde waarde | Controleer de output met een **Filter** vóór die stap en test het geval in **Preview**. |
 | De naam van de stap op het canvas veranderde niet | **Step name** verandert alleen de kop van het paneel. De kaart en de variabelenamen houden de automatische naam. |

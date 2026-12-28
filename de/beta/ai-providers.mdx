@@ -1,0 +1,191 @@
+---
+title: "Eigenen KI-Anbieter verbinden"
+sidebarTitle: "KI-Anbieter"
+description: "Nutzen Sie die KI in HireData über Ihren eigenen KI-Anbieter. Legen Sie fest, wo Ihre Daten verarbeitet werden, welches Modell welche Arbeit macht und was bei einem Ausfall passiert."
+keywords:
+  - "ki-anbieter"
+  - "eigener api-schlüssel"
+  - "ki-modell"
+  - "eigener schlüssel"
+  - "amazon bedrock"
+  - "azure"
+  - "openrouter"
+  - "deepl"
+  - "eu"
+  - "credits"
+  - "backup"
+---
+
+<Note>
+  Dies ist Teil der HireData-Beta. Unter [So funktioniert die Beta](/de/beta/how-the-beta-works) erfahren Sie, wie Sie teilnehmen.
+</Note>
+
+KI in HireData funktioniert ohne Einrichtung: Die KI von HireData steht bereit.
+
+Sie können auch Ihren eigenen KI-Anbieter verbinden und die Modelle selbst wählen.
+
+KI-Funktionen verbrauchen über Ihren eigenen Anbieter keine Credits.
+
+Ihr Anbieter rechnet direkt mit Ihnen ab.
+
+Owner, Admins und Partner-Manager können Anbieter verbinden und Modelle festlegen.
+
+## Einen Anbieter verbinden
+
+1. Gehen Sie zu **Settings** → **AI providers**.
+2. Klicken Sie auf **Add provider** und wählen Sie Ihren Anbieter.
+3. Geben Sie Ihren Schlüssel ein. **Open key page** öffnet die Website des Anbieters.
+4. Wählen Sie die **Data location**, wenn Ihr Anbieter beide bietet.
+5. Klicken Sie auf **Add provider**. HireData prüft den Schlüssel und zeigt die Modelle.
+6. Wählen Sie ein **Model** und seinen Zweck. Klicken Sie auf **Set as default**.
+
+Klicken Sie im letzten Schritt auf **Skip**, um den Anbieter noch nicht zu nutzen.
+
+Noch kein Schlüssel? Siehe [Schlüssel für Ihren KI-Anbieter erstellen](/de/beta/ai-provider-keys).
+
+<Frame caption="Wählen Sie einen Anbieter.">
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="Das Panel Add provider mit neun Anbietern in der EU, Anthropic und Google Gemini außerhalb der EU und zwei eigenen Endpunkten" width="380" />
+</Frame>
+
+Sie können bis zu 20 Anbieter hinzufügen.
+
+HireData speichert Ihren Schlüssel verschlüsselt und zeigt ihn nie wieder an.
+
+## Festlegen, wo Ihre Daten verarbeitet werden
+
+Neue Workspaces erlauben nur Anbieter in der EU.
+
+| Datenstandort | Anbieter |
+| --- | --- |
+| In der EU | EUrouter, Mistral, DeepL |
+| Außerhalb der EU | Anthropic, Google Gemini |
+| Sie wählen | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, eigene Endpunkte |
+| Richtet sich nach der AWS-Region | Amazon Bedrock |
+
+Für Anbieter außerhalb der EU schalten Sie **Allow** neben **Outside the EU** ein.
+
+- Das gilt für den ganzen Workspace.
+- Bis dahin zeigen diese Anbieter **Not allowed** und arbeiten nicht.
+- Vor dem Ausschalten von **Allow** schalten Sie zuerst diese Anbieter aus.
+
+<Warning>
+  Manche Anbieter verlangen für die EU einen bestimmten Tarif oder eine Freigabe.
+  [Prüfen Sie Ihren Anbieter](/de/beta/ai-provider-keys), bevor Sie ihn verbinden.
+</Warning>
+
+<Frame caption="Ihre Anbieter, nach Datenstandort gruppiert.">
+  <img src="/images/beta/new-app/ai-providers-list.webp" alt="Der Bereich Providers mit EUrouter und OpenRouter eingeschaltet in der EU sowie Anthropic und OpenAI nicht erlaubt außerhalb der EU" />
+</Frame>
+
+## Die Standardmodelle wählen
+
+Unter **Default models** wählen Sie ein Modell für jede Art von Arbeit.
+
+| Art von Arbeit | Was dazugehört |
+| --- | --- |
+| **Chat** | Chats mit dem Agenten |
+| **Automations** | Ask-AI-Schritte, KI-Variablen und KI-Abgleich beim Nachschlagen von Daten |
+| **Conversations** | WhatsApp-Unterhaltungen, Formularauswertungen und Zusammenfassungen von Antworten |
+| **Translations** | Formulare und E-Mail-Vorlagen |
+| **Background work** | Kleinere Aufgaben wie Chat-Titel, Vorschläge und Erkenntnisse in Scan |
+
+**Automatic** bedeutet: Die KI von HireData macht die Arbeit, zu normalen Credits.
+
+Das Info-Symbol neben einer Art von Arbeit zeigt alles, was dazugehört.
+
+Klicken Sie auf **Save**, wenn Sie fertig sind.
+
+<Frame caption="Ein Modell für jede Art von Arbeit.">
+  <img src="/images/beta/new-app/ai-default-models.webp" alt="Der Bereich Default models mit Chat, Automations, Conversations, Translations und Background work auf Automatic und eingeschaltetem Backup" />
+</Frame>
+
+### Modelle ein- oder ausschalten
+
+HireData schaltet eine Auswahl der Modelle Ihres Anbieters für Sie ein.
+
+Zum Ändern klicken Sie neben dem Anbieter auf **⋯** und dann auf **Edit**.
+
+Unter **Models** können Sie Folgendes tun:
+
+- Eingeschaltete Modelle stehen in Chats, Ask-AI-Schritten und als Standard bereit.
+- **Refresh models** holt die neueste Liste von Ihrem Anbieter.
+- **Add model** fügt ein Modell hinzu, das nicht in der Liste steht.
+- Ein Standardmodell bleibt an, bis Sie einen anderen Standard wählen.
+
+## Selbst ein Modell wählen
+
+**In einem Chat:** Klicken Sie unter dem Chatfeld auf den Modellnamen.
+
+Wählen Sie dann einen Anbieter und ein Modell.
+
+<Frame caption="Die Modelle von EUrouter in einem Chat.">
+  <img src="/images/beta/new-app/ai-chat-model.webp" alt="Das Modellmenü unter dem Chatfeld mit den Modellen von EUrouter und den Denkstufen Low, Medium und High" width="516" />
+</Frame>
+
+**In einem Ask-AI-Schritt:** Öffnen Sie **Advanced** und wählen Sie ein **AI model**.
+
+- Der Schritt nutzt dieses Modell statt des Standards für **Automations**.
+- **Use default model** setzt den Schritt auf den Standard zurück.
+- Sie sehen **AI model** nur, wenn Ihr Workspace einen Anbieter hat.
+
+<Frame caption="Ein Modell für einen einzelnen Ask-AI-Schritt.">
+  <img src="/images/beta/new-app/ai-step-model.webp" alt="Das Feld AI model im Bereich Advanced eines Ask-AI-Schritts, geöffnet mit den Modellen von EUrouter" width="535" />
+</Frame>
+
+## Festlegen, was bei einem Ausfall passiert
+
+Mit **Backup** springt die KI von HireData ein, wenn Ihr Anbieter nicht antwortet.
+
+- Antworten des Backups verbrauchen Credits zum normalen Satz.
+- Im Chat steht dann **Answered by HireData's AI** unter der Antwort.
+- Ist Ihr Workspace wegen Credits pausiert, gibt es für Chats kein Backup.
+  - Dasselbe gilt für Automatisierungen.
+- Ohne **Backup** stoppt diese Arbeit, bis Ihr Anbieter wieder antwortet.
+
+HireData fragt Sie einmal, wenn Ihr Anbieter zum ersten Mal Standard wird.
+
+Später ändern Sie das unter **Default models**.
+
+Admins erhalten eine Benachrichtigung, wenn ein Anbieter Aufmerksamkeit braucht.
+
+## Was es kostet
+
+- KI-Funktionen über Ihren eigenen Anbieter verbrauchen keine HireData-Credits.
+- Eine WhatsApp-Unterhaltung verbraucht weiterhin die normalen Credits.
+- Die KI von HireData verbraucht normale Credits, auch als Backup.
+
+[Abrechnung und Verbrauch](/de/beta/billing-and-usage) zeigt, was jede Aufgabe kostet.
+
+## Einen Anbieter ausschalten oder löschen
+
+Klicken Sie neben dem Anbieter auf **⋯**.
+
+- **Turn off** behält den Anbieter und seinen Schlüssel.
+  - Stoppt dadurch Arbeit, zeigt HireData sie zuerst, etwa Ask-AI-Schritte.
+  - Diese Arbeit ruht, bis Sie ein anderes Modell wählen.
+- **Delete** entfernt den Anbieter und seinen Schlüssel.
+  - Seine Arbeit übernimmt wieder die KI von HireData, zu normalen Credits.
+
+## Wenn etwas nicht funktioniert
+
+Klicken Sie neben dem Anbieter auf **⋯** und dann auf **Test**.
+
+| Was Sie sehen | Was Sie tun |
+| --- | --- |
+| **Key not accepted** | Erstellen Sie beim Anbieter einen neuen Schlüssel und geben Sie ihn unter **Edit** ein. |
+| **Wrong data location** | Prüfen Sie, ob Ihr Konto den gewählten Standort nutzen darf. |
+| **Access denied** | Geben Sie dem Schlüssel beim Anbieter Zugriff auf das Modell. |
+| **No balance left** | Fügen Sie beim Anbieter Guthaben oder eine Zahlungsmethode hinzu. |
+| **Model unavailable** | Wählen Sie ein anderes Modell oder schalten Sie es beim Anbieter ein. |
+| **Too many requests** | Warten Sie kurz oder erhöhen Sie das Limit beim Anbieter. |
+| **No answer** | Prüfen Sie die Adresse oder die Statusseite Ihres Anbieters. |
+
+## Probieren Sie es selbst aus
+
+Öffnen Sie [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) in der neuen App.
+
+## Verwandte Themen
+
+- [Schlüssel für Ihren KI-Anbieter erstellen](/de/beta/ai-provider-keys)
+- [Der Agent](/de/beta/agent)
+- [Abrechnung und Verbrauch](/de/beta/billing-and-usage)
