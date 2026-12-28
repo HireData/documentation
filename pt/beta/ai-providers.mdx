@@ -1,0 +1,206 @@
+---
+title: "Ligar o seu próprio fornecedor de IA"
+sidebarTitle: "Fornecedores de IA"
+description: "Use a IA na HireData com o seu próprio fornecedor de IA. Escolha onde os seus dados são tratados, que modelo faz cada trabalho e o que acontece quando o fornecedor falha."
+keywords:
+  - "fornecedor de ia"
+  - "chave de api"
+  - "modelo de ia"
+  - "chave própria"
+  - "amazon bedrock"
+  - "azure"
+  - "openrouter"
+  - "deepl"
+  - "ue"
+  - "créditos"
+  - "reserva"
+---
+
+<Note>
+  Faz parte da beta da HireData. Consulte [Como funciona a beta](/pt/beta/how-the-beta-works) para aderir.
+</Note>
+
+A IA na HireData funciona sem configuração: a IA da HireData está pronta a usar.
+
+Também pode ligar o seu próprio fornecedor de IA e escolher os modelos.
+
+Com o seu próprio fornecedor, as funcionalidades de IA não usam créditos.
+
+O seu fornecedor cobra-lhe diretamente.
+
+Owners, Admins e partner managers podem ligar fornecedores.
+
+Também escolhem os modelos predefinidos.
+
+## Ligar um fornecedor
+
+1. Vá a **Settings** → **AI providers**.
+2. Escolha o seu fornecedor. Já tem um? Clique primeiro em **Add provider**.
+3. Introduza a sua chave. **Open key page** abre o site do seu fornecedor.
+4. Escolha a **Data location**, se possível: dentro ou fora da UE.
+5. Clique em **Add provider**. A HireData verifica a chave e lista os modelos.
+6. Escolha um **Model** e para que o quer usar. Depois clique em **Set as default**.
+
+No último passo, **Skip** mantém os seus modelos predefinidos como estão.
+
+O DeepL salta esse passo.
+
+Se **Translations** estiver em **Automatic**, o DeepL assume logo as traduções.
+
+Ainda não tem uma chave? Consulte [Obter uma chave para o seu fornecedor de IA](/pt/beta/ai-provider-keys).
+
+<Frame caption="Escolha um fornecedor.">
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="O painel Add provider com nove fornecedores na UE, Anthropic e Google Gemini fora da UE, e dois endpoints personalizados" width="380" />
+</Frame>
+
+Pode adicionar até 20 fornecedores.
+
+A HireData guarda a sua chave cifrada e nunca mais a mostra.
+
+## Escolher onde os seus dados são tratados
+
+Um novo espaço de trabalho só permite os fornecedores em **In the EU**.
+
+| Localização dos dados | Fornecedores |
+| --- | --- |
+| Na UE | EUrouter, Mistral, DeepL |
+| Fora da UE | Anthropic, Google Gemini |
+| À sua escolha | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, endpoints personalizados |
+| Segue a região da AWS | Amazon Bedrock |
+
+Para usar um fornecedor fora da UE, ative **Allow** ao lado de **Outside the EU**.
+
+- Aplica-se a todo o espaço de trabalho.
+- Até lá, esses fornecedores mostram **Not allowed** e não fazem nada.
+- Para desativar **Allow**, desative primeiro os fornecedores fora da UE.
+  - Altere também os modelos predefinidos que correm fora da UE.
+
+<Warning>
+  **In the EU** não garante que todo o tratamento fique na UE.
+  [Veja o que o seu fornecedor exige](/pt/beta/ai-provider-keys) antes de o ligar.
+</Warning>
+
+<Frame caption="Os seus fornecedores, agrupados por localização dos dados.">
+  <img src="/images/beta/new-app/ai-providers-list.webp" alt="A secção Providers com EUrouter e OpenRouter ativos na UE, e Anthropic e OpenAI não permitidos fora da UE" />
+</Frame>
+
+## Escolher os modelos predefinidos
+
+Em **Default models**, escolha um modelo para cada tipo de trabalho.
+
+| Tipo de trabalho | O que inclui |
+| --- | --- |
+| **Chat** | Chats com o agente |
+| **Automations** | Passos Ask AI, variáveis de IA e correspondência por IA nas consultas de dados |
+| **Conversations** | Conversas de WhatsApp, avaliações de formulários e resumos de respostas |
+| **Translations** | Formulários e templates de email |
+| **Background work** | Tarefas mais pequenas, como títulos de chats, sugestões e análises do Scan |
+
+**Automatic**: a IA da HireData faz o trabalho, com créditos à taxa normal.
+
+O ícone de informação ao lado de cada tipo de trabalho mostra tudo o que inclui.
+
+Clique em **Save** quando terminar.
+
+<Frame caption="Um modelo para cada tipo de trabalho.">
+  <img src="/images/beta/new-app/ai-default-models.webp" alt="A secção Default models com Chat, Automations, Conversations, Translations e Background work em Automatic, e Backup ativo" />
+</Frame>
+
+### Ativar ou desativar modelos
+
+A HireData ativa por si uma seleção dos modelos do seu fornecedor.
+
+Para a alterar, clique em **⋯** ao lado do fornecedor e depois em **Edit**.
+
+Em seguida, vá a **Models**.
+
+- Pode escolher os modelos ativos em chats, passos Ask AI e como predefinidos.
+- **Refresh models** obtém a lista mais recente do seu fornecedor.
+- **Add model** adiciona um modelo que não está na lista.
+- Um modelo predefinido fica ativo até escolher outro predefinido.
+
+## Escolher um modelo
+
+**Num chat:** clique no nome do modelo por baixo da caixa de chat.
+
+Depois escolha um fornecedor e um modelo.
+
+<Frame caption="Os modelos do EUrouter num chat.">
+  <img src="/images/beta/new-app/ai-chat-model.webp" alt="O menu de modelos por baixo da caixa de chat com os modelos do EUrouter e os níveis de raciocínio Low, Medium e High" width="516" />
+</Frame>
+
+**Num passo Ask AI:** abra **Advanced** e escolha um **AI model**.
+
+- O passo usa esse modelo em vez do predefinido para **Automations**.
+- **Use default model** volta ao predefinido.
+- Só vê **AI model** se o seu espaço de trabalho tiver um fornecedor.
+
+<Frame caption="Escolha um modelo para um único passo Ask AI.">
+  <img src="/images/beta/new-app/ai-step-model.webp" alt="O campo AI model na secção Advanced de um passo Ask AI, aberto nos modelos do EUrouter" width="535" />
+</Frame>
+
+## Decidir o que acontece quando o fornecedor falha
+
+**Backup** está ativo por predefinição.
+
+A IA da HireData entra em ação se o seu fornecedor não puder responder.
+
+- As respostas de reserva usam créditos à taxa normal.
+  - Após uma falha, podem continuar durante um máximo de 5 minutos.
+- A reserva não pode assumir uma resposta de chat que já começou.
+- Num chat, vê **Answered by HireData's AI** por baixo da resposta.
+- Se o espaço de trabalho estiver em pausa por falta de créditos, não há reserva.
+  - Isto aplica-se aos chats e às automações.
+- Sem **Backup**, esse trabalho para até o seu fornecedor voltar a responder.
+
+A HireData pergunta-lhe uma vez.
+
+É quando o seu fornecedor passa a ser o predefinido pela primeira vez.
+
+Pode mudar mais tarde em **Default models**.
+
+Os Admins recebem uma notificação quando um fornecedor precisa de atenção.
+
+## Quanto custa
+
+- Com o seu próprio fornecedor, a IA não usa créditos da HireData.
+- Uma conversa de WhatsApp continua a usar os créditos normais.
+- A IA da HireData usa créditos à taxa normal, também como reserva.
+
+[Faturação e consumo](/pt/beta/billing-and-usage) mostra quanto custa cada tarefa.
+
+## Desativar ou eliminar um fornecedor
+
+Clique em **⋯** ao lado do fornecedor.
+
+- **Turn off** mantém o fornecedor e a chave.
+  - Se algo parar, a HireData mostra-o primeiro, como passos Ask AI.
+  - Recomeça quando ativar o fornecedor ou escolher outro modelo.
+  - **Backup** não substitui um fornecedor que desativou.
+- **Delete** remove o fornecedor e a chave.
+  - Os modelos predefinidos voltam a **Automatic**, com créditos à taxa normal.
+  - Os passos Ask AI voltam ao predefinido de **Automations**.
+
+## Se algo não funcionar
+
+Clique em **⋯** ao lado do fornecedor e depois em **Test**.
+
+| O que vê | O que fazer |
+| --- | --- |
+| **Key not accepted** | Crie uma nova chave no seu fornecedor e introduza-a em **Edit**. |
+| **Wrong data location** | Verifique se a sua conta pode usar a localização escolhida. |
+| **Access denied** | Dê à chave acesso ao modelo no seu fornecedor. |
+| **No balance left** | Adicione saldo ou um método de pagamento no seu fornecedor. |
+| **Model unavailable** | Escolha outro modelo ou ative-o no seu fornecedor. |
+| **Too many requests** | Aguarde um momento ou aumente o limite no seu fornecedor. |
+| **No answer** | Verifique o endereço ou a página de estado do seu fornecedor. |
+
+## Experimente
+
+Abra [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) na nova app.
+
+## Relacionados
+
+- [Obter uma chave para o seu fornecedor de IA](/pt/beta/ai-provider-keys)
+- [O agente](/pt/beta/agent)
+- [Faturação e consumo](/pt/beta/billing-and-usage)

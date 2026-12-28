@@ -82,22 +82,22 @@ Give each field its own **Reference as** name. That name is how later steps find
   Use a **List** or **Yes / No** field for anything a later step branches on. A list can only return one of your options; free text gives a different sentence every time.
 </Tip>
 
-### 5. Set the language and model options
+### 5. Set the language and answer length
 
 - **Language**: leave it on **None** to answer in the input's language, or set a fixed language when the record or message expects one.
-- **Advanced**: choose **Speed vs quality**, **Creativity** and **Answer length**. For scores and checks, **Precise** gives the most consistent answers.
+- **Advanced**: choose the **Answer length**: **Short**, **Medium**, **Long** or **Auto**.
 
 <img
   src="/images/automations/17-prompt-drawer.png"
-  alt="The Ask AI drawer with Custom chosen, a prompt in the Input tab, an empty Hints box, one output field, Language set to None, and the Advanced section open on Fast, Precise, and Auto"
+  alt="The Ask AI drawer with Custom chosen, a prompt in the Input tab, an empty Hints box, one output field, Language set to None, and the Advanced section open with Answer length on Auto"
   width="384"
 />
 
-Once saved, the step shows on the canvas with its prompt, a chip per output field and the Advanced settings:
+Once saved, the step shows on the canvas with its prompt, up to five output fields and the answer length:
 
 <img
   src="/images/automations/27-prompt-card.png"
-  alt="An Ask AI: Custom card on the canvas with the prompt text, an output chip, and the chips Fast, Precise, and Auto"
+  alt="An Ask AI: Custom card on the canvas with the prompt text, an output chip, and the chip Auto"
   width="380"
 />
 
@@ -137,7 +137,7 @@ Common next steps:
 | The answer is vague or ignores this record | The instruction has no variables. Insert the fields it needs in **Input** or add them under **Variables**. |
 | One output field is always empty or overwritten | Two fields share the same **Reference as**. Give each field its own name. |
 | The answer is in the wrong language | **Language** is set to **None**, so it follows the input. Set a fixed language. |
-| Answers differ a lot between similar records | Set **Creativity** to **Precise** and make the instruction more specific about what a good answer contains. |
+| Answers differ a lot between similar records | Make the instruction more specific about what a good answer contains. |
 | The run shows Cancelled at the Ask AI step | The model could not return an answer that fits the fields. Read the reason in the timeline, check the inputs, and simplify the fields. |
 | A later step uses a wrong value | Check the output with a **Filter** before that step, and test the case in **Preview**. |
 | The step name on the canvas did not change | **Step name** only changes the drawer header. The card and the variable names keep the automatic name. |

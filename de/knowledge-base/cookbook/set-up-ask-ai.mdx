@@ -82,22 +82,22 @@ Geben Sie jedem Feld einen eigenen **Reference as**-Namen. Über diesen Namen fi
   Nutzen Sie ein **List**- oder **Yes / No**-Feld für alles, worauf ein späterer Schritt verzweigt. Eine Liste kann nur eine Ihrer Optionen liefern; Freitext liefert jedes Mal einen anderen Satz.
 </Tip>
 
-### 5. Sprache und Modelloptionen einstellen
+### 5. Sprache und Antwortlänge einstellen
 
 - **Language**: Lassen Sie **None** stehen, damit in der Sprache der Eingabe geantwortet wird, oder legen Sie eine feste Sprache fest, wenn der Datensatz oder die Nachricht eine erwartet.
-- **Advanced**: Wählen Sie **Speed vs quality**, **Creativity** und **Answer length**. Für Scores und Prüfungen liefert **Precise** die einheitlichsten Antworten.
+- **Advanced**: Wählen Sie die **Answer length**: **Short**, **Medium**, **Long** oder **Auto**.
 
 <img
   src="/images/automations/17-prompt-drawer.png"
-  alt="Das Ask-AI-Panel mit gewähltem Custom, einem Prompt im Tab Input, einem leeren Hints-Feld, einem Ausgabefeld, Language auf None und dem geöffneten Bereich Advanced mit Fast, Precise und Auto"
+  alt="Das Ask-AI-Panel mit gewähltem Custom, einem Prompt im Tab Input, einem leeren Hints-Feld, einem Ausgabefeld, Language auf None und dem geöffneten Bereich Advanced mit Answer length auf Auto"
   width="384"
 />
 
-Nach dem Speichern erscheint der Schritt auf der Arbeitsfläche mit seinem Prompt, einem Chip pro Ausgabefeld und den Advanced-Einstellungen:
+Nach dem Speichern erscheint der Schritt auf der Arbeitsfläche mit seinem Prompt, bis zu fünf Ausgabefeldern und der Antwortlänge:
 
 <img
   src="/images/automations/27-prompt-card.png"
-  alt="Eine Karte Ask AI: Custom auf der Arbeitsfläche mit dem Prompttext, einem Ausgabe-Chip und den Chips Fast, Precise und Auto"
+  alt="Eine Karte Ask AI: Custom auf der Arbeitsfläche mit dem Prompttext, einem Ausgabe-Chip und dem Chip Auto"
   width="380"
 />
 
@@ -137,7 +137,7 @@ Häufige nächste Schritte:
 | Die Antwort ist vage oder ignoriert diesen Datensatz | Die Anweisung hat keine Variablen. Fügen Sie die nötigen Felder in **Input** ein oder unter **Variables** hinzu. |
 | Ein Ausgabefeld ist immer leer oder wird überschrieben | Zwei Felder haben dasselbe **Reference as**. Geben Sie jedem Feld einen eigenen Namen. |
 | Die Antwort ist in der falschen Sprache | **Language** steht auf **None** und folgt daher der Eingabe. Legen Sie eine feste Sprache fest. |
-| Antworten unterscheiden sich stark bei ähnlichen Datensätzen | Stellen Sie **Creativity** auf **Precise** und machen Sie die Anweisung konkreter, was eine gute Antwort enthält. |
+| Antworten unterscheiden sich stark bei ähnlichen Datensätzen | Machen Sie die Anweisung konkreter, was eine gute Antwort enthält. |
 | Der Run zeigt Cancelled beim Ask-AI-Schritt | Das Modell konnte keine Antwort liefern, die zu den Feldern passt. Lesen Sie den Grund in der Timeline, prüfen Sie die Eingaben und vereinfachen Sie die Felder. |
 | Ein späterer Schritt nutzt einen falschen Wert | Prüfen Sie die Ausgabe vor diesem Schritt mit einem **Filter** und testen Sie den Fall in **Preview**. |
 | Der Name des Schritts auf der Arbeitsfläche hat sich nicht geändert | **Step name** ändert nur die Überschrift des Panels. Die Karte und die Variablennamen behalten den automatischen Namen. |

@@ -1,0 +1,208 @@
+---
+title: "Een sleutel voor je AI-provider aanmaken"
+sidebarTitle: "Sleutels voor AI-providers"
+description: "Waar je de sleutel vindt voor elke AI-provider die je aan HireData kunt koppelen, en wat je nodig hebt om je gegevens in de EU te houden."
+keywords:
+  - "api-sleutel"
+  - "ai-provider"
+  - "amazon bedrock"
+  - "azure"
+  - "google vertex ai"
+  - "openrouter"
+  - "eurouter"
+  - "orq.ai"
+  - "openai"
+  - "mistral"
+  - "deepl"
+  - "anthropic"
+  - "gemini"
+---
+
+<Note>
+  Dit is onderdeel van de HireData-bèta. Zie [Zo werkt de bèta](/nl/beta/how-the-beta-works) om deel te nemen.
+</Note>
+
+Je maakt de sleutel aan bij je provider en plakt hem in HireData.
+
+[Koppel je eigen AI-provider](/nl/beta/ai-providers) legt de stappen in HireData uit.
+
+Drie tips voor elke provider:
+
+- Maak een aparte sleutel voor HireData. Dan kun je hem los vervangen.
+- Controleer of je account tegoed of een betaalmethode heeft.
+- Kopieer de sleutel meteen, want veel providers tonen hem maar één keer.
+
+## OpenRouter
+
+1. Open [de sleutels van OpenRouter](https://openrouter.ai/keys) en maak een sleutel aan.
+2. Plak hem in HireData en kies de **Data location**.
+
+Voor **In the EU** heb je een Business- of Enterprise-abonnement bij OpenRouter nodig.
+
+De EU-regio van OpenRouter omvat ook het VK en Zwitserland.
+
+## EUrouter
+
+1. Voeg tegoed toe aan je EUrouter-account.
+2. Open [de sleutels van EUrouter](https://www.eurouter.ai/dashboard/keys) en maak een sleutel aan.
+3. Plak hem in HireData.
+
+EUrouter verwerkt alles in Europa.
+
+## Orq.ai
+
+1. Koppel in [Orq.ai](https://my.orq.ai) een provider en zet de modellen aan die je nodig hebt.
+2. Ga naar **Settings** → **API Keys** en maak een sleutel aan.
+   - Kies een project dat deze modellen mag gebruiken.
+3. Plak hem in HireData en kies de **Data location**.
+
+**In the EU** staat alleen modellen toe die Orq.ai in de EU draait.
+
+## Amazon Bedrock
+
+Je kunt inloggen met een API-sleutel of met een access key.
+
+**Met een API-sleutel**
+
+1. Open de [Bedrock-console](https://console.aws.amazon.com/bedrock) in de regio die je wilt gebruiken.
+2. Ga naar **API keys** → **Long-term API keys** en genereer een sleutel.
+3. Zet in HireData **Sign in with** op **API key** en plak de sleutel.
+4. Kies dezelfde **AWS region**.
+
+Gebruik geen kortlopende sleutel. Die werkt na maximaal 12 uur niet meer.
+
+Heeft je langlopende sleutel een einddatum? Vervang hem dan op tijd in HireData.
+
+**Met een access key**
+
+1. Maak een access key aan voor een IAM-gebruiker met toegang tot Bedrock.
+2. Zet in HireData **Sign in with** op **Access key**.
+3. Vul de **Access key ID** en **Secret access key** in.
+4. Kies de **AWS region**.
+
+<img src="/images/beta/new-app/ai-add-bedrock.webp" alt="Het paneel Add Amazon Bedrock met Sign in with op API key, een leeg veld API key en de AWS region eu-central-1" width="448" />
+
+Deze regio's tellen als in de EU:
+
+- `eu-central-1` (Frankfurt)
+- `eu-west-1` (Ierland)
+- `eu-west-3` (Parijs)
+- `eu-north-1` (Stockholm)
+- `eu-south-1` (Milaan)
+- `eu-south-2` (Spanje)
+
+Londen en Zürich tellen als buiten de EU.
+
+Wil je in de EU blijven? Kies dan geen model met **Global** in de naam of ID.
+
+Voor sommige Anthropic-modellen vul je bij AWS eerst een gebruiksformulier in.
+
+## Microsoft Azure
+
+1. Deploy een model in je Azure-resource en noteer de **deployment name**.
+2. Kopieer het adres en een sleutel van de resource.
+   - Het adres ziet eruit als `https://example.openai.azure.com`.
+3. Vul in HireData het **Address** en de **API key** in.
+4. Kies de **Data location** die bij je deployment past.
+5. Vul onder **Models** de **Deployment name** in.
+6. Klik op **Add model** om nog een deployment toe te voegen.
+
+Het type deployment bepaalt waar Azure je gegevens verwerkt.
+
+- **Data Zone Standard** in de EU-zone blijft binnen de EU Data Boundary.
+- **Standard** blijft in de Azure-geografie van je resource.
+- **Global Standard** kan gegevens in elke regio verwerken.
+
+HireData ziet je type deployment niet. Controleer het voordat je **In the EU** kiest.
+
+## Google Vertex AI
+
+1. Zet in Google Cloud facturering en de API `aiplatform.googleapis.com` aan.
+2. Open [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Maak een serviceaccount aan met de rol `roles/aiplatform.user`.
+4. Open het account en ga naar **Keys** → **Add key** → **Create new key**.
+5. Kies **JSON** en klik op **Create**. Google downloadt een bestand.
+6. Sleep dat bestand naar HireData en kies de **Data location**.
+
+Blokkeert Google nieuwe sleutels? Laat je Google Cloud-beheerder ze eerst toestaan.
+
+Wil je Claude gebruiken? Zet het model eerst aan in de Model Garden van Google.
+
+Zet het daarna aan in HireData, onder **Edit** → **Models**.
+
+## Mistral
+
+1. Open [de sleutels van Mistral](https://console.mistral.ai/api-keys) en maak een sleutel aan.
+2. Plak hem in HireData.
+
+Je hebt een Mistral-abonnement met API-toegang nodig.
+
+HireData gebruikt het adres van Mistral in de EU.
+
+- Mistral verwerkt je gegevens in de EU of een EVA-land, zoals Zwitserland.
+- Mistral rekent 10% meer voor dit adres.
+- Je ziet alleen de modellen die Mistral daar aanbiedt.
+
+## OpenAI
+
+1. Open [de sleutels van OpenAI](https://platform.openai.com/api-keys) en maak een sleutel aan.
+2. Plak hem in HireData en kies de **Data location**.
+
+Voor **In the EU** heb je een OpenAI-project met dataresidentie in Europa nodig.
+
+- OpenAI moet je organisatie goedkeuren. Neem contact op met hun salesteam.
+- Je kiest de regio als je het project aanmaakt. Later wijzigen kan niet.
+- OpenAI rekent meer voor nieuwere modellen in deze regio.
+- De regio omvat ook Zwitserland en de rest van de EER.
+
+## DeepL
+
+DeepL doet alleen vertalingen.
+
+1. Open [de sleutels van DeepL](https://www.deepl.com/your-account/keys) en maak een sleutel aan.
+2. Plak hem in HireData.
+
+Je hebt een betaald DeepL API-abonnement nodig.
+
+HireData accepteert geen sleutel van het gratis abonnement.
+
+Standaard kan DeepL teksten ook buiten de EU verwerken.
+
+Moet alles in de EU blijven? Vraag DeepL dan naar dataresidentie.
+
+## Anthropic
+
+1. Open [de sleutels van Anthropic](https://platform.claude.com/keys/api-keys) en maak een sleutel aan.
+2. Plak hem in HireData.
+
+Anthropic heeft geen optie om gegevens alleen in de EU te verwerken.
+
+Wil je Claude in de EU houden? Gebruik dan bijvoorbeeld Amazon Bedrock of EUrouter.
+
+## Google Gemini
+
+1. Open [de sleutels van Gemini](https://aistudio.google.com/apikey) en maak een sleutel aan.
+2. Plak hem in HireData.
+
+Zet facturering aan voor het Google-project van je sleutel.
+
+Google Gemini heeft geen optie om gegevens alleen in de EU te verwerken.
+
+Wil je Gemini in de EU houden? Gebruik dan Google Vertex AI.
+
+## Eigen endpoint
+
+Gebruik dit voor een AI-dienst die niet in de lijst staat of die je zelf draait.
+
+1. Kies **OpenAI-compatible** of **Anthropic-compatible**.
+2. Vul een **Name** en het **Address** in, zoals `https://ai.example.com/v1`.
+3. Voeg een **API key** of **Headers** toe als je endpoint die nodig heeft.
+4. Kies de **Data location**. HireData kan dit niet voor je controleren.
+5. Klik op **Add model** als je endpoint zijn modellen niet toont.
+
+Het adres moet openbaar zijn en beginnen met `https://`.
+
+## Gerelateerd
+
+- [Koppel je eigen AI-provider](/nl/beta/ai-providers)
+- [Zo werkt de bèta](/nl/beta/how-the-beta-works)

@@ -1,7 +1,7 @@
 ---
 title: "Prompt"
 sidebarTitle: "Prompt"
-description: "O passo Prompt numa automação da HireData, o painel Ask AI: intenções, inputs, campos de output, idioma, definições do modelo e o que devolve."
+description: "O passo Prompt numa automação da HireData, o painel Ask AI: intenções, inputs, campos de output, idioma, extensão da resposta e o que devolve."
 keywords:
   - "passo prompt"
   - "ask ai"
@@ -11,7 +11,6 @@ keywords:
   - "classificar"
   - "campo de output"
   - "reference as"
-  - "speed vs quality"
 ---
 
 **Prompt** pede a um modelo de IA que faça algo com os dados do run e devolve a resposta como campos para os passos seguintes. O painel tem o cabeçalho **Ask AI**. **Preview**, no seu rodapé, corre o prompt contra dados de exemplo antes de gravar.
@@ -33,8 +32,6 @@ O painel abre na pergunta **What should the AI do?** com oito intenções. **Cus
 - **Language**. O idioma da resposta, por defeito **None**, que segue o idioma do input.
 - **Advanced**. Recolhido por defeito.
   - **Step name**. Substitui o nome automático apenas no cabeçalho do painel. O cartão no canvas e os nomes das variáveis mantêm o nome automático. Todos os painéis de tarefa oferecem a mesma renomeação quando passa o cursor sobre o nome no cabeçalho.
-  - **Speed vs quality**. **Fast** (rápido, custo mais baixo), **Balanced** ou **Quality** (melhores resultados, mais lento).
-  - **Creativity**. **Precise** (consistente, factual), **Balanced** ou **Creative** (mais variado).
   - **Answer length**. **Short**, **Medium**, **Long** ou **Auto**.
 
 ### Novo campo de output
@@ -44,13 +41,13 @@ O painel abre na pergunta **What should the AI do?** com oito intenções. **Cus
 - **Choose Field Type**. Uma caixa **Search types...** e os tipos em grupos. Basics: Text, Number, Yes / No, List, ID. Date & Time: Date, Time, Datetime. People & Places: Email, Phone, Address, Country, Language, Locale, Timezone. Web & Media: URL, Domain, IP Address, Image, File, Color, Font. Advanced: Whole number, Decimal.
 - **Configure your field**. **Name** é a etiqueta que vê. **Reference as** é o nome da variável, por defeito `text` para um campo Text. **What is it for? (optional)** diz ao modelo o que pôr no campo. **Save & New** grava e começa outro; **Done** fecha.
 
-<img src="/images/automations/17-prompt-drawer.png" alt="O painel Ask AI com Custom escolhido, um prompt no separador Input, uma caixa Hints vazia, um campo de output chamado Greeting, Language definido como None e a secção Advanced aberta em Fast, Precise e Auto" width="384" />
+<img src="/images/automations/17-prompt-drawer.png" alt="O painel Ask AI com Custom escolhido, um prompt no separador Input, uma caixa Hints vazia, um campo de output chamado Greeting, Language definido como None e a secção Advanced aberta com Answer length em Auto" width="384" />
 
 ### No canvas
 
-O cartão mostra um badge **Task**, "Ask AI" seguido da intenção, o texto do prompt, um chip por campo de output e os três valores de Advanced. Uma variável no prompt aparece como um badge com o nome do campo.
+O cartão mostra um badge **Task**, "Ask AI" seguido da intenção, o texto do prompt, até cinco campos de output e a extensão da resposta. Uma variável no prompt aparece como um badge com o nome do campo.
 
-<img src="/images/automations/27-prompt-card.png" alt="Um cartão Ask AI: Custom no canvas com o texto do prompt, um chip de output Greeting e os chips Fast, Precise e Auto" width="380" />
+<img src="/images/automations/27-prompt-card.png" alt="Um cartão Ask AI: Custom no canvas com o texto do prompt, um chip de output Greeting e o chip Auto" width="380" />
 
 ## O que produz
 
