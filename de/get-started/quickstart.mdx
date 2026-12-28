@@ -4,20 +4,80 @@ sidebarTitle: "Quickstart"
 description: "Erstellen, testen und aktivieren Sie Ihre erste HireData-Automatisierung in etwa 15 Minuten – eine praktische Quickstart-Anleitung."
 ---
 
+Dieser Quickstart führt Sie von einer verbundenen Recruiting-App zu einer getesteten Automatisierung. Verwenden Sie einen sicheren Testdatensatz und wählen Sie einen Workflow, der keine echten Kandidaten kontaktiert, während Sie lernen.
+
+## Bevor Sie beginnen {#before-you-begin}
+
+Sie benötigen:
+
+- Ein HireData-Konto mit der Berechtigung, Apps und Automatisierungen zu verwalten
+- Zugangsdaten für Ihr ATS oder Ihre Recruiting-App
+- Einen Testkandidaten, eine Testbewerbung, ein Test-Match oder einen anderen Testdatensatz
+- Ein klares Ergebnis, zum Beispiel das Senden einer internen Test-E-Mail oder das Erstellen einer Recruiter-Aufgabe
+
 <Note>
-  Dieser Artikel ist ein Platzhalter. Der Inhalt unten skizziert, was er abdecken wird.
+  Wenn Ihre App bereits verbunden ist, beginnen Sie mit Schritt 2.
 </Note>
 
-{/* TODO(docs-reorg): 15-minute Steps walkthrough:
-   1. Connect your ATS (link per-ATS connect pages)
-   2. Create a blank automation and pick a trigger
-   3. Add a task (e.g. send an email)
-   4. Test it with a test run
-   5. Activate and watch the first live run
-   End with Next steps: Your first week checklist, Core concepts. */}
+<Steps>
+  <Step title="Ihre Recruiting-App verbinden">
+    Öffnen Sie **Settings** \> **Apps**, wählen Sie Ihr ATS und erstellen Sie eine Verbindung.
 
-Während diese Seite entsteht, decken diese bestehenden Anleitungen dieselben Themen ab:
+    Verwenden Sie die Verbindungsanleitung für [Carerix](/de/apps/carerix/connect-with-carerix), [Vincere](/de/apps/vincere/connect-with-vincere), [OTYS](/de/apps/otys/connect-with-otys), [Recruitee](/de/apps/recruitee/connect-with-recruitee) oder [Salesforce](/de/apps/salesforce/connect-with-salesforce).
 
-- [Automatisierungen](/de/automations/automations)
-- [Eine Automatisierung testen](/de/automations/how-to-test-an-automation)
-- [Verbinden Sie Ihr ATS](/de/apps/introduction)
+    Warten Sie, bis die erste Synchronisation abgeschlossen ist, bevor Sie Ihren Trigger aufbauen.
+  </Step>
+  <Step title="Eine leere Automatisierung erstellen">
+    Öffnen Sie **Automations**, wählen Sie **Blank Automation** und geben Sie ihr einen Namen, der das Ergebnis beschreibt.
+
+    Im **Start**-Block:
+
+    1. Wählen Sie Ihre verbundene App und die Verbindung.
+    2. Wählen Sie das Objekt, zum Beispiel Candidate, Match, Application oder Procedure.
+    3. Wählen Sie das Event, das den Workflow starten soll.
+    4. Schließen Sie alle verknüpften Datensätze ein, die Sie für Filter, Empfänger, Absender oder Aufgaben benötigen.
+  </Step>
+  <Step title="Die Zielgruppe eingrenzen">
+    Fügen Sie dem **Start**-Block Bedingungen hinzu oder fügen Sie einen separaten Filterschritt hinzu. Beginnen Sie mit einer einfachen Bedingung, die Ihr Testdatensatz erfüllt.
+
+    Lassen Sie den Workflow zum Beispiel nur laufen, wenn die Stage einer Bewerbung **Test** ist oder eine bestimmte Test-E-Mail-Adresse vorhanden ist.
+  </Step>
+  <Step title="Eine sichere Aufgabe hinzufügen">
+    Fügen Sie eine Aufgabe mit einem Ergebnis hinzu, das Sie überprüfen können. Gute erste Aufgaben sind:
+
+    - Eine E-Mail an Ihre eigene Adresse senden
+    - Eine interne Recruiter-Aufgabe erstellen
+    - Ein eigenes Testfeld aktualisieren
+    - Ein Testformular oder eine Testumfrage an sich selbst senden
+
+    Ordnen Sie den Empfänger, den Absender und andere Felder aus den Trigger-Daten zu. Speichern Sie die Aufgabe.
+  </Step>
+  <Step title="Die Automatisierung testen">
+    Verwenden Sie die Testoption von HireData und wählen Sie Ihren Testdatensatz oder ein Beispiel-Event. Prüfen Sie jeden Schritt und vergewissern Sie sich, dass die erwarteten Werte verfügbar sind.
+
+    Wenn ein Schritt stoppt, öffnen Sie seine Details, bevor Sie den Workflow ändern. Siehe [So testen Sie eine Automatisierung](/de/automations/how-to-test-an-automation).
+  </Step>
+  <Step title="Aktivieren und überwachen">
+    Aktivieren Sie die Automatisierung erst, nachdem der Test erfolgreich abgeschlossen wurde. Nehmen Sie die erwartete Änderung in Ihrer Quell-App vor und prüfen Sie dann, ob:
+
+    1. HireData das [Event](/de/settings/logs/events) empfangen hat.
+    2. Die Automatisierung einen [Run](/de/settings/logs/runs) erstellt hat.
+    3. Die Aufgabe mit dem erwarteten Ergebnis abgeschlossen wurde.
+  </Step>
+</Steps>
+
+## Eine sichere erste Automatisierung {#a-safe-first-automation}
+
+Ein nützlicher erster Workflow ist:
+
+**Testdatensatz aktualisiert → Testbedingung erfüllt → interne E-Mail senden**
+
+Er durchläuft den vollständigen HireData-Ablauf, ohne einem Kandidaten eine Nachricht zu senden oder produktive Recruiting-Daten zu ändern.
+
+## Nächste Schritte {#next-steps}
+
+- Erfahren Sie, [wie HireData funktioniert](/de/concepts/how-hiredata-works)
+- Arbeiten Sie die [Checkliste für die erste Woche](/de/get-started/your-first-week) ab
+- Erkunden Sie die Vorlagengalerie im HireData-Dashboard
+- Lernen Sie, [Variablen zu lesen](/de/variables/introduction)
+- Prüfen Sie die [Sicherheitslimits für Automatisierungen](/de/settings/automation-safety-limits)

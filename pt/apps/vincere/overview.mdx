@@ -4,11 +4,49 @@ sidebarTitle: "Visão geral"
 description: "Descubra o que a integração da HireData com o Vincere sincroniza, quais as automações que suporta e como começar a ligar o seu ATS em poucos passos."
 ---
 
-<Note>
-  Este artigo é um marcador de posição. O conteúdo abaixo descreve aquilo que irá abranger.
-</Note>
+Ligue o Vincere à HireData para automatizar a comunicação, o acompanhamento pelos recruiters e as atualizações de registos a partir de alterações no seu workflow de recrutamento.
 
-{/* TODO(docs-reorg): what syncs, sync frequency, supported tasks matrix, links. */}
+## O que a integração disponibiliza {#what-the-integration-provides}
+
+A HireData recebe events suportados do Vincere e disponibiliza os respetivos campos e registos relacionados às automações. Por exemplo, uma alteração do estado de uma candidatura pode iniciar um workflow. As condições podem depois limitar o workflow aos estados, candidatos, vagas ou outros valores que escolher.
+
+## O que pode automatizar {#what-you-can-automate}
+
+Os workflows comuns do Vincere incluem:
+
+- Enviar mensagens de email, WhatsApp ou inquéritos personalizados
+- Agendar tarefas de candidato, contacto, vaga, pessoais ou de projeto no Vincere
+- Adicionar atividades ou itens a registos do Vincere
+- Atualizar campos do Vincere a partir de uma automação
+- Adicionar filtros e atrasos antes de um acompanhamento
+- Atribuir tarefas aos recruiters com base nos dados de utilizadores do Vincere
+
+## Como os dados se mantêm atualizados {#how-data-stays-current}
+
+Depois de ligar, a HireData importa os dados da ligação, como utilizadores, objetos, campos e estados, e agenda ressincronizações diárias. Execute uma [sincronização manual](/pt/apps/vincere/manually-sync-vincere-with-hiredata) quando uma alteração recente no Vincere tiver de aparecer imediatamente.
+
+## Começar {#get-started}
+
+<Steps>
+  <Step title="Ligar o Vincere">
+    Adicione a app Vincere com o seu tenant, o client ID e a chave de API e, em seguida, autorize a HireData com um utilizador administrador do Vincere.
+  </Step>
+  <Step title="Selecionar o trigger">
+    Selecione um objeto e um event do Vincere e inclua todas as relações de que precisa para destinatários, remetentes, condições ou tarefas posteriores.
+  </Step>
+  <Step title="Adicionar condições e tarefas">
+    Filtre os registos recebidos e configure a comunicação, a atualização do registo, a atividade ou a tarefa agendada.
+  </Step>
+  <Step title="Testar e ativar">
+    Teste com um registo seguro, verifique o run na HireData e o resultado no Vincere e depois ative a automação.
+  </Step>
+</Steps>
+
+## Guias do Vincere {#vincere-guides}
 
 - [Ligar ao Vincere](/pt/apps/vincere/connect-with-vincere)
+- [Sincronizar o Vincere manualmente](/pt/apps/vincere/manually-sync-vincere-with-hiredata)
 - [Criar uma automação Vincere](/pt/apps/vincere/create-a-vincere-automation-in-hiredata)
+- [Agendar uma tarefa no Vincere](/pt/apps/vincere/schedule-a-task-in-vincere-with-hiredata)
+- [Adicionar uma atividade ou um item](/pt/apps/vincere/add-an-activity-or-item-in-vincere-with-hiredata)
+- [Atualizar campos no Vincere](/pt/apps/vincere/update-fields-in-vincere-with-hiredata)

@@ -9,13 +9,13 @@ Un seul formulaire convient rarement à tous les postes. Un client exige une que
 
 Vous n'avez pas besoin d'un formulaire par poste pour autant. Construisez un formulaire, puis activez ou désactivez ses questions par enregistrement. Chaque poste ne sert que les questions qui lui appartiennent, et le formulaire lui-même ne change jamais.
 
-## Avant de commencer
+## Avant de commencer {#before-you-start}
 
 Vous pouvez configurer un formulaire par enregistrement dès que le formulaire est lié à un objet et que cet objet est en premier dans la liste du formulaire. Liez-le sur le panneau **Objects** de l'éditeur de formulaires, décrit dans [Objets](/fr/reference/forms/objects).
 
 Placez Vacancy en premier et vous configurez le formulaire par poste. Les objets en dessous, tels que Match ou Candidate, vous donnent toujours leurs variables et rattachent la réponse à leur enregistrement. Vous ne pouvez pas configurer le formulaire par rapport à eux.
 
-## Trouver les formulaires d'une collection
+## Trouver les formulaires d'une collection {#find-the-forms-for-a-collection}
 
 Ouvrez **Data** dans le menu principal et choisissez une collection, par exemple **Vacancy**. Une collection contient tous les enregistrements d'un type d'objet qu'une app connectée synchronise dans HireData.
 
@@ -26,13 +26,15 @@ Chaque collection a un onglet **Forms** et un onglet **Responses**.
 - **Forms** liste tous les formulaires publiés liés à ce type d'objet, avec une puce par objet que le formulaire utilise. Les brouillons et les formulaires archivés ou retirés n'apparaissent pas.
 - **Responses** liste toutes les réponses collectées pour un enregistrement de ce type.
 
-## Configurer un formulaire pour un enregistrement
+## Configurer un formulaire pour un enregistrement {#configure-a-form-for-one-record}
 
 Ouvrez l'onglet **Records**, cliquez sur un enregistrement, puis ouvrez son onglet **Forms**. Chaque formulaire publié lié à la collection de cet enregistrement reçoit son propre onglet. Pour configurer un brouillon ici, publiez-le d'abord.
 
 ![L'onglet Forms d'un enregistrement de poste, avec un onglet par formulaire lié et un tableau de questions avec les colonnes Available et Criteria, la première question portant deux badges de variable](/images/record-forms/02-record-forms-configuration.png)
 
 La colonne **Question** liste les questions qui peuvent être configurées pour cet enregistrement. La colonne **Available** décide si chacune est affichée. Réglez une question sur **Off** et ce poste la saute. Réglez-la sur **On** et elle revient.
+
+La colonne **Criteria** décide comment une question compte dans l'évaluation pour cet enregistrement. Marquez-la **Must-have** et une mauvaise réponse élimine le candidat pour ce poste. Marquez-la **Nice-to-have** et elle s'ajoute seulement au score. Les règles des critères elles-mêmes, comme la bonne réponse, restent dans le générateur de formulaires. Consultez [Configurer les évaluations de formulaires](/fr/knowledge-base/cookbook/set-up-form-evaluations).
 
 HireData enregistre chaque modification au fur et à mesure. La liste met en évidence chaque question qui ne suit plus le formulaire, pour que vous puissiez voir ce que cet enregistrement a changé.
 
@@ -41,7 +43,7 @@ Deux choses restent telles quelles :
 - Les questions avec **Always include** activé dans l'éditeur de formulaires. Le formulaire les sert quoi que dise l'enregistrement. Voir [Affichage et exigences](/fr/reference/forms/overview#display-and-requirements).
 - Les écrans de fin et les redirections. Ce ne sont pas des questions, ils n'atteignent donc jamais la liste.
 
-### Les variables dans la liste des questions
+### Les variables dans la liste des questions {#variables-in-the-question-list}
 
 Une question qui utilise une variable l'affiche sous forme de badge, tel que **Vacancy: Job Title**. Survolez le badge pour voir la valeur que cet enregistrement fournit et, pour une variable avec un repli, ce que ses répondants liront.
 
@@ -49,7 +51,7 @@ Une question qui utilise une variable l'affiche sous forme de badge, tel que **V
 
 Quand l'enregistrement n'a pas de valeur pour le champ, le popover affiche **No value provided** et montre le repli comme résultat. Sans repli, la question part avec un vide, alors utilisez cet onglet pour vérifier un poste avant d'envoyer son formulaire. Voir [Variables](/fr/variables/introduction).
 
-### Raccourcis
+### Raccourcis {#shortcuts}
 
 **Preview** ouvre le formulaire tel que cet enregistrement le servirait, avec les valeurs propres à l'enregistrement remplies dans les questions. Il propose les mêmes vues [Interactive, Conversational](/fr/reference/forms/testing/previews) et [Test & Evaluate](/fr/reference/forms/testing/test-and-evaluate) que l'éditeur, ainsi qu'un sélecteur de langue. Utilisez-le pour vérifier qu'une question se lit toujours correctement une fois ses variables résolues.
 
@@ -59,7 +61,7 @@ Le menu à côté de **Preview** contient trois actions :
 - **Enable all** efface les modifications de cet enregistrement, pour que chaque question suive à nouveau le formulaire. Il apparaît dès qu'au moins une question est désactivée.
 - **Mandatory only** désactive tout sauf les questions qui doivent rester. Dans un formulaire où rien n'est réglé sur **Always include**, cela désactive toutes les questions.
 
-## Lire les réponses d'un enregistrement
+## Lire les réponses d'un enregistrement {#read-the-responses-for-a-record}
 
 L'onglet **Responses** d'un enregistrement liste ce qui est revenu, quel que soit le canal par lequel c'est arrivé.
 
@@ -71,7 +73,7 @@ Ouvrez une réponse pour lire les réponses données. Les points clés au-dessus
 
 Les deux boutons au-dessus des réponses basculent entre une liste compacte et une mise en page plus aérée. **Previous** et **Next** parcourent les réponses sans revenir à la liste.
 
-## Pourquoi configurer par enregistrement
+## Pourquoi configurer par enregistrement {#why-configure-per-record}
 
 Une agence de staffing fait tourner un seul formulaire de présélection sur des centaines de postes. La configuration par enregistrement est ce qui rend cela gérable.
 
