@@ -1,0 +1,206 @@
+---
+title: "Connecter votre propre fournisseur d'IA"
+sidebarTitle: "Fournisseurs d'IA"
+description: "Utilisez l'IA de HireData avec votre propre fournisseur. Choisissez où vos données sont traitées, quel modèle fait quoi et ce qui se passe en cas de panne."
+keywords:
+  - "fournisseur d'ia"
+  - "clé api"
+  - "modèle d'ia"
+  - "votre propre clé"
+  - "amazon bedrock"
+  - "azure"
+  - "openrouter"
+  - "deepl"
+  - "ue"
+  - "crédits"
+  - "secours"
+---
+
+<Note>
+  Cette fonctionnalité fait partie de la bêta HireData. Consultez [Comment fonctionne la bêta](/fr/beta/how-the-beta-works) pour y participer.
+</Note>
+
+L'IA de HireData fonctionne sans aucun réglage : elle est prête à l'emploi.
+
+Vous pouvez aussi connecter votre propre fournisseur d'IA et choisir les modèles.
+
+Avec votre propre fournisseur, les fonctionnalités d'IA n'utilisent aucun crédit.
+
+Votre fournisseur vous facture directement.
+
+Les Owners, Admins et partner managers connectent les fournisseurs.
+
+Ils choisissent aussi les modèles par défaut.
+
+## Connecter un fournisseur
+
+1. Allez dans **Settings** → **AI providers**.
+2. Choisissez votre fournisseur.
+   - Vous en avez déjà un ? Cliquez d'abord sur **Add provider**.
+3. Saisissez votre clé. **Open key page** ouvre le site de votre fournisseur.
+4. Choisissez la **Data location** si possible : dans l'UE ou hors de l'UE.
+5. Cliquez sur **Add provider**. HireData vérifie la clé et liste vos modèles.
+6. Choisissez un **Model** et son usage, puis cliquez sur **Set as default**.
+
+À la dernière étape, **Skip** laisse vos modèles par défaut inchangés.
+
+DeepL saute cette étape.
+
+Si **Translations** est sur **Automatic**, DeepL prend aussitôt le relais.
+
+Pas encore de clé ? Voir [Obtenir une clé pour votre fournisseur d'IA](/fr/beta/ai-provider-keys).
+
+<Frame caption="Choisissez un fournisseur.">
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="Le panneau Add provider avec neuf fournisseurs dans l'UE, Anthropic et Google Gemini hors de l'UE, et deux endpoints personnalisés" width="380" />
+</Frame>
+
+Vous pouvez ajouter jusqu'à 20 fournisseurs.
+
+HireData chiffre votre clé et ne l'affiche plus jamais.
+
+## Choisir où vos données sont traitées
+
+Un nouvel espace de travail n'autorise que les fournisseurs sous **In the EU**.
+
+| Emplacement des données | Fournisseurs |
+| --- | --- |
+| Dans l'UE | EUrouter, Mistral, DeepL |
+| Hors de l'UE | Anthropic, Google Gemini |
+| À vous de choisir | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, endpoints personnalisés |
+| Selon la région AWS | Amazon Bedrock |
+
+Pour un fournisseur hors de l'UE, activez **Allow** à côté de **Outside the EU**.
+
+- Ce réglage s'applique à tout l'espace de travail.
+- Sans cela, ces fournisseurs affichent **Not allowed** et ne font aucun travail.
+- Pour désactiver **Allow**, désactivez d'abord les fournisseurs hors de l'UE.
+  - Changez aussi tout modèle par défaut situé hors de l'UE.
+
+<Warning>
+  **In the EU** ne garantit pas que tout le traitement reste dans l'UE.
+  [Vérifiez ce qu'exige votre fournisseur](/fr/beta/ai-provider-keys) avant de le connecter.
+</Warning>
+
+<Frame caption="Vos fournisseurs, regroupés par emplacement des données.">
+  <img src="/images/beta/new-app/ai-providers-list.webp" alt="La section Providers avec EUrouter et OpenRouter activés dans l'UE, et Anthropic et OpenAI non autorisés hors de l'UE" />
+</Frame>
+
+## Choisir les modèles par défaut
+
+Sous **Default models**, choisissez un modèle pour chaque type de travail.
+
+| Type de travail | Ce qu'il couvre |
+| --- | --- |
+| **Chat** | Les chats avec l'agent |
+| **Automations** | Les étapes Ask AI, les variables IA et la correspondance par IA dans les recherches de données |
+| **Conversations** | Les conversations WhatsApp, les évaluations de formulaires et les résumés de réponses |
+| **Translations** | Les formulaires et les modèles d'e-mail |
+| **Background work** | Les petites tâches, comme les titres de chat, les suggestions et les analyses de Scan |
+
+**Automatic** : l'IA de HireData fait le travail, au tarif normal en crédits.
+
+L'icône d'information à côté d'un type de travail montre tout ce qu'il couvre.
+
+Cliquez sur **Save** quand vous avez terminé.
+
+<Frame caption="Un modèle pour chaque type de travail.">
+  <img src="/images/beta/new-app/ai-default-models.webp" alt="La section Default models avec Chat, Automations, Conversations, Translations et Background work sur Automatic, et Backup activé" />
+</Frame>
+
+### Activer ou désactiver des modèles
+
+HireData active pour vous une sélection des modèles de votre fournisseur.
+
+Pour la modifier, cliquez sur **⋯** à côté du fournisseur, puis sur **Edit**.
+
+Allez ensuite dans **Models**.
+
+- Les modèles activés sont proposés dans les chats et les étapes Ask AI.
+  - Vous pouvez aussi en faire des modèles par défaut.
+- **Refresh models** récupère la dernière liste de votre fournisseur.
+- **Add model** ajoute un modèle absent de la liste.
+- Un modèle par défaut reste activé tant que vous n'en choisissez pas un autre.
+
+## Choisir vous-même un modèle
+
+**Dans un chat :** cliquez sur le nom du modèle sous la zone de chat.
+
+Choisissez ensuite un fournisseur et un modèle.
+
+<Frame caption="Les modèles d'EUrouter dans un chat.">
+  <img src="/images/beta/new-app/ai-chat-model.webp" alt="Le menu des modèles sous la zone de chat avec les modèles d'EUrouter et les niveaux de raisonnement Low, Medium et High" width="516" />
+</Frame>
+
+**Dans une étape Ask AI :** ouvrez **Advanced** et choisissez un **AI model**.
+
+- L'étape utilise ce modèle au lieu de celui par défaut pour **Automations**.
+- **Use default model** revient au modèle par défaut.
+- **AI model** n'apparaît que si votre espace de travail a un fournisseur.
+
+<Frame caption="Choisissez un modèle pour une seule étape Ask AI.">
+  <img src="/images/beta/new-app/ai-step-model.webp" alt="Le champ AI model dans la section Advanced d'une étape Ask AI, ouvert sur les modèles d'EUrouter" width="535" />
+</Frame>
+
+## Décider quoi faire en cas de panne
+
+**Backup** est activé par défaut.
+
+L'IA de HireData prend le relais si votre fournisseur ne peut pas répondre.
+
+- Les réponses de secours utilisent des crédits au tarif normal.
+  - Après une panne, elles peuvent continuer pendant 5 minutes au plus.
+- Le secours ne peut pas reprendre une réponse de chat déjà commencée.
+- Dans un chat, **Answered by HireData's AI** s'affiche sous la réponse.
+- Si l'espace de travail est en pause faute de crédits, il n'y a pas de secours.
+  - Cela vaut pour les chats et les automatisations.
+- Sans **Backup**, ce travail s'arrête jusqu'à ce que votre fournisseur réponde.
+
+HireData le demande une fois, quand votre fournisseur devient celui par défaut.
+
+Vous pouvez changer d'avis plus tard sous **Default models**.
+
+Les Admins reçoivent une notification quand un fournisseur a un problème.
+
+## Ce que cela coûte
+
+- Avec votre propre fournisseur, l'IA n'utilise aucun crédit HireData.
+- Une conversation WhatsApp utilise toujours ses crédits habituels.
+- L'IA de HireData utilise des crédits au tarif normal, même en secours.
+
+[Facturation et consommation](/fr/beta/billing-and-usage) montre le coût de chaque tâche.
+
+## Désactiver ou supprimer un fournisseur
+
+Cliquez sur **⋯** à côté du fournisseur.
+
+- **Turn off** conserve le fournisseur et sa clé.
+  - Si un travail s'arrête, HireData vous dit lequel (étapes Ask AI, etc.).
+  - Il reprend si vous réactivez le fournisseur ou changez de modèle.
+  - **Backup** ne remplace pas un fournisseur que vous désactivez.
+- **Delete** supprime le fournisseur et sa clé.
+  - Ses modèles par défaut repassent sur **Automatic** (crédits normaux).
+  - Ses étapes Ask AI reprennent le modèle par défaut d'**Automations**.
+
+## Si quelque chose ne fonctionne pas
+
+Cliquez sur **⋯** à côté du fournisseur, puis sur **Test**.
+
+| Ce que vous voyez | Que faire |
+| --- | --- |
+| **Key not accepted** | Créez une nouvelle clé chez votre fournisseur et saisissez-la sous **Edit**. |
+| **Wrong data location** | Vérifiez que votre compte peut utiliser l'emplacement choisi. |
+| **Access denied** | Donnez à la clé l'accès au modèle chez votre fournisseur. |
+| **No balance left** | Ajoutez du crédit ou un moyen de paiement chez votre fournisseur. |
+| **Model unavailable** | Choisissez un autre modèle ou activez-le chez votre fournisseur. |
+| **Too many requests** | Patientez un instant ou augmentez la limite chez votre fournisseur. |
+| **No answer** | Vérifiez l'adresse ou la page d'état de votre fournisseur. |
+
+## Essayez par vous-même
+
+Ouvrez [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) dans la nouvelle application.
+
+## Voir aussi
+
+- [Obtenir une clé pour votre fournisseur d'IA](/fr/beta/ai-provider-keys)
+- [L'agent](/fr/beta/agent)
+- [Facturation et consommation](/fr/beta/billing-and-usage)

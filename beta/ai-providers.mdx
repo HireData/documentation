@@ -1,0 +1,191 @@
+---
+title: "Connect your own AI provider"
+sidebarTitle: "AI providers"
+description: "Run the AI in HireData on your own AI provider. Choose where your data is processed, which model does which work, and what happens when your provider fails."
+keywords:
+  - "ai provider"
+  - "own api key"
+  - "ai model"
+  - "bring your own key"
+  - "amazon bedrock"
+  - "azure"
+  - "openrouter"
+  - "deepl"
+  - "eu"
+  - "credits"
+  - "backup"
+---
+
+<Note>
+  This is part of the HireData beta. See [How the Beta Works](/beta/how-the-beta-works) to join.
+</Note>
+
+AI in HireData works without any setup: HireData's AI is ready to use.
+
+You can also connect your own AI provider and choose the models yourself.
+
+AI features use no credits on your own provider. Your provider bills you directly.
+
+Owners, Admins and partner managers can connect providers and choose default models.
+
+## Connect a provider
+
+1. Go to **Settings** → **AI providers**.
+2. Choose your provider. Already have one? Click **Add provider** first.
+3. Fill in your key. **Open key page** takes you to your provider's website.
+4. Choose the **Data location** if you can: inside or outside the EU.
+5. Click **Add provider**. HireData checks the key and lists your models.
+6. Choose a **Model** and what to use it for, then click **Set as default**.
+
+Click **Skip** in the last step to leave your default models as they are.
+
+DeepL skips that step. If **Translations** is on **Automatic**, DeepL takes over at once.
+
+No key yet? See [Get a key for your AI provider](/beta/ai-provider-keys).
+
+<Frame caption="Choose a provider.">
+  <img src="/images/beta/new-app/ai-add-provider.webp" alt="The Add provider panel with nine providers in the EU, Anthropic and Google Gemini outside the EU, and two custom endpoints" width="380" />
+</Frame>
+
+You can add up to 20 providers.
+
+HireData stores your key encrypted and never shows it again.
+
+## Choose where your data is processed
+
+New workspaces only allow the providers that HireData lists under **In the EU**.
+
+| Data location | Providers |
+| --- | --- |
+| In the EU | EUrouter, Mistral, DeepL |
+| Outside the EU | Anthropic, Google Gemini |
+| You choose | OpenRouter, Orq.ai, Microsoft Azure, Google Vertex AI, OpenAI, custom endpoints |
+| Follows the AWS region | Amazon Bedrock |
+
+To use a provider outside the EU, turn on **Allow** next to **Outside the EU**.
+
+- This applies to the whole workspace.
+- Until then, those providers show **Not allowed** and do no work.
+- To turn **Allow** off again, first turn off the providers outside the EU.
+  - Also change any default model that runs outside the EU.
+
+<Warning>
+  **In the EU** alone doesn't guarantee that all processing stays in the EU.
+  [Check what your provider needs](/beta/ai-provider-keys) before you connect it.
+</Warning>
+
+<Frame caption="Your providers, grouped by data location.">
+  <img src="/images/beta/new-app/ai-providers-list.webp" alt="The Providers section with EUrouter and OpenRouter on in the EU, and Anthropic and OpenAI not allowed outside the EU" />
+</Frame>
+
+## Choose the default models
+
+Under **Default models** you choose one model for each kind of work.
+
+| Kind of work | What it covers |
+| --- | --- |
+| **Chat** | Chats with the agent |
+| **Automations** | Ask AI steps, AI variables and AI matching in data lookups |
+| **Conversations** | WhatsApp conversations, form evaluations and form response summaries |
+| **Translations** | Forms and email templates |
+| **Background work** | Smaller tasks, such as chat titles, suggestions and Scan insights |
+
+**Automatic** means HireData's AI does the work, at normal credit rates.
+
+Click the info icon next to a kind of work to see everything it covers.
+
+Click **Save** when you're done.
+
+<Frame caption="One model for each kind of work.">
+  <img src="/images/beta/new-app/ai-default-models.webp" alt="The Default models section with Chat, Automations, Conversations, Translations and Background work on Automatic, and Backup switched on" />
+</Frame>
+
+### Turn models on or off
+
+HireData turns on a selection of your provider's models for you.
+
+To change it, click **⋯** next to the provider, then **Edit**. Go to **Models**.
+
+- Turned-on models can be chosen in chats, Ask AI steps and default models.
+- **Refresh models** gets the latest list from your provider.
+- **Add model** adds a model that isn't in the list.
+- A default model stays on until you choose another default.
+
+## Choose a model yourself
+
+**In a chat:** click the model name under the chat box, then pick a provider and model.
+
+<Frame caption="The models of EUrouter in a chat.">
+  <img src="/images/beta/new-app/ai-chat-model.webp" alt="The model menu under the chat box with the models of EUrouter and the reasoning levels Low, Medium and High" width="516" />
+</Frame>
+
+**In an Ask AI step:** open **Advanced** and choose an **AI model**.
+
+- The step uses that model instead of the default for **Automations**.
+- **Use default model** goes back to the default.
+- You only see **AI model** when your workspace has a provider.
+
+<Frame caption="Choose a model for one Ask AI step.">
+  <img src="/images/beta/new-app/ai-step-model.webp" alt="The AI model field in the Advanced section of an Ask AI step, open on the models of EUrouter" width="535" />
+</Frame>
+
+## Decide what happens when your provider fails
+
+**Backup** is on by default: HireData's AI takes over if your provider can't answer.
+
+- Backup answers use credits at normal rates.
+  - After a failure, HireData's AI can keep answering for up to 5 minutes.
+- A chat answer that has already started can't be taken over.
+- In a chat, you see **Answered by HireData's AI** under the answer.
+- If your workspace is paused for credits, chats and automations get no backup.
+- With **Backup** off, that work stops until your provider answers again.
+
+You choose this once, when you first make your own provider the default.
+
+Change it later under **Default models**.
+
+Admins get a notification when a provider needs attention.
+
+## What it costs
+
+- AI features on your own provider use no HireData credits.
+- A WhatsApp conversation still uses its normal credits.
+- HireData's AI uses credits at normal rates, also as a backup.
+
+[Billing and usage](/beta/billing-and-usage) shows what each task costs.
+
+## Turn off or delete a provider
+
+Click **⋯** next to the provider.
+
+- **Turn off** keeps the provider and its key.
+  - If work stops, HireData first shows which, such as Ask AI steps.
+  - It starts again when you turn the provider on or choose another model.
+  - **Backup** doesn't take over for a provider you turned off.
+- **Delete** removes the provider and its key.
+  - Its default models go back to **Automatic**, at normal credit rates.
+  - Ask AI steps that used it go back to the default for **Automations**.
+
+## If something doesn't work
+
+Click **⋯** next to the provider, then **Test**.
+
+| What you see | What to do |
+| --- | --- |
+| **Key not accepted** | Create a new key at your provider and paste it under **Edit**. |
+| **Wrong data location** | Check that your account can use the location you chose. |
+| **Access denied** | Give the key access to the model at your provider. |
+| **No balance left** | Add credit or a payment method at your provider. |
+| **Model unavailable** | Choose another model, or turn the model on at your provider. |
+| **Too many requests** | Wait a moment, or raise the limit at your provider. |
+| **No answer** | Check the address, or your provider's status page. |
+
+## Check it out yourself
+
+Open [Settings → AI providers](https://beta.hiredata.com/settings/ai-providers) in the new app.
+
+## Related
+
+- [Get a key for your AI provider](/beta/ai-provider-keys)
+- [Ask the Agent About Your Workspace](/beta/agent)
+- [Check your plan, credits and usage](/beta/billing-and-usage)

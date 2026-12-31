@@ -1,7 +1,7 @@
 ---
 title: "Prompt"
 sidebarTitle: "Prompt"
-description: "L'étape Prompt dans une automatisation HireData, le panneau Ask AI : intentions, entrées, champs de sortie, langue, réglages du modèle et ce qu'elle renvoie."
+description: "L'étape Prompt dans une automatisation HireData, le panneau Ask AI : intentions, entrées, champs de sortie, langue, longueur de réponse et ce qu'elle renvoie."
 keywords:
   - "étape prompt"
   - "ask ai"
@@ -11,7 +11,6 @@ keywords:
   - "classifier"
   - "champ de sortie"
   - "reference as"
-  - "speed vs quality"
 ---
 
 **Prompt** demande à un modèle d'IA de faire quelque chose avec les données de l'exécution et renvoie la réponse sous forme de champs pour les étapes suivantes. Le panneau est intitulé **Ask AI**. **Preview**, dans son pied, exécute le prompt sur des données d'exemple avant l'enregistrement.
@@ -33,8 +32,6 @@ Le panneau s'ouvre sur la question **What should the AI do?** avec huit intentio
 - **Language**. La langue de la réponse, par défaut **None**, qui suit la langue de l'entrée.
 - **Advanced**. Replié par défaut.
   - **Step name**. Remplace le nom automatique dans l'en-tête du panneau uniquement. La carte du canevas et les noms de variables gardent le nom automatique. Chaque panneau de tâche propose le même renommage quand vous survolez son nom dans l'en-tête.
-  - **Speed vs quality**. **Fast** (rapide, coût moindre), **Balanced** ou **Quality** (meilleurs résultats, plus lent).
-  - **Creativity**. **Precise** (cohérent, factuel), **Balanced** ou **Creative** (plus varié).
   - **Answer length**. **Short**, **Medium**, **Long** ou **Auto**.
 
 ### Nouveau champ de sortie
@@ -44,13 +41,13 @@ Le panneau s'ouvre sur la question **What should the AI do?** avec huit intentio
 - **Choose Field Type**. Une zone **Search types...** et les types par groupes. Basics : Text, Number, Yes / No, List, ID. Date & Time : Date, Time, Datetime. People & Places : Email, Phone, Address, Country, Language, Locale, Timezone. Web & Media : URL, Domain, IP Address, Image, File, Color, Font. Advanced : Whole number, Decimal.
 - **Configure your field**. **Name** est le libellé que vous voyez. **Reference as** est le nom de la variable, par défaut `text` pour un champ Text. **What is it for? (optional)** dit au modèle quoi mettre dans le champ. **Save & New** enregistre et en commence un autre ; **Done** ferme.
 
-<img src="/images/automations/17-prompt-drawer.png" alt="Le panneau Ask AI avec Custom choisi, un prompt dans l'onglet Input, une zone Hints vide, un champ de sortie nommé Greeting, Language réglé sur None, et la section Advanced ouverte sur Fast, Precise et Auto" width="384" />
+<img src="/images/automations/17-prompt-drawer.png" alt="Le panneau Ask AI avec Custom choisi, un prompt dans l'onglet Input, une zone Hints vide, un champ de sortie nommé Greeting, Language réglé sur None, et la section Advanced ouverte avec Answer length sur Auto" width="384" />
 
 ### Sur le canevas
 
-La carte affiche un badge **Task**, « Ask AI » suivi de l'intention, le texte du prompt, une pastille par champ de sortie et les trois valeurs Advanced. Une variable dans le prompt s'affiche comme un badge portant le nom du champ.
+La carte affiche un badge **Task**, « Ask AI » suivi de l'intention, le texte du prompt, jusqu'à cinq champs de sortie et la longueur de la réponse. Une variable dans le prompt s'affiche comme un badge portant le nom du champ.
 
-<img src="/images/automations/27-prompt-card.png" alt="Une carte Ask AI: Custom sur le canevas avec le texte du prompt, une pastille de sortie Greeting et les pastilles Fast, Precise et Auto" width="380" />
+<img src="/images/automations/27-prompt-card.png" alt="Une carte Ask AI: Custom sur le canevas avec le texte du prompt, une pastille de sortie Greeting et la pastille Auto" width="380" />
 
 ## Ce qu'elle produit
 

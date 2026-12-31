@@ -13,6 +13,8 @@ keywords:
   - "cc"
   - "bcc"
   - "copie carbone"
+  - "reply-to"
+  - "adresse de réponse"
   - "campagne utm"
   - "email delivered"
   - "invalid sender email"
@@ -63,6 +65,18 @@ L'onglet **Settings** de la dernière étape contient une section par paramètre
 - **CC** et **BCC**. Cliquez sur **+** pour ajouter un destinataire en copie. Chaque entrée a un **Name** et une **Address**. Les deux acceptent un champ de l'exécution ou du texte tapé : tapez-le et sélectionnez l'option **Create** qui apparaît sous la zone. Remplissez les deux avant d'enregistrer. **–** supprime une entrée. Les adresses en CC sont visibles de tous sur l'e-mail ; les adresses en BCC ne le sont pas. Un envoi de test ignore CC et BCC.
 - **UTM Campaign**. **Campaign Name**, **Campaign Source**, **Campaign Medium**, **Campaign Term** et **Campaign Content**, ajoutés à chaque lien de l'e-mail. Les placeholders montrent les valeurs UTM propres au modèle. Laissez un champ vide pour conserver la valeur du modèle.
 - **Objects**. Affiché quand le modèle ou son formulaire lit depuis une source de données. Choisit l'enregistrement auquel chaque objet fait référence dans cette exécution, par **External ID**, par **Fields**, ou en choisissant un **Record**. Un objet marqué d'un astérisque est obligatoire : laissez-le vide et chaque exécution s'arrête avec « Required data reference missing. »
+
+### Où arrivent les réponses
+
+Une réponse part vers l'adresse de l'expéditeur. Elle arrive dans cette boîte mail, pas dans HireData. Si HireData a envoyé l'e-mail depuis un expéditeur par défaut, la réponse part vers cette adresse.
+
+Pour recevoir les réponses dans une autre boîte mail, choisissez un autre **Sender**.
+
+Vous pouvez aussi garder l'expéditeur et donner à la tâche sa propre adresse de réponse. La tâche n'a pas de champ pour cela, mais un [assistant IA connecté à HireData](/fr/apps/mcp/connect-hiredata-to-your-ai-assistant) peut la définir, la modifier ou la supprimer pour vous.
+
+- L'adresse de réponse passe avant l'expéditeur. Choisir un autre **Sender** ne change alors plus la destination des réponses.
+- L'adresse doit appartenir à un domaine vérifié dans HireData. Quand ce n'est pas le cas, les réponses partent vers l'expéditeur.
+- Si l'automatisation a déjà été active, la modification de l'assistant est enregistrée comme brouillon. Publiez-le pour qu'elle prenne effet.
 
 ### Sur le canevas
 

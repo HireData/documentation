@@ -1,0 +1,209 @@
+---
+title: "Obtenir une clé pour votre fournisseur d'IA"
+sidebarTitle: "Clés des fournisseurs d'IA"
+description: "Où trouver la clé de chaque fournisseur d'IA que vous pouvez connecter à HireData, et ce qu'il vous faut pour garder vos données dans l'UE."
+keywords:
+  - "clé api"
+  - "fournisseur d'ia"
+  - "amazon bedrock"
+  - "azure"
+  - "google vertex ai"
+  - "openrouter"
+  - "eurouter"
+  - "orq.ai"
+  - "openai"
+  - "mistral"
+  - "deepl"
+  - "anthropic"
+  - "gemini"
+---
+
+<Note>
+  Cette fonctionnalité fait partie de la bêta HireData. Consultez [Comment fonctionne la bêta](/fr/beta/how-the-beta-works) pour y participer.
+</Note>
+
+Vous créez la clé chez votre fournisseur et vous la collez dans HireData.
+
+[Connecter votre propre fournisseur d'IA](/fr/beta/ai-providers) explique les étapes dans HireData.
+
+Trois conseils pour tous les fournisseurs :
+
+- Créez une clé réservée à HireData. Vous pourrez la remplacer séparément.
+- Vérifiez que votre compte a du crédit ou un moyen de paiement.
+- Copiez la clé aussitôt : beaucoup de fournisseurs ne l'affichent qu'une fois.
+
+## OpenRouter
+
+1. Ouvrez les [clés OpenRouter](https://openrouter.ai/keys) et créez une clé.
+2. Collez-la dans HireData et choisissez la **Data location**.
+
+**In the EU** exige un abonnement Business ou Enterprise chez OpenRouter.
+
+La région UE d'OpenRouter couvre aussi le Royaume-Uni et la Suisse.
+
+## EUrouter
+
+1. Ajoutez du crédit à votre compte EUrouter.
+2. Ouvrez les [clés EUrouter](https://www.eurouter.ai/dashboard/keys) et créez une clé.
+3. Collez-la dans HireData.
+
+EUrouter traite tout en Europe.
+
+## Orq.ai
+
+1. Dans [Orq.ai](https://my.orq.ai), connectez un fournisseur et activez vos modèles.
+2. Allez dans **Settings** → **API Keys** et créez une clé.
+   - Choisissez un projet qui a accès à ces modèles.
+3. Collez-la dans HireData et choisissez la **Data location**.
+
+**In the EU** n'autorise que les modèles qu'Orq.ai exécute dans l'UE.
+
+## Amazon Bedrock
+
+Vous pouvez vous connecter avec une clé API ou avec une clé d'accès.
+
+**Avec une clé API**
+
+1. Ouvrez la [console Bedrock](https://console.aws.amazon.com/bedrock) dans la région voulue.
+2. Allez dans **API keys** → **Long-term API keys** et générez une clé.
+3. Dans HireData, réglez **Sign in with** sur **API key** et collez la clé.
+4. Choisissez la même **AWS region**.
+
+N'utilisez pas de clé à court terme. Elle expire au bout de 12 heures au plus.
+
+Votre clé à long terme a une date de fin ? Remplacez-la à temps dans HireData.
+
+**Avec une clé d'accès**
+
+1. Créez une clé d'accès pour un utilisateur IAM qui a accès à Bedrock.
+2. Dans HireData, réglez **Sign in with** sur **Access key**.
+3. Saisissez l'**Access key ID** et la **Secret access key**.
+4. Choisissez l'**AWS region**.
+
+<img src="/images/beta/new-app/ai-add-bedrock.webp" alt="Le panneau Add Amazon Bedrock avec Sign in with sur API key, un champ API key vide et l'AWS region eu-central-1" width="448" />
+
+Ces régions comptent comme étant dans l'UE :
+
+- `eu-central-1` (Francfort)
+- `eu-west-1` (Irlande)
+- `eu-west-3` (Paris)
+- `eu-north-1` (Stockholm)
+- `eu-south-1` (Milan)
+- `eu-south-2` (Espagne)
+
+Londres et Zurich comptent comme étant hors de l'UE.
+
+Pour rester dans l'UE, évitez les modèles avec **Global** dans le nom ou l'ID.
+
+Pour certains modèles d'Anthropic, AWS demande d'abord un formulaire d'usage.
+
+## Microsoft Azure
+
+1. Déployez un modèle dans votre ressource Azure et notez le **deployment name**.
+2. Copiez l'adresse et une clé de la ressource.
+   - L'adresse ressemble à `https://example.openai.azure.com`.
+3. Dans HireData, saisissez l'**Address** et l'**API key**.
+4. Choisissez la **Data location** qui correspond à votre déploiement.
+5. Sous **Models**, saisissez le **Deployment name**.
+6. Cliquez sur **Add model** pour ajouter un autre déploiement.
+
+Le type de déploiement détermine où Azure traite vos données.
+
+- **Data Zone Standard** en zone UE reste dans l'EU Data Boundary.
+- **Standard** reste dans la zone géographique Azure de votre ressource.
+- **Global Standard** peut traiter les données dans n'importe quelle région.
+
+HireData ne voit pas ce type. Vérifiez-le avant de choisir **In the EU**.
+
+## Google Vertex AI
+
+1. Dans Google Cloud, activez la facturation.
+   - Activez aussi l'API `aiplatform.googleapis.com`.
+2. Ouvrez [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts).
+3. Créez un compte de service avec le rôle `roles/aiplatform.user`.
+4. Ouvrez le compte, puis **Keys** → **Add key** → **Create new key**.
+5. Choisissez **JSON** et cliquez sur **Create** pour télécharger le fichier.
+6. Déposez ce fichier dans HireData et choisissez la **Data location**.
+
+Google bloque les nouvelles clés ? Votre admin Google Cloud doit les autoriser.
+
+Pour Claude, activez d'abord le modèle dans le Model Garden de Google.
+
+Activez-le ensuite dans HireData, sous **Edit** → **Models**.
+
+## Mistral
+
+1. Ouvrez les [clés Mistral](https://console.mistral.ai/api-keys) et créez une clé.
+2. Collez-la dans HireData.
+
+Il vous faut un abonnement Mistral avec accès à l'API.
+
+HireData utilise l'adresse de Mistral dans l'UE.
+
+- Mistral traite vos données dans l'UE ou dans un pays de l'AELE, comme la Suisse.
+- Mistral facture cette adresse 10 % plus cher.
+- Vous ne voyez que les modèles que Mistral y propose.
+
+## OpenAI
+
+1. Ouvrez les [clés OpenAI](https://platform.openai.com/api-keys) et créez une clé.
+2. Collez-la dans HireData et choisissez la **Data location**.
+
+**In the EU** exige un projet OpenAI avec résidence des données en Europe.
+
+- OpenAI doit approuver votre organisation. Contactez son équipe commerciale.
+- Vous choisissez la région à la création du projet. Elle est ensuite définitive.
+- OpenAI facture plus cher les modèles récents dans cette région.
+- La région couvre aussi la Suisse et le reste de l'EEE.
+
+## DeepL
+
+DeepL ne fait que des traductions.
+
+1. Ouvrez les [clés DeepL](https://www.deepl.com/your-account/keys) et créez une clé.
+2. Collez-la dans HireData.
+
+Il vous faut un abonnement payant à l'API DeepL.
+
+HireData n'accepte pas les clés de l'offre gratuite.
+
+Par défaut, DeepL peut aussi traiter des textes hors de l'UE.
+
+Tout doit rester dans l'UE ? Demandez la résidence des données à DeepL.
+
+## Anthropic
+
+1. Ouvrez les [clés Anthropic](https://platform.claude.com/keys/api-keys) et créez une clé.
+2. Collez-la dans HireData.
+
+Anthropic ne permet pas de traiter les données uniquement dans l'UE.
+
+Pour garder Claude dans l'UE, utilisez par exemple Amazon Bedrock ou EUrouter.
+
+## Google Gemini
+
+1. Ouvrez les [clés Gemini](https://aistudio.google.com/apikey) et créez une clé.
+2. Collez-la dans HireData.
+
+Activez la facturation pour le projet Google de votre clé.
+
+Google Gemini ne permet pas de traiter les données uniquement dans l'UE.
+
+Pour garder Gemini dans l'UE, utilisez Google Vertex AI.
+
+## Endpoint personnalisé
+
+Pour un service d'IA absent de la liste ou que vous hébergez vous-même.
+
+1. Choisissez **OpenAI-compatible** ou **Anthropic-compatible**.
+2. Saisissez un **Name** et l'**Address**, comme `https://ai.example.com/v1`.
+3. Ajoutez une **API key** ou des **Headers** si nécessaire.
+4. Choisissez la **Data location**. HireData ne peut pas la vérifier pour vous.
+5. Cliquez sur **Add model** si le service ne liste pas ses modèles.
+
+L'adresse doit être publique et commencer par `https://`.
+
+## Voir aussi
+
+- [Connecter votre propre fournisseur d'IA](/fr/beta/ai-providers)
+- [Comment fonctionne la bêta](/fr/beta/how-the-beta-works)

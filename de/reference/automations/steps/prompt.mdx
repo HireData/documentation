@@ -1,7 +1,7 @@
 ---
 title: "Prompt"
 sidebarTitle: "Prompt"
-description: "Der Prompt-Schritt in einer HireData-Automatisierung, der Ask-AI-Drawer: Intents, Inputs, Output-Felder, Sprache, Modelleinstellungen und was er zurückgibt."
+description: "Der Prompt-Schritt in einer HireData-Automatisierung, der Ask-AI-Drawer: Intents, Inputs, Output-Felder, Sprache, Antwortlänge und was er zurückgibt."
 keywords:
   - "Prompt-Schritt"
   - "ask ai"
@@ -11,7 +11,6 @@ keywords:
   - "klassifizieren"
   - "Output-Feld"
   - "reference as"
-  - "speed vs quality"
 ---
 
 **Prompt** bittet ein KI-Modell, etwas mit den Daten des Runs zu tun, und gibt die Antwort als Felder für spätere Schritte zurück. Der Drawer trägt die Überschrift **Ask AI**. **Preview** in seiner Fußzeile führt den Prompt vor dem Speichern gegen Beispieldaten aus.
@@ -33,8 +32,6 @@ Der Drawer öffnet sich mit der Frage **What should the AI do?** und acht Intent
 - **Language**. Die Sprache der Antwort, Standard **None**, was der Sprache des Inputs entspricht.
 - **Advanced**. Standardmäßig eingeklappt.
   - **Step name**. Ersetzt den automatischen Namen nur im Drawer-Header. Die Karte auf der Arbeitsfläche und die Variablennamen behalten den automatischen Namen. Jeder Aufgaben-Drawer bietet dieselbe Umbenennung, wenn Sie im Header über seinen Namen fahren.
-  - **Speed vs quality**. **Fast** (schnell, geringere Kosten), **Balanced** oder **Quality** (beste Ergebnisse, langsamer).
-  - **Creativity**. **Precise** (konsistent, faktisch), **Balanced** oder **Creative** (variantenreicher).
   - **Answer length**. **Short**, **Medium**, **Long** oder **Auto**.
 
 ### Neues Output-Feld
@@ -44,13 +41,13 @@ Der Drawer öffnet sich mit der Frage **What should the AI do?** und acht Intent
 - **Choose Field Type**. Ein Feld **Search types...** und die Typen in Gruppen. Basics: Text, Number, Yes / No, List, ID. Date & Time: Date, Time, Datetime. People & Places: Email, Phone, Address, Country, Language, Locale, Timezone. Web & Media: URL, Domain, IP Address, Image, File, Color, Font. Advanced: Whole number, Decimal.
 - **Configure your field**. **Name** ist die Bezeichnung, die Sie sehen. **Reference as** ist der Variablenname, Standard `text` bei einem Text-Feld. **What is it for? (optional)** sagt dem Modell, was in das Feld gehört. **Save & New** speichert und beginnt ein weiteres; **Done** schließt.
 
-<img src="/images/automations/17-prompt-drawer.png" alt="Der Ask-AI-Drawer mit gewähltem Custom, einem Prompt im Input-Tab, einem leeren Hints-Feld, einem Output-Feld namens Greeting, Language auf None und dem geöffneten Advanced-Bereich mit Fast, Precise und Auto" width="384" />
+<img src="/images/automations/17-prompt-drawer.png" alt="Der Ask-AI-Drawer mit gewähltem Custom, einem Prompt im Input-Tab, einem leeren Hints-Feld, einem Output-Feld namens Greeting, Language auf None und dem geöffneten Advanced-Bereich mit Answer length auf Auto" width="384" />
 
 ### Auf der Arbeitsfläche
 
-Die Karte zeigt ein **Task**-Badge, "Ask AI" gefolgt vom Intent, den Prompt-Text, einen Chip pro Output-Feld und die drei Advanced-Werte. Eine Variable im Prompt erscheint als Badge mit dem Namen des Feldes.
+Die Karte zeigt ein **Task**-Badge, "Ask AI" gefolgt vom Intent, den Prompt-Text, bis zu fünf Output-Felder und die Antwortlänge. Eine Variable im Prompt erscheint als Badge mit dem Namen des Feldes.
 
-<img src="/images/automations/27-prompt-card.png" alt="Eine Ask-AI:-Custom-Karte auf der Arbeitsfläche mit dem Prompt-Text, einem Greeting-Output-Chip und den Chips Fast, Precise und Auto" width="380" />
+<img src="/images/automations/27-prompt-card.png" alt="Eine Ask-AI:-Custom-Karte auf der Arbeitsfläche mit dem Prompt-Text, einem Greeting-Output-Chip und dem Chip Auto" width="380" />
 
 ## Was er ausgibt
 
